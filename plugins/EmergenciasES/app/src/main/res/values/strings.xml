@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Emergencias ES</string>
+    <string name="app_desc">Datos de emergencias en España (incendios, inundaciones, sismos, avisos) y herramientas de campo para la UME.</string>
+    <string name="prefs_summary">Claves de FIRMS y AEMET, relay y manual</string>
+    <string name="manual_title">Manual de usuario</string>
+    <string name="manual_summary">Abre el manual de Emergencias ES (PDF)</string>
+</resources>

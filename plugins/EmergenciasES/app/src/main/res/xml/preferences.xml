@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <com.atakmap.android.gui.PanPreference
+        android:key="manual"
+        android:title="@string/manual_title"
+        android:summary="@string/manual_summary" />
+
+    <com.atakmap.android.gui.PanPreferenceCategory android:title="Claves personales (acceso directo)">
+        <com.atakmap.android.gui.PanEditTextPreference
+            android:key="emergencias_firms_key"
+            android:title="Clave NASA FIRMS (MAP_KEY)"
+            android:summary="Gratuita en firms.modaps.eosdis.nasa.gov/api/map_key. Sin ella no hay capa FIRMS."
+            android:inputType="textPassword"
+            android:singleLine="true" />
+        <com.atakmap.android.gui.PanEditTextPreference
+            android:key="emergencias_aemet_key"
+            android:title="Clave AEMET OpenData"
+            android:summary="Gratuita en opendata.aemet.es. Para avisos y tiempo en la cruz."
+            android:inputType="textPassword"
+            android:singleLine="true" />
+    </com.atakmap.android.gui.PanPreferenceCategory>
+
+    <com.atakmap.android.gui.PanPreferenceCategory android:title="Equipo">
+        <com.atakmap.android.gui.PanEditTextPreference
+            android:key="emergencias_insarag_equipo"
+            android:title="Equipo INSARAG"
+            android:summary="Identificador del equipo en el marcaje de estructuras (p. ej. ESP-UME). Se puede fijar por MDM o .pref."
+            android:defaultValue="ESP-UME"
+            android:singleLine="true" />
+    </com.atakmap.android.gui.PanPreferenceCategory>
+
+    <com.atakmap.android.gui.PanPreferenceCategory android:title="Relay de la unidad (opcional)">
+        <com.atakmap.android.gui.PanEditTextPreference
+            android:key="emergencias_relay_url"
+            android:title="Dirección del relay"
+            android:summary="p. ej. http://relay.local:8080 (o la IP del relay). Vacío = cada terminal descarga por su cuenta."
+            android:inputType="textUri"
+            android:singleLine="true" />
+        <com.atakmap.android.gui.PanEditTextPreference
+            android:key="emergencias_relay_token"
+            android:title="Token del relay"
+            android:summary="Solo si el relay se arrancó con RELAY_TOKEN."
+            android:inputType="textPassword"
+            android:singleLine="true" />
+    </com.atakmap.android.gui.PanPreferenceCategory>
+
+</PreferenceScreen>

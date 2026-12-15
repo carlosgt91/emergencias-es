@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:gml="http://www.opengis.net/gml" xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#" xmlns:georss="http://www.georss.org/georss" xmlns:taxo="http://purl.org/rss/1.0/modules/taxonomy/" version="2.0">
+  <channel>
+    <title>GeoRSS Sismología IGN</title>
+    <link>http://www.ign.es/ign/rss</link>
+    <description>Este canal te permite consultar los terremotos ocurridos en España durante los últimos diez días. Esta información está sujeta a modificaciones como consecuencia de la continua revisión del análisis sísmico.</description>
+    <language>es</language>
+    <dc:language>es</dc:language>
+    <item>
+      <title>-Info.terremoto: 09/11/2026 19:57:35</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vzrqw</link>
+      <description>Se ha producido un terremoto de magnitud 2.8 en GOLFO DE CÁDIZ en la fecha 09/11/2026 19:57:35 en la siguiente localización: 36.366,-8.1553</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vzrqw</guid>
+      <geo:lat>36.366</geo:lat>
+      <geo:long>-8.1553</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 09/11/2026 15:08:19</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vzicc</link>
+      <description>Se ha producido un terremoto de magnitud 2.9 en NW OLMEDA DEL REY.CU en la fecha 09/11/2026 15:08:19 en la siguiente localización: 39.868,-2.1035</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vzicc</guid>
+      <geo:lat>39.868</geo:lat>
+      <geo:long>-2.1035</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 09/11/2026 12:37:23</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vzddf</link>
+      <description>Se ha producido un terremoto de magnitud 3.9 en SW BENI MELLAL.MAC en la fecha 09/11/2026 12:37:23 en la siguiente localización: 32.0039,-6.5411</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vzddf</guid>
+      <geo:lat>32.0039</geo:lat>
+      <geo:long>-6.5411</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 08/11/2026 19:51:33</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vxvyi</link>
+      <description>Se ha producido un terremoto de magnitud 3.6 en NE BENI MELLAL.MAC en la fecha 08/11/2026 19:51:33 en la siguiente localización: 32.52,-6.1401</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vxvyi</guid>
+      <geo:lat>32.52</geo:lat>
+      <geo:long>-6.1401</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 08/11/2026 1:22:31</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vwliy</link>
+      <description>Se ha producido un terremoto de magnitud 2.9 en SW CABO DE SAN VICENTE en la fecha 08/11/2026 1:22:31 en la siguiente localización: 36.9759,-10.9976</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vwliy</guid>
+      <geo:lat>36.9759</geo:lat>
+      <geo:long>-10.9976</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 07/11/2026 17:17:20</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vvvis</link>
+      <description>Se ha producido un terremoto de magnitud 3.0 en ATLÁNTICO-PORTUGAL en la fecha 07/11/2026 17:17:20 en la siguiente localización: 39.0484,-10.8834</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vvvis</guid>
+      <geo:lat>39.0484</geo:lat>
+      <geo:long>-10.8834</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 07/11/2026 15:46:39</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vvsiz</link>
+      <description>Se ha producido un terremoto de magnitud 2.6 en SW ZERKAT.MAC en la fecha 07/11/2026 15:46:39 en la siguiente localización: 34.7808,-4.4827</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vvsiz</guid>
+      <geo:lat>34.7808</geo:lat>
+      <geo:long>-4.4827</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 06/11/2026 8:09:09</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vthtd</link>
+      <description>Se ha producido un terremoto de magnitud 2.6 en ALBORÁN NORTE en la fecha 06/11/2026 8:09:09 en la siguiente localización: 36.5944,-3.0668</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vthtd</guid>
+      <geo:lat>36.5944</geo:lat>
+      <geo:long>-3.0668</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 04/11/2026 17:03:56</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vqijf</link>
+      <description>Se ha producido un terremoto de magnitud 3.0 en N TABERNAS.AL en la fecha 04/11/2026 17:03:56 en la siguiente localización: 37.0764,-2.3912</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vqijf</guid>
+      <geo:lat>37.0764</geo:lat>
+      <geo:long>-2.3912</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 04/11/2026 15:49:33</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vqfxj</link>
+      <description>Se ha producido un terremoto de magnitud 2.7 en SW CABO DE SAN VICENTE en la fecha 04/11/2026 15:49:33 en la siguiente localización: 36.5751,-9.7639</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vqfxj</guid>
+      <geo:lat>36.5751</geo:lat>
+      <geo:long>-9.7639</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 04/11/2026 6:34:33</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vpnph</link>
+      <description>Se ha producido un terremoto de magnitud 2.7 en SW CABO DE SAN VICENTE en la fecha 04/11/2026 6:34:33 en la siguiente localización: 36.1407,-11.1629</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vpnph</guid>
+      <geo:lat>36.1407</geo:lat>
+      <geo:long>-11.1629</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 03/11/2026 2:45:06</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vnkmw</link>
+      <description>Se ha producido un terremoto de magnitud 3.2 en AZORES-CABO DE SAN VICENTE en la fecha 03/11/2026 2:45:06 en la siguiente localización: 36.7109,-12.6686</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vnkmw</guid>
+      <geo:lat>36.7109</geo:lat>
+      <geo:long>-12.6686</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 02/11/2026 12:50:10</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vmiyv</link>
+      <description>Se ha producido un terremoto de magnitud 3.1 en W BENI MELLAL.MAC en la fecha 02/11/2026 12:50:10 en la siguiente localización: 32.383,-6.7359</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vmiyv</guid>
+      <geo:lat>32.383</geo:lat>
+      <geo:long>-6.7359</geo:long>
+    </item>
+    <item>
+      <title>-Info.terremoto: 01/11/2026 19:41:42</title>
+      <link>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vlban</link>
+      <description>Se ha producido un terremoto de magnitud 2.6 en GOLFO DE CÁDIZ en la fecha 01/11/2026 19:41:42 en la siguiente localización: 36.549,-7.0746</description>
+      <guid>http://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026vlban</guid>
+      <geo:lat>36.549</geo:lat>
+      <geo:long>-7.0746</geo:long>
+    </item>
+  </channel>
+</rss>
+

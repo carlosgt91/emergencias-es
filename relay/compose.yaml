@@ -1,0 +1,21 @@
+services:
+  relay:
+    build: .
+    image: emergencias-es-relay:0.1
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Vacío = sin autenticación. Ponerlo si la red no es de confianza.
+      RELAY_TOKEN: ${RELAY_TOKEN:-}
+      # Opcionales: una sola clave para toda la unidad (sin ellas, esas capas no se sirven).
+      RELAY_CLAVE_FIRMS: ${RELAY_CLAVE_FIRMS:-}
+      RELAY_CLAVE_AEMET: ${RELAY_CLAVE_AEMET:-}
+    volumes:
+      - datos:/datos
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  datos:
