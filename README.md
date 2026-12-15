@@ -5,7 +5,7 @@
 # Emergencias ES
 
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.9-blue.svg)](https://tak.gov)
-[![Versión](https://img.shields.io/badge/Versión-v0.2.0-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.2.0)
+[![Versión](https://img.shields.io/badge/Versión-v0.2.1-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.2.1)
 [![Firmado](https://img.shields.io/badge/APK-firmado%20por%20tak.gov-success.svg)](#-instalación)
 [![Licencia](https://img.shields.io/badge/Licencia-uso%20no%20comercial-lightgrey.svg)](AVISOS.md)
 
@@ -13,7 +13,7 @@
 *Incendios, inundaciones, terremotos, avisos meteorológicos y carreteras cortadas,*  
 *con zonas, sectores, personas buscadas y perímetros compartidos con todo el equipo.*
 
-### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.0/ATAK-Plugin-EmergenciasES-0.2.0--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.0/Emergencias-ES-0.2.0-manual.pdf)
+### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.1/ATAK-Plugin-EmergenciasES-0.2.1--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.1/Emergencias-ES-0.2.1-manual.pdf)
 
 </div>
 
@@ -80,7 +80,7 @@ La capa de carreteras no incluye Cataluña ni el País Vasco, que tienen su prop
 
 | Versión | Fichero | ATAK |
 | :--- | :--- | :--- |
-| **0.2.0** | [`ATAK-Plugin-EmergenciasES-0.2.0--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.0/ATAK-Plugin-EmergenciasES-0.2.0--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
+| **0.2.1** | [`ATAK-Plugin-EmergenciasES-0.2.1--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.1/ATAK-Plugin-EmergenciasES-0.2.1--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
 
 1. Instale **ATAK-CIV 5.9** desde Google Play o [tak.gov](https://tak.gov). El plugin no carga en otras versiones.
 2. Descargue el APK en el móvil y ábralo para instalarlo.

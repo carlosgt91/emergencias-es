@@ -126,7 +126,7 @@ public final class Panel {
     }
 
     private Button boton(LinearLayout donde, String t, View.OnClickListener l, float peso) {
-        final Button b = new Button(pc, null, 0, R.style.PluginButton);
+        final Button b = new Button(pc, null, 0, R.style.BotonPanel);
         b.setText(t);
         b.setOnClickListener(l);
         final LinearLayout.LayoutParams lp = peso > 0

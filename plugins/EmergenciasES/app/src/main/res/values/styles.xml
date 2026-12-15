@@ -123,18 +123,14 @@
     </style>
 
 
-    <!-- One button style everywhere (atak-plugin-pipeline template, MIT, TAKWERX):
-         ATAK's own dark button, 44dp touch target for gloves. -->
-    <style name="PluginButton" parent="@style/darkButton">
-        <item name="android:paddingLeft">12dp</item>
-        <item name="android:paddingRight">12dp</item>
-        <item name="android:paddingTop">6dp</item>
-        <item name="android:paddingBottom">8dp</item>
-        <item name="android:minHeight">44dp</item>
+    <!-- Botones del panel: alto suficiente para pulsarlos con guantes y texto en varias líneas. -->
+    <style name="BotonPanel" parent="darkButton">
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:minHeight">48dp</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:padding">10dp</item>
         <item name="android:singleLine">false</item>
-        <item name="android:gravity">left|center_vertical</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
 </resources>

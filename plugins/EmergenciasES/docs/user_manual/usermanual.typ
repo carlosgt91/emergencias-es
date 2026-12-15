@@ -3,7 +3,7 @@
 
 #show: userguide.with(
   plugin-name: "Emergencias ES",
-  plugin-version: "0.2.0",
+  plugin-version: "0.2.1",
   platform: "ATAK",
   platform-version: "5.9.0",
 )

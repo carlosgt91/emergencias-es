@@ -43,14 +43,17 @@ service directly.
 _________________________________________________________________
 STATUS
 
-Version 0.2.0, for ATAK-CIV 5.9. The release build (assembleCivRelease) was run
-on ATAK-CIV 5.9.0.3 (developer build) on the Android 14 emulator: layers without
-a key, zones, sought persons, a 400-cell sector grid and four Copernicus EMS
-activations loaded at once. Signed by tak.gov on 2026-12-15; the signed build was
-then run on a Samsung S21 with the official ATAK-CIV 5.9.0.3 (layers without a key,
-with one large Copernicus EMS activation on the device).
+Version 0.2.1, for ATAK-CIV 5.9, signed by tak.gov on 2026-12-15 and run on a
+Samsung S21 with the official ATAK-CIV 5.9.0.3. The release build (assembleCivRelease) was run
+on ATAK-CIV 5.9.0.3 (developer build) on the Android 14 emulator: panel, Tool
+Preferences entry and manual. New since 0.2.0: the plugin has its own icon; manual
+build, preferences screen and button style rewritten. No change to the layers.
 
-New since 0.1.1: three-tab panel with a filter and colour key per layer; layers in
+Version 0.2.0 was signed by tak.gov on 2026-12-15 and run on a Samsung S21 with the
+official ATAK-CIV 5.9.0.3 (layers without a key, with one large Copernicus EMS
+activation on the device).
+
+New in 0.2.0: three-tab panel with a filter and colour key per layer; layers in
 ATAK's Overlay Manager; zones; big Copernicus maps no longer exhaust ATAK's memory
 or block its start; deleting a sought person also deletes the circle.
 
