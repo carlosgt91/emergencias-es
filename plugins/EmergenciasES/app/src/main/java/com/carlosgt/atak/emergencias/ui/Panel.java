@@ -182,7 +182,7 @@ public final class Panel {
                     vista.scrollTo(0, 0);
                     construir();
                 }
-            }, 1f);
+            }, i == 1 ? 1.35f : 1f);
             b.setTextSize(12);
             b.setSingleLine(true);
             b.setAlpha(i == pestana ? 1f : 0.55f);
@@ -283,6 +283,8 @@ public final class Panel {
             nota(t.toString()).setPadding(dp(12), 0, dp(4), dp(2));
             if (e.error != null)
                 nota("⚠ " + e.error).setTextColor(Color.rgb(255, 190, 90));
+            else if (on && e.aviso != null)
+                nota("⚠ " + e.aviso).setTextColor(Color.rgb(255, 190, 90));
         } else if (!disponible(f)) {
             nota("Necesita clave (Ajustes → Preferencias de herramientas → Emergencias ES).")
                     .setPadding(dp(12), 0, dp(4), dp(2));
@@ -582,6 +584,7 @@ public final class Panel {
 
         cabecera("Fuentes");
         nota("NASA FIRMS · Copernicus EMS y EFFIS (UE, CC BY 4.0) · IGN · AEMET · DGT · "
+                + "Servei Català de Trànsit · Trafikoa (Gobierno Vasco) · "
                 + "Zonas inundables: Ministerio para la Transición Ecológica y el Reto "
                 + "Demográfico (SNCZI, servicio INSPIRE de IDEE) · Puntos de agua: OpenStreetMap. "
                 + "Los focos por satélite llevan 1–3 h de retraso: no son el frente actual.");

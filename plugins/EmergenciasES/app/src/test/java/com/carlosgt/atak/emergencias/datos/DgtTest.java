@@ -15,14 +15,29 @@ import java.util.List;
 
 public class DgtTest {
 
+    /** 2026-12-15 20:10 in Spain, when the Cataluña and Basque Country samples were taken. */
+    private static final long AHORA = 1797361800000L;
+
+    private static List<Rasgo> leer(String recurso, int origen) throws Exception {
+        return Dgt.rasgos(new String(Dgt.filtrar(LectoresTest.texto(recurso), origen),
+                StandardCharsets.UTF_8), AHORA);
+    }
+
+    private static Rasgo con(List<Rasgo> l, String texto) {
+        for (Rasgo r : l)
+            if (r.titulo.contains(texto))
+                return r;
+        throw new AssertionError("falta " + texto);
+    }
+
     @Test
     public void filtraComoLaReferencia() throws Exception {
         // 9 records: lane closures for works and a stuck vehicle are left out (as the
         // Python reference over the same sample: 6 kept)
         final String xml = LectoresTest.texto("dgt_muestra.xml");
-        final JSONArray a = new JSONArray(new String(Dgt.filtrar(xml), StandardCharsets.UTF_8));
+        final JSONArray a = new JSONArray(new String(Dgt.filtrar(xml, 0), StandardCharsets.UTF_8));
         assertEquals(6, a.length());
-        final List<Rasgo> r = Dgt.rasgos(a.toString());
+        final List<Rasgo> r = Dgt.rasgos(a.toString(), AHORA);
         assertEquals(6, r.size());
         boolean cortada = false, inundacion = false, desprendimiento = false;
         for (Rasgo x : r) {
@@ -46,8 +61,8 @@ public class DgtTest {
             o.write(xml.getBytes(StandardCharsets.UTF_8));
         }
         try {
-            assertEquals(new String(Dgt.filtrar(xml), StandardCharsets.UTF_8),
-                    new String(Dgt.filtrar(f), StandardCharsets.UTF_8));
+            assertEquals(new String(Dgt.filtrar(xml, 0), StandardCharsets.UTF_8),
+                    new String(Dgt.filtrar(f, 0), StandardCharsets.UTF_8));
         } finally {
             f.delete();
         }
@@ -62,5 +77,60 @@ public class DgtTest {
         assertNull(Dgt.clase("", "vehicleObstruction", "vehicleStuck"));
         assertEquals("peligro", Dgt.clase("", "vehicleObstruction", "vehicleOnFire"));
         assertEquals("meteo", Dgt.clase("", "poorEnvironment", "rain"));
+    }
+
+    @Test
+    public void cataluna() throws Exception {
+        final List<Rasgo> l = leer("sct_muestra.xml", 1);
+        // two closures, the fog and (if it carries coordinates) the accident; never the
+        // lane closure nor the broken-down vehicle
+        int cortes = 0;
+        for (Rasgo r : l) {
+            assertTrue(r.id, r.id.startsWith("sct-"));
+            assertTrue(r.detalle, r.detalle.contains("Servei Català de Trànsit"));
+            assertTrue(r.lat[0] > 40.4 && r.lat[0] < 43 && r.lon[0] > 0 && r.lon[0] < 3.4);
+            if (r.titulo.startsWith("Calzada cortada · "))
+                cortes++;
+        }
+        assertEquals(2, cortes);
+        assertEquals(1, Dgt.sinSituar(java.util.Collections.singletonList(
+                Dgt.filtrar(LectoresTest.texto("sct_muestra.xml"), 1)), AHORA));
+    }
+
+    @Test
+    public void paisVasco() throws Exception {
+        final List<Rasgo> l = leer("pv_muestra.xml", 2);
+        final Rasgo obra = con(l, "Cortada · GI-3281");
+        assertTrue(obra.detalle, obra.detalle.contains("Motivo: REHABILITACION DE FIRME"));
+        assertTrue(obra.detalle, obra.detalle.contains("Hasta (previsto): 18/12\n"));
+        assertTrue(obra.detalle, obra.detalle.contains("Trafikoa"));
+        assertEquals(Dgt.ROJO, obra.color);
+        con(l, "Cortada · BI-626");
+        // its end is "today at 00:00": the whole day
+        con(l, "Cortada · GI-3454");
+        for (Rasgo r : l) {
+            assertTrue(r.id, r.id.startsWith("pv-"));
+            // announced for tomorrow and for the 19th
+            assertTrue(r.titulo, !r.titulo.contains("GI-2132") && !r.titulo.contains("BI-2704"));
+        }
+    }
+
+    @Test
+    public void vigencia() throws Exception {
+        final org.json.JSONObject j = new org.json.JSONObject().put("inicio", "2026-12-14T08:00:00+01:00");
+        assertTrue(Dgt.vigente(j, AHORA));
+        assertTrue(!Dgt.vigente(j.put("fin", "2026-12-15T17:00:00+01:00"), AHORA));
+        assertTrue(Dgt.vigente(j.put("fin", "2026-12-15T19:00:00+01:00"), AHORA));
+        assertTrue(Dgt.vigente(j.put("fin", "2026-12-15T00:00:00.000+01:00"), AHORA));
+        assertTrue(!Dgt.vigente(j.put("inicio", "2026-12-16T00:00:00.000+01:00"), AHORA));
+    }
+
+    @Test
+    public void kilometroYTextoDesconocido() {
+        assertEquals("2.2", Datex1.km("2154.0"));
+        assertEquals("23", Datex1.km("23000.0"));
+        assertEquals("", Datex1.km(""));
+        assertEquals("accidente", Dgt.es("rearCollision", "accident"));
+        assertEquals("incidencia", Dgt.es("algoNuevo", "otraCosa"));
     }
 }

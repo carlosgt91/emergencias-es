@@ -15,7 +15,8 @@ Data layers (refreshed automatically, kept on the device for offline use):
   - Copernicus EMS rapid-mapping activations in Spain, and the vector products of
     an activation (area of interest, flood extent, damage grading)
   - AEMET weather warnings (personal key)
-  - Road closures and hazards (DGT national access point, DATEX II)
+  - Road closures and hazards (DGT, Servei Català de Trànsit and Trafikoa,
+    from the DGT national access point, DATEX II)
 
 Field tools (everything created is a normal ATAK item, shared over CoT):
 
@@ -43,15 +44,13 @@ service directly.
 _________________________________________________________________
 STATUS
 
-Version 0.2.1, for ATAK-CIV 5.9, signed by tak.gov on 2026-12-15 and run on a
-Samsung S21 with the official ATAK-CIV 5.9.0.3. The release build (assembleCivRelease) was run
-on ATAK-CIV 5.9.0.3 (developer build) on the Android 14 emulator: panel, Tool
-Preferences entry and manual. New since 0.2.0: the plugin has its own icon; manual
-build, preferences screen and button style rewritten. No change to the layers.
+Version 0.2.2, for ATAK-CIV 5.9, signed by tak.gov on 2026-12-16 and run on a Samsung
+S21 with the official ATAK-CIV 5.9.0.3 (layers without a key). New since 0.2.1:
+the road layer also covers Cataluña and the Basque Country, leaves out works that
+have not started or have ended, and says how many closures come without coordinates.
 
-Version 0.2.0 was signed by tak.gov on 2026-12-15 and run on a Samsung S21 with the
-official ATAK-CIV 5.9.0.3 (layers without a key, with one large Copernicus EMS
-activation on the device).
+Version 0.2.1 was signed by tak.gov on 2026-12-15 and run on a Samsung S21 with the
+official ATAK-CIV 5.9.0.3 (layers without a key).
 
 New in 0.2.0: three-tab panel with a filter and colour key per layer; layers in
 ATAK's Overlay Manager; zones; big Copernicus maps no longer exhaust ATAK's memory
@@ -74,7 +73,7 @@ PORTS REQUIRED
     www.ign.es                           earthquakes
     rapidmapping.emergency.copernicus.eu Copernicus EMS activations/products
     opendata.aemet.es                    AEMET (only with a key)
-    nap.dgt.es                           DGT road incidents
+    nap.dgt.es                           road incidents (DGT, Cataluña, Basque Country)
     servicios.idee.es                    flood-hazard zones (WMS)
     overpass-api.de, overpass.private.coffee, overpass.kumi.systems
                                          OpenStreetMap water points
@@ -111,7 +110,7 @@ _________________________________________________________________
 DEVELOPER NOTES
 
   - Big feeds are never held whole in memory: the AEMET warnings archive and
-    the DGT DATEX II file (~4 MB) are streamed to a file and read in pieces;
+    the DATEX II road files (up to ~4 MB) are streamed to a file and read in pieces;
     weather observations come from the nearest station, not the whole country.
     Copernicus outlines are simplified to 5 m (under the 10 m satellite pixel),
     with a cap on vertices for all the activations on the device.
@@ -129,6 +128,6 @@ DEVELOPER NOTES
     so it can be changed from any device that received it.
 
   Data sources and ownership: EFFIS and Copernicus EMS (European Union, CC BY
-  4.0); NASA FIRMS (NASA open data); IGN; AEMET (© AEMET); DGT (national access
-  point); SNCZI (Ministerio para la Transición Ecológica y el Reto Demográfico,
+  4.0); NASA FIRMS (NASA open data); IGN; AEMET (© AEMET); DGT, Servei Català de
+  Trànsit and Trafikoa (national access point); SNCZI (Ministerio para la Transición Ecológica y el Reto Demográfico,
   via IDEE INSPIRE WMS); OpenStreetMap (© OpenStreetMap contributors, ODbL).

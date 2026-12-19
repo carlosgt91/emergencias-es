@@ -22,7 +22,7 @@ public enum Fuente {
     SISMOS("ign_sismos", "Sismos IGN (10 días)", 10, false),
     COPERNICUS("copernicus", "Activaciones Copernicus EMS", 60, false),
     AVISOS("aemet_avisos", "Avisos AEMET", 15, true),
-    DGT("dgt", "Carreteras cortadas y peligros (DGT)", 10, false);
+    DGT("dgt", "Carreteras cortadas y peligros", 10, false);
 
     /** Peninsula + Balearics, and the Canaries, lon/lat (WFS 1.1.0 MapServer, FIRMS). */
     static final String[] CAJAS = {
@@ -83,7 +83,7 @@ public enum Fuente {
             case AVISOS:
                 break;
             case DGT:
-                u.add(Dgt.URL);
+                Collections.addAll(u, Dgt.URLS);
                 break;
         }
         return u;
@@ -97,6 +97,8 @@ public enum Fuente {
                 return CAJAS.length;
             case FOCOS_FIRMS:
                 return CAJAS.length * SENSORES_FIRMS.length;
+            case DGT:
+                return Dgt.URLS.length;
             default:
                 return 1;
         }
@@ -140,7 +142,7 @@ public enum Fuente {
             case AVISOS:
                 return avisos(p, ahoraMs);
             case DGT:
-                return Dgt.rasgos(s);
+                return Dgt.rasgos(s, ahoraMs);
             default:
                 return Collections.emptyList();
         }

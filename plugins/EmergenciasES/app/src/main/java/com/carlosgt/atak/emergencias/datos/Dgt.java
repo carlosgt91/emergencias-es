@@ -28,12 +28,24 @@ import java.util.regex.Pattern;
  * <p>The feed is ~4 MB. It is read from a file record by record, never whole, so it
  * cannot run ATAK out of memory; what is kept is a small JSON list. No XML parser:
  * the records are flat machine output, read with patterns (no DOCTYPE or entities to
- * harden). Cataluña and the Basque Country publish their own feeds; not covered.
+ * harden).
+ *
+ * <p>Cataluña and the Basque Country publish their own files on the same server, in the
+ * older DATEX II 1.0: {@link Datex1} reads their records into the same JSON.
  */
 public final class Dgt {
 
-    public static final String URL =
-            "https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml";
+    /** One file per traffic authority; part n of the layer is the file n. */
+    public static final String[] URLS = {
+            "https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml",
+            "https://nap.dgt.es/datex2/sct/SituationPublication/all/content.xml",
+            "https://nap.dgt.es/datex2/dt-gv/SituationPublication/all/content.xml"
+    };
+    public static final String[] ZONAS = {"resto de España", "Cataluña", "País Vasco"};
+    private static final String[] PREFIJOS = {"dgt-", "sct-", "pv-"};
+    private static final String[] FUENTES = {
+            "DGT", "Servei Català de Trànsit", "Trafikoa (Gobierno Vasco)"
+    };
 
     static final int ROJO = 0xFFE53935, AZUL = 0xFF1E88E5, NARANJA = 0xFFFB8C00,
             AMARILLO = 0xFFFDD835, MARRON = 0xFF8D6E63;
@@ -46,8 +58,8 @@ public final class Dgt {
 
     // ------------------------------------------------------------ filtering
 
-    /** The kept incidents of a DATEX II file, as compact JSON. */
-    public static byte[] filtrar(File xml) throws IOException {
+    /** The kept incidents of the file of one authority (index in URLS), as compact JSON. */
+    public static byte[] filtrar(File xml, int origen) throws IOException {
         final JSONArray out = new JSONArray();
         try (Reader r = new InputStreamReader(new FileInputStream(xml), StandardCharsets.UTF_8)) {
             final char[] buf = new char[65536];
@@ -55,22 +67,22 @@ public final class Dgt {
             int n;
             while ((n = r.read(buf)) > 0) {
                 b.append(buf, 0, n);
-                procesar(b, out);
+                procesar(b, out, origen);
             }
         }
         return out.toString().getBytes(StandardCharsets.UTF_8);
     }
 
     /** Same, from text (tests). */
-    static byte[] filtrar(String xml) {
+    static byte[] filtrar(String xml, int origen) {
         final JSONArray out = new JSONArray();
         final StringBuilder b = new StringBuilder(xml);
-        procesar(b, out);
+        procesar(b, out, origen);
         return out.toString().getBytes(StandardCharsets.UTF_8);
     }
 
     /** Takes every complete record off the front of the buffer. */
-    private static void procesar(StringBuilder b, JSONArray out) {
+    private static void procesar(StringBuilder b, JSONArray out, int origen) {
         while (true) {
             final Matcher m = INICIO.matcher(b);
             if (!m.find()) {
@@ -88,14 +100,20 @@ public final class Dgt {
                     b.setLength(0);
                 return;
             }
-            final JSONObject j = registro(b.substring(ini, fin + FIN.length()));
-            if (j != null)
-                out.put(j);
+            final String rec = b.substring(ini, fin + FIN.length());
+            final JSONObject j = origen == 0 ? registro(rec) : Datex1.registro(rec);
+            if (j != null) {
+                try {
+                    out.put(j.put("origen", origen));
+                } catch (JSONException e) {
+                    throw new IllegalStateException(e);
+                }
+            }
             b.delete(0, fin + FIN.length());
         }
     }
 
-    private static String tag(String rec, String nombre) {
+    static String tag(String rec, String nombre) {
         final Matcher m = Pattern.compile("<(?:\\w+:)?" + nombre + ">([^<]*)</").matcher(rec);
         return m.find() ? Lectores.desescapar(m.group(1).trim()) : "";
     }
@@ -133,20 +151,9 @@ public final class Dgt {
         final String tipo = clase(gestion, causa, detalle);
         if (tipo == null)
             return null;
-        double[] a = punto(rec, "from");
-        double[] z = punto(rec, "to");
-        if (a == null)
-            a = punto(rec, "pointCoordinates");
-        if (a == null && z != null) {
-            a = z;
-            z = null;
-        }
-        if (a == null)
-            return null;
         try {
             final JSONObject j = new JSONObject();
-            final Matcher id = Pattern.compile("\\sid=\"([^\"]+)\"").matcher(rec);
-            j.put("id", id.find() ? id.group(1) : "");
+            j.put("id", atributoId(rec));
             j.put("clase", tipo);
             j.put("gestion", gestion);
             j.put("causa", causa);
@@ -156,17 +163,38 @@ public final class Dgt {
             j.put("municipio", tag(rec, "municipality"));
             j.put("provincia", tag(rec, "province"));
             j.put("inicio", tag(rec, "overallStartTime"));
+            j.put("fin", tag(rec, "overallEndTime"));
             j.put("calzada", tag(rec, "carriageway"));
             j.put("sentido", tag(rec, "tpegDirectionRoad"));
-            j.put("lat1", a[0]);
-            j.put("lon1", a[1]);
-            if (z != null && (z[0] != a[0] || z[1] != a[1])) {
-                j.put("lat2", z[0]);
-                j.put("lon2", z[1]);
-            }
+            ponerPuntos(j, rec);
             return j;
         } catch (JSONException e) {
             return null;
+        }
+    }
+
+    static String atributoId(String rec) {
+        final Matcher id = Pattern.compile("\\sid=\"([^\"]+)\"").matcher(rec);
+        return id.find() ? id.group(1) : "";
+    }
+
+    /** Its ends, or its only point. Some records carry none: kept, to be counted. */
+    static void ponerPuntos(JSONObject j, String rec) throws JSONException {
+        double[] a = punto(rec, "from");
+        double[] z = punto(rec, "to");
+        if (a == null)
+            a = punto(rec, "pointCoordinates");
+        if (a == null && z != null) {
+            a = z;
+            z = null;
+        }
+        if (a == null)
+            return;
+        j.put("lat1", a[0]);
+        j.put("lon1", a[1]);
+        if (z != null && (z[0] != a[0] || z[1] != a[1])) {
+            j.put("lat2", z[0]);
+            j.put("lon2", z[1]);
         }
     }
 
@@ -222,22 +250,83 @@ public final class Dgt {
         TEXTO.put("badWeather", "mal tiempo");
         TEXTO.put("snowfall", "nieve");
         TEXTO.put("ice", "hielo");
+        TEXTO.put("denseFog", "niebla densa");
+        TEXTO.put("roadMaintenance", "obras");
+        TEXTO.put("obstruction", "obstáculo en la vía");
+        TEXTO.put("environmentalObstruction", "obstáculo natural en la vía");
+        TEXTO.put("infrastructureDamageObstruction", "daños en la vía");
+        TEXTO.put("vehicleObstruction", "vehículo en la vía");
+        TEXTO.put("poorEnvironment", "mal tiempo");
+        TEXTO.put("publicEvent", "evento");
+        TEXTO.put("bicycleRace", "carrera ciclista");
+        TEXTO.put("athleticsMeeting", "prueba deportiva");
+        TEXTO.put("motorSportRaceMeeting", "carrera de motor");
     }
 
-    static String es(String v) {
-        final String t = TEXTO.get(v);
-        return t != null ? t : v;
+    /** The detail in Spanish; one we do not know falls back to its cause, never to the code. */
+    static String es(String detalle, String causa) {
+        final String t = TEXTO.get(detalle);
+        if (t != null)
+            return t;
+        final String c = TEXTO.get(causa);
+        return c != null ? c : "incidencia";
+    }
+
+    static long hora(String iso) {
+        final long t = Lectores.fechaUtc("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", iso);
+        return t > 0 ? t : Lectores.fechaUtc("yyyy-MM-dd'T'HH:mm:ssXXX", iso);
+    }
+
+    /**
+     * In force now. An end at midnight means that whole day, and an end equal to the start
+     * says nothing about when it finishes: both last one more day. Any other end is a
+     * forecast: two hours of margin, since hiding a live closure is the worse mistake.
+     */
+    static boolean vigente(JSONObject j, long ahoraMs) {
+        final long ini = hora(j.optString("inicio"));
+        if (ini > ahoraMs)
+            return false;
+        long fin = hora(j.optString("fin"));
+        if (fin <= 0)
+            return true;
+        if (fin <= ini || j.optString("fin").contains("T00:00:00"))
+            fin += 24 * 3600_000L;
+        else
+            fin += 2 * 3600_000L;
+        return fin > ahoraMs;
+    }
+
+    /** Closures in force that come without coordinates, so are not on the map. */
+    public static int sinSituar(List<byte[]> partes, long ahoraMs) {
+        int n = 0;
+        for (byte[] p : partes) {
+            try {
+                final JSONArray a = new JSONArray(new String(p, StandardCharsets.UTF_8));
+                for (int i = 0; i < a.length(); i++) {
+                    final JSONObject j = a.getJSONObject(i);
+                    if (!j.has("lat1") && j.optString("clase").startsWith("cortada")
+                            && vigente(j, ahoraMs))
+                        n++;
+                }
+            } catch (JSONException e) {
+                // an unreadable part is already reported by leer()
+            }
+        }
+        return n;
     }
 
     /** The compact JSON back to things to draw. */
-    public static List<Rasgo> rasgos(String json) throws JSONException {
+    public static List<Rasgo> rasgos(String json, long ahoraMs) throws JSONException {
         final List<Rasgo> out = new ArrayList<>();
         final JSONArray a = new JSONArray(json);
         for (int i = 0; i < a.length(); i++) {
             final JSONObject j = a.getJSONObject(i);
+            if (!j.has("lat1") || !vigente(j, ahoraMs))
+                continue;
             final String clase = j.optString("clase");
+            final int origen = Math.max(0, Math.min(j.optInt("origen"), PREFIJOS.length - 1));
             final Rasgo r;
-            final String id = "dgt-" + j.optString("id", String.valueOf(i));
+            final String id = PREFIJOS[origen] + j.optString("id", String.valueOf(i));
             if (j.has("lat2"))
                 r = Rasgo.linea(id, new double[] {
                         j.getDouble("lat1"), j.getDouble("lat2")
@@ -254,14 +343,15 @@ public final class Dgt {
             final String km = j.optString("km");
             final String que = clase.startsWith("cortada")
                     ? (j.optString("gestion").equals("roadClosed") ? "Cortada" : "Calzada cortada")
-                    : cap(es(j.optString("detalle").isEmpty() ? j.optString("causa")
-                            : j.optString("detalle")));
+                    : cap(es(j.optString("detalle"), j.optString("causa")));
             r.titulo = que + (via.isEmpty() ? "" : " · " + via) + (km.isEmpty() ? "" : " km " + km);
             final StringBuilder b = new StringBuilder();
-            if (!j.optString("gestion").isEmpty())
-                b.append(cap(es(j.optString("gestion")))).append('\n');
+            if (TEXTO.containsKey(j.optString("gestion")))
+                b.append(cap(TEXTO.get(j.optString("gestion")))).append('\n');
             if (!j.optString("detalle").isEmpty())
-                b.append("Causa: ").append(es(j.optString("detalle"))).append('\n');
+                b.append("Causa: ").append(es(j.optString("detalle"), j.optString("causa"))).append('\n');
+            if (!j.optString("motivo").isEmpty())
+                b.append("Motivo: ").append(j.optString("motivo").replaceAll("\\s+", " ")).append('\n');
             if (!via.isEmpty())
                 b.append("Vía: ").append(via).append(km.isEmpty() ? "" : ", km " + km).append('\n');
             final String lugar = (j.optString("municipio") + ", " + j.optString("provincia"))
@@ -270,13 +360,17 @@ public final class Dgt {
                 b.append(lugar).append('\n');
             if (!j.optString("sentido").isEmpty())
                 b.append("Sentido: ").append(j.optString("sentido")).append('\n');
-            final long t = Lectores.fechaUtc("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", j.optString("inicio"));
+            final long t = hora(j.optString("inicio"));
             if (t > 0) {
                 r.tiempoMs = t;
                 b.append("Desde: ").append(Lectores.horaLocal(t)).append('\n');
             }
-            b.append("Fuente: DGT (punto de acceso nacional, DATEX II). Cataluña y País Vasco "
-                    + "publican aparte.");
+            final long fin = hora(j.optString("fin"));
+            if (fin > t)
+                b.append("Hasta (previsto): ").append(j.optString("fin").contains("T00:00:00")
+                        ? Lectores.horaLocal(fin).substring(0, 5) : Lectores.horaLocal(fin)).append('\n');
+            b.append("Fuente: ").append(FUENTES[origen])
+                    .append(", punto de acceso nacional de tráfico.");
             r.detalle = b.toString();
             out.add(r);
         }

@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.carlosgt.atak.emergencias.Ajustes;
 import com.carlosgt.atak.emergencias.aemet.AemetClient;
+import com.carlosgt.atak.emergencias.datos.Dgt;
 import com.carlosgt.atak.emergencias.datos.Fuente;
 import com.carlosgt.atak.emergencias.datos.Rasgo;
 import com.carlosgt.atak.emergencias.net.Red;
@@ -44,6 +45,7 @@ public final class Servicio {
         public int elementos; // drawn, after the layer's filter
         public int total; // downloaded
         public String error;
+        public String aviso; // what is missing from data that did arrive
         public boolean descargando;
         public boolean recortado;
     }
@@ -60,6 +62,7 @@ public final class Servicio {
     private final Map<Fuente, List<Rasgo>> ultimos = new java.util.concurrent.ConcurrentHashMap<>();
     private final List<Runnable> oyentes = new CopyOnWriteArrayList<>();
     private volatile boolean parado;
+    private volatile String fallosCarreteras = "";
 
     public Servicio(Pintor pintor, Ajustes ajustes) {
         this.pintor = pintor;
@@ -178,6 +181,7 @@ public final class Servicio {
             guardar(f, partes);
             e.datosMs = System.currentTimeMillis();
             e.error = null;
+            e.aviso = f == Fuente.DGT ? avisoCarreteras(partes) : null;
             dibujar(f, rasgos);
         } catch (Exception ex) {
             Log.w(TAG, f.id + ": " + ex);
@@ -197,30 +201,8 @@ public final class Servicio {
     private List<byte[]> bajar(Fuente f) throws Exception {
         final List<byte[]> partes = new ArrayList<>();
         final String relay = ajustes.relay();
-        if (f == Fuente.DGT) {
-            // ~4 MB of XML: to a file and filtered from there, never whole in memory
-            final File xml = new File(com.carlosgt.atak.emergencias.Ajustes.carpeta("cache"),
-                    "dgt_bruto.xml");
-            try {
-                boolean hecho = false;
-                if (!relay.isEmpty()) {
-                    try {
-                        Red.aArchivo(relay + "/v1/dgt_0", xml, 64L << 20, ajustes.tokenRelay(), true);
-                        hecho = true;
-                    } catch (IOException e) {
-                        if (!"HTTP 404".equals(e.getMessage()))
-                            throw e;
-                    }
-                }
-                if (!hecho)
-                    Red.aArchivo(com.carlosgt.atak.emergencias.datos.Dgt.URL, xml, 64L << 20);
-                partes.clear();
-                partes.add(com.carlosgt.atak.emergencias.datos.Dgt.filtrar(xml));
-                return partes;
-            } finally {
-                xml.delete();
-            }
-        }
+        if (f == Fuente.DGT)
+            return carreteras();
         if (f == Fuente.AVISOS) {
             // 3-4 MB of CAP files: to a file and read from there one file at a time, never
             // whole in memory (as one byte[] it could run ATAK out of memory)
@@ -269,6 +251,73 @@ public final class Servicio {
         for (String u : urls)
             partes.add(Red.get(u));
         return partes;
+    }
+
+    /**
+     * The files of the DGT, Cataluña and the Basque Country. One that fails keeps its last
+     * data and is named in the panel; the layer only fails when none of them answers.
+     */
+    private List<byte[]> carreteras() throws Exception {
+        final List<byte[]> partes = new ArrayList<>();
+        final StringBuilder fallos = new StringBuilder();
+        Exception primero = null;
+        int bien = 0;
+        for (int i = 0; i < Dgt.URLS.length; i++) {
+            try {
+                partes.add(carretera(i));
+                bien++;
+            } catch (Exception e) {
+                Log.w(TAG, "carreteras, " + Dgt.ZONAS[i] + ": " + e);
+                if (primero == null)
+                    primero = e;
+                final File a = archivo(Fuente.DGT, i);
+                byte[] anterior = "[]".getBytes("UTF-8");
+                if (a.isFile())
+                    try (InputStream in = new FileInputStream(a)) {
+                        anterior = Red.leer(in, 64 * 1024 * 1024);
+                    }
+                partes.add(anterior);
+                fallos.append(fallos.length() == 0 ? "" : ", ").append(Dgt.ZONAS[i]);
+            }
+        }
+        if (bien == 0)
+            throw primero;
+        fallosCarreteras = fallos.toString();
+        return partes;
+    }
+
+    private byte[] carretera(int i) throws Exception {
+        // up to 4 MB of XML: to a file and filtered from there, never whole in memory
+        final File xml = new File(Ajustes.carpeta("cache"), "dgt_bruto_" + i + ".xml");
+        final String relay = ajustes.relay();
+        try {
+            boolean hecho = false;
+            if (!relay.isEmpty()) {
+                try {
+                    Red.aArchivo(relay + "/v1/dgt_" + i, xml, 64L << 20, ajustes.tokenRelay(), true);
+                    hecho = true;
+                } catch (IOException e) {
+                    if (!"HTTP 404".equals(e.getMessage()))
+                        throw e;
+                }
+            }
+            if (!hecho)
+                Red.aArchivo(Dgt.URLS[i], xml, 64L << 20);
+            return Dgt.filtrar(xml, i);
+        } finally {
+            xml.delete();
+        }
+    }
+
+    /** What the road layer does not show, for the panel; null when nothing is missing. */
+    private String avisoCarreteras(List<byte[]> partes) {
+        final int n = Dgt.sinSituar(partes, System.currentTimeMillis());
+        final String sin = n == 0 ? "" : n == 1 ? "1 corte sin coordenadas, fuera del mapa"
+                : n + " cortes sin coordenadas, fuera del mapa";
+        final String mal = fallosCarreteras.isEmpty() ? "" : "sin actualizar: " + fallosCarreteras;
+        if (sin.isEmpty() && mal.isEmpty())
+            return null;
+        return mal + (mal.isEmpty() || sin.isEmpty() ? "" : " · ") + sin;
     }
 
     private void dibujar(final Fuente f, List<Rasgo> rasgos) {
@@ -331,6 +380,8 @@ public final class Servicio {
         try {
             final List<Rasgo> rasgos = f.leer(partes, System.currentTimeMillis());
             estados.get(f).datosMs = fecha;
+            if (f == Fuente.DGT)
+                estados.get(f).aviso = avisoCarreteras(partes);
             dibujar(f, rasgos);
             avisar();
         } catch (Exception ex) {

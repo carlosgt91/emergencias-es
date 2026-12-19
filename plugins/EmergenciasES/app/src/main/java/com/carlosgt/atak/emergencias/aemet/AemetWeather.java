@@ -154,8 +154,7 @@ public final class AemetWeather {
 
     static String describe(Exception e) {
         if (e instanceof AemetClient.KeyProblem)
-            return Lang.t("Falta la clave de AEMET o no es válida (Preferencias de Emergencias ES).",
-                    "AEMET key missing or not valid (Emergencias ES preferences).");
+            return "Falta la clave de AEMET o no es válida (Preferencias de Emergencias ES).";
         final String m = e.getMessage();
         return m == null ? e.getClass().getSimpleName() : m;
     }
@@ -413,34 +412,34 @@ public final class AemetWeather {
         alertsText(r, b);
         if (r.obs != null) {
             final Obs o = r.obs;
-            b.append(Lang.t("OBSERVADO", "OBSERVED")).append(" · ").append(o.name)
+            b.append("OBSERVADO").append(" · ").append(o.name)
                     .append(String.format(com.carlosgt.atak.emergencias.Lang.LOCALE, " (%.0f km)", o.distKm))
                     .append('\n');
             if (!o.time.isEmpty())
                 b.append(obsTime(o.time, hh)).append('\n');
             if (!Double.isNaN(o.windMs))
-                b.append(Lang.t("Viento: ", "Wind: ")).append(ms(o.windMs))
+                b.append("Viento: ").append(ms(o.windMs))
                         .append(Double.isNaN(o.dirDeg) ? "" : String.format(Locale.US, " %03.0f°", o.dirDeg))
                         .append('\n');
             if (!Double.isNaN(o.gustMs))
-                b.append(Lang.t("Racha: ", "Gust: ")).append(ms(o.gustMs))
+                b.append("Racha: ").append(ms(o.gustMs))
                         .append(o.gustMs >= 10 ? "  ⚠" : "").append('\n');
             if (!Double.isNaN(o.tempC))
-                b.append(Lang.t("Temperatura: ", "Temperature: "))
+                b.append("Temperatura: ")
                         .append(String.format(com.carlosgt.atak.emergencias.Lang.LOCALE, "%.1f °C", o.tempC)).append('\n');
             if (!Double.isNaN(o.visKm))
-                b.append(Lang.t("Visibilidad: ", "Visibility: "))
+                b.append("Visibilidad: ")
                         .append(String.format(com.carlosgt.atak.emergencias.Lang.LOCALE, "%.0f km", o.visKm)).append('\n');
             if (!Double.isNaN(o.precMm) && o.precMm > 0)
-                b.append(Lang.t("Precipitación: ", "Precipitation: "))
+                b.append("Precipitación: ")
                         .append(String.format(com.carlosgt.atak.emergencias.Lang.LOCALE, "%.1f mm", o.precMm)).append('\n');
         } else if (r.obsError != null) {
-            b.append(Lang.t("Observación no disponible: ", "Observation not available: "))
+            b.append("Observación no disponible: ")
                     .append(r.obsError).append('\n');
         }
         b.append('\n');
         if (r.municipio != null)
-            b.append(Lang.t("PREDICCIÓN · ", "FORECAST · ")).append(r.municipio.name)
+            b.append("PREDICCIÓN · ").append(r.municipio.name)
                     .append(String.format(com.carlosgt.atak.emergencias.Lang.LOCALE, " (%.0f km)", r.municipioKm))
                     .append('\n');
         if (!r.hours.isEmpty()) {
@@ -451,7 +450,7 @@ public final class AemetWeather {
                 if (!Double.isNaN(h.windKmh))
                     b.append(h.windDir).append(' ').append(String.format(Locale.US, "%.0f", h.windKmh));
                 if (!Double.isNaN(h.gustKmh))
-                    b.append(Lang.t(" (racha ", " (gust ")).append(String.format(Locale.US, "%.0f", h.gustKmh))
+                    b.append(" (racha ").append(String.format(Locale.US, "%.0f", h.gustKmh))
                             .append(')').append(h.gustKmh >= 36 ? "⚠" : "");
                 b.append(" km/h");
                 if (!Double.isNaN(h.probPrecip) && h.probPrecip > 0)
@@ -459,20 +458,17 @@ public final class AemetWeather {
                 if (!Double.isNaN(h.probStorm) && h.probStorm > 0)
                     b.append(String.format(Locale.US, "  ⚡%.0f%%", h.probStorm));
                 if (!h.sky.isEmpty())
-                    b.append("  ").append(Lang.es() ? h.sky : skyEn(h.sky));
+                    b.append("  ").append(h.sky);
                 b.append('\n');
             }
         } else if (r.forecastError != null) {
-            b.append(Lang.t("Predicción no disponible: ", "Forecast not available: "))
+            b.append("Predicción no disponible: ")
                     .append(r.forecastError).append('\n');
         }
-        b.append('\n').append(Lang.t("Fuente: AEMET (© AEMET).", "Source: AEMET (© AEMET)."));
+        b.append('\n').append("Fuente: AEMET (© AEMET).");
         if (gusty(r))
-            b.append(' ').append(Lang.t(
-                    "⚠ racha de 10 m/s (36 km/h) o más: por encima del límite habitual de drones"
-                            + " pequeños; compruebe el de su aeronave.",
-                    "⚠ gust of 10 m/s (36 km/h) or more: above the usual limit of small drones;"
-                            + " check your aircraft's."));
+            b.append(' ').append("⚠ racha de 10 m/s (36 km/h) o más: por encima del límite habitual de drones"
+                            + " pequeños; compruebe el de su aeronave.");
         return b.toString();
     }
 
@@ -481,7 +477,7 @@ public final class AemetWeather {
         final SimpleDateFormat dh = new SimpleDateFormat("EEE d HH:mm", com.carlosgt.atak.emergencias.Lang.LOCALE);
         dh.setTimeZone(TimeZone.getTimeZone(canary(r) ? "Atlantic/Canary" : "Europe/Madrid"));
         if (r.alerts != null && !r.alerts.isEmpty()) {
-            b.append(Lang.t("AVISOS AEMET (Meteoalerta)", "AEMET WARNINGS (Meteoalerta)"))
+            b.append("AVISOS AEMET (Meteoalerta)")
                     .append('\n');
             for (AemetAlerts.Alert a : r.alerts) {
                 b.append(a.rank() == 3 ? "🟥 " : a.rank() == 2 ? "🟧 " : "🟨 ")
@@ -496,137 +492,11 @@ public final class AemetWeather {
             }
             b.append('\n');
         } else if (r.alerts != null) {
-            b.append(Lang.t("Sin avisos de AEMET en esta posición.",
-                    "No AEMET warnings at this position.")).append("\n\n");
+            b.append("Sin avisos de AEMET en esta posición.").append("\n\n");
         } else if (r.alertsError != null) {
-            b.append(Lang.t("Avisos no disponibles: ", "Warnings not available: "))
+            b.append("Avisos no disponibles: ")
                     .append(r.alertsError).append("\n\n");
         }
-    }
-
-    /** Maps official AEMET sky descriptions (codes 11-82 and variants) to English. */
-    static String skyEn(String es) {
-        if (es == null || es.isEmpty())
-            return es;
-        final String trimmed = es.trim();
-        final String lower = trimmed.toLowerCase(Locale.ROOT);
-        final boolean night;
-        final String key;
-        if (lower.endsWith(" noche")) {
-            night = true;
-            key = lower.substring(0, lower.length() - 6).trim();
-        } else {
-            night = false;
-            key = lower;
-        }
-        final String en;
-        switch (key) {
-            case "despejado":
-                en = "Clear";
-                break;
-            case "poco nuboso":
-                en = "Partly cloudy";
-                break;
-            case "intervalos nubosos":
-                en = "Cloudy intervals";
-                break;
-            case "nuboso":
-                en = "Cloudy";
-                break;
-            case "muy nuboso":
-                en = "Very cloudy";
-                break;
-            case "cubierto":
-                en = "Overcast";
-                break;
-            case "nubes altas":
-                en = "High clouds";
-                break;
-            case "intervalos nubosos con lluvia":
-                en = "Cloudy intervals with rain";
-                break;
-            case "nuboso con lluvia":
-                en = "Cloudy with rain";
-                break;
-            case "muy nuboso con lluvia":
-                en = "Very cloudy with rain";
-                break;
-            case "cubierto con lluvia":
-                en = "Overcast with rain";
-                break;
-            case "intervalos nubosos con nieve":
-                en = "Cloudy intervals with snow";
-                break;
-            case "nuboso con nieve":
-                en = "Cloudy with snow";
-                break;
-            case "muy nuboso con nieve":
-                en = "Very cloudy with snow";
-                break;
-            case "cubierto con nieve":
-                en = "Overcast with snow";
-                break;
-            case "intervalos nubosos con lluvia escasa":
-                en = "Cloudy intervals with light rain";
-                break;
-            case "nuboso con lluvia escasa":
-                en = "Cloudy with light rain";
-                break;
-            case "muy nuboso con lluvia escasa":
-                en = "Very cloudy with light rain";
-                break;
-            case "cubierto con lluvia escasa":
-                en = "Overcast with light rain";
-                break;
-            case "intervalos nubosos con tormenta":
-                en = "Cloudy intervals with thunderstorm";
-                break;
-            case "nuboso con tormenta":
-                en = "Cloudy with thunderstorm";
-                break;
-            case "muy nuboso con tormenta":
-                en = "Very cloudy with thunderstorm";
-                break;
-            case "cubierto con tormenta":
-                en = "Overcast with thunderstorm";
-                break;
-            case "intervalos nubosos con tormenta y lluvia escasa":
-                en = "Cloudy intervals with thunderstorm and light rain";
-                break;
-            case "nuboso con tormenta y lluvia escasa":
-                en = "Cloudy with thunderstorm and light rain";
-                break;
-            case "muy nuboso con tormenta y lluvia escasa":
-                en = "Very cloudy with thunderstorm and light rain";
-                break;
-            case "cubierto con tormenta y lluvia escasa":
-                en = "Overcast with thunderstorm and light rain";
-                break;
-            case "intervalos nubosos con nieve escasa":
-                en = "Cloudy intervals with light snow";
-                break;
-            case "nuboso con nieve escasa":
-                en = "Cloudy with light snow";
-                break;
-            case "muy nuboso con nieve escasa":
-                en = "Very cloudy with light snow";
-                break;
-            case "cubierto con nieve escasa":
-                en = "Overcast with light snow";
-                break;
-            case "niebla":
-                en = "Fog";
-                break;
-            case "bruma":
-                en = "Mist";
-                break;
-            case "calima":
-                en = "Haze";
-                break;
-            default:
-                return es;
-        }
-        return night ? en + " night" : en;
     }
 
     /** Canarias keep their own clock: west of 12° W is the islands. */
@@ -650,7 +520,7 @@ public final class AemetWeather {
     static String obsTime(String t, SimpleDateFormat local) {
         try {
             final SimpleDateFormat in = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.US);
-            return local.format(in.parse(t)) + Lang.t(" (hora local)", " (local time)");
+            return local.format(in.parse(t)) + " (hora local)";
         } catch (Exception e) {
             return t.replace('T', ' ') + " UTC";
         }

@@ -5,7 +5,7 @@
 # Emergencias ES
 
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.9-blue.svg)](https://tak.gov)
-[![Versión](https://img.shields.io/badge/Versión-v0.2.1-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.2.1)
+[![Versión](https://img.shields.io/badge/Versión-v0.2.2-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.2.2)
 [![Firmado](https://img.shields.io/badge/APK-firmado%20por%20tak.gov-success.svg)](#-instalación)
 [![Licencia](https://img.shields.io/badge/Licencia-uso%20no%20comercial-lightgrey.svg)](AVISOS.md)
 
@@ -13,7 +13,7 @@
 *Incendios, inundaciones, terremotos, avisos meteorológicos y carreteras cortadas,*  
 *con zonas, sectores, personas buscadas y perímetros compartidos con todo el equipo.*
 
-### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.1/ATAK-Plugin-EmergenciasES-0.2.1--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.1/Emergencias-ES-0.2.1-manual.pdf)
+### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.2/ATAK-Plugin-EmergenciasES-0.2.2--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.2/Emergencias-ES-0.2.2-manual.pdf)
 
 </div>
 
@@ -48,9 +48,9 @@ ATAK no trae, y añade las herramientas que hacen falta sobre el terreno.
 | 🌍 **Terremotos** | Últimos 10 días, desde magnitud 2, 3 o 4 | IGN | No |
 | 🌊 **Activaciones Copernicus** | Zonas inundadas y daños en edificios y vías | Copernicus EMS | No |
 | ⚠️ **Avisos meteorológicos** | Meteoalerta por niveles | AEMET | Gratuita |
-| 🚧 **Carreteras** | Cortes, inundaciones, desprendimientos y peligros | DGT | No |
+| 🚧 **Carreteras** | Cortes, inundaciones, desprendimientos y peligros | DGT, Servei Català de Trànsit y Trafikoa | No |
 
-La capa de carreteras no incluye Cataluña ni el País Vasco, que tienen su propio servicio de tráfico.
+La capa de carreteras cubre toda España. Algunos cortes se publican sin coordenadas y no se pueden dibujar: el panel indica cuántos.
 
 ---
 
@@ -80,7 +80,7 @@ La capa de carreteras no incluye Cataluña ni el País Vasco, que tienen su prop
 
 | Versión | Fichero | ATAK |
 | :--- | :--- | :--- |
-| **0.2.1** | [`ATAK-Plugin-EmergenciasES-0.2.1--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.1/ATAK-Plugin-EmergenciasES-0.2.1--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
+| **0.2.2** | [`ATAK-Plugin-EmergenciasES-0.2.2--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.2/ATAK-Plugin-EmergenciasES-0.2.2--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
 
 1. Instale **ATAK-CIV 5.9** desde Google Play o [tak.gov](https://tak.gov). El plugin no carga en otras versiones.
 2. Descargue el APK en el móvil y ábralo para instalarlo.
@@ -154,7 +154,7 @@ Instrucciones en [`relay/`](relay/README.md).
 | NASA FIRMS | Datos abiertos de la NASA |
 | Terremotos | Instituto Geográfico Nacional |
 | Avisos y tiempo | © AEMET |
-| Carreteras | Dirección General de Tráfico, punto de acceso nacional |
+| Carreteras | Dirección General de Tráfico, Servei Català de Trànsit y Trafikoa (Gobierno Vasco), punto de acceso nacional |
 | Zonas inundables | Ministerio para la Transición Ecológica y el Reto Demográfico (SNCZI) |
 | Puntos de agua y helipuertos | © colaboradores de OpenStreetMap (ODbL) |
 | Municipios | Wikidata (CC0) |

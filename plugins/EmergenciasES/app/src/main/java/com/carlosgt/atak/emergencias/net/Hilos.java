@@ -21,8 +21,7 @@ public final class Hilos implements ThreadFactory {
     @Override
     public synchronized Thread newThread(final Runnable r) {
         // Caught inside the thread's own run(): an UncaughtExceptionHandler alone is not
-        // enough, ATAK's crash reporter (ACRA) kills the app right after it (AeroZona,
-        // 2026-11-13, emulator). The executor has already replaced this worker.
+        // enough, ATAK's crash reporter (ACRA) kills the app right after it. The executor has already replaced this worker.
         final Thread t = new Thread(new Runnable() {
             @Override
             public void run() {

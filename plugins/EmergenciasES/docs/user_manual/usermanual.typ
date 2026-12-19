@@ -3,7 +3,7 @@
 
 #show: userguide.with(
   plugin-name: "Emergencias ES",
-  plugin-version: "0.2.1",
+  plugin-version: "0.2.2",
   platform: "ATAK",
   platform-version: "5.9.0",
 )
@@ -59,10 +59,12 @@
   - *Sismos IGN:* últimos 10 días, coloreados por magnitud.
   - *Activaciones Copernicus EMS* en España.
   - *Avisos AEMET* (Meteoalerta), por nivel (requiere clave).
-  - *Carreteras cortadas y peligros (DGT)*: cortes de carretera y de calzada
+  - *Carreteras cortadas y peligros* (DGT, Servei Català de Trànsit y Trafikoa): cortes de carretera y de calzada
     (rojo), inundaciones (azul), desprendimientos y aludes (marrón), otros
     peligros en la vía (naranja) y meteorología adversa (amarillo). Los cortes de
-    carril por obras no se muestran. No incluye Cataluña ni el País Vasco.
+    carril por obras no se muestran. Algunos cortes se publican sin coordenadas y
+    no salen en el mapa: el panel dice cuántos faltan y si alguno de los tres
+    servicios no responde.
 
   Toque cualquier elemento para ver su ficha. *Actualizar* recarga todas las capas.
 ]

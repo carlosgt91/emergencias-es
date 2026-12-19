@@ -68,6 +68,10 @@ def construir_fuentes() -> dict:
     # ~4 MB de DATEX II; el plugin lo filtra al leerlo (datos/Dgt.java)
     f["dgt_0"] = ("https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml",
                   10 * 60, "application/xml")
+    # Cataluña (SCT) y País Vasco (Trafikoa), DATEX II 1.0 (datos/Datex1.java)
+    for n, zona in ((1, "sct"), (2, "dt-gv")):
+        f[f"dgt_{n}"] = (f"https://nap.dgt.es/datex2/{zona}/SituationPublication/all/content.xml",
+                         10 * 60, "application/xml")
     f["copernicus_0"] = ("https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/"
                          "public-activations-info/?country=Spain&limit=100", 60 * 60, "application/json")
     if CLAVE_AEMET:
