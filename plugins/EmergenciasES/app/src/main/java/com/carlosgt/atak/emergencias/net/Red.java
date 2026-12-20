@@ -36,6 +36,7 @@ public final class Red {
             "rapidmapping.s3.amazonaws.com",
             "opendata.aemet.es",
             "nap.dgt.es",
+            "datos.chduero.es",
             "servicios.idee.es",
             "overpass-api.de",
             "overpass.private.coffee",

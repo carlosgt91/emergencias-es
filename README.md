@@ -5,7 +5,7 @@
 # Emergencias ES
 
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.9-blue.svg)](https://tak.gov)
-[![Versión](https://img.shields.io/badge/Versión-v0.2.2-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.2.2)
+[![Versión](https://img.shields.io/badge/Versión-v0.3.1-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.3.1)
 [![Firmado](https://img.shields.io/badge/APK-firmado%20por%20tak.gov-success.svg)](#-instalación)
 [![Licencia](https://img.shields.io/badge/Licencia-uso%20no%20comercial-lightgrey.svg)](AVISOS.md)
 
@@ -13,7 +13,7 @@
 *Incendios, inundaciones, terremotos, avisos meteorológicos y carreteras cortadas,*  
 *con zonas, sectores, personas buscadas y perímetros compartidos con todo el equipo.*
 
-### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.2/ATAK-Plugin-EmergenciasES-0.2.2--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.2/Emergencias-ES-0.2.2-manual.pdf)
+### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.3.1/ATAK-Plugin-EmergenciasES-0.3.1--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.3.1/Emergencias-ES-0.3.1-manual.pdf)
 
 </div>
 
@@ -49,8 +49,9 @@ ATAK no trae, y añade las herramientas que hacen falta sobre el terreno.
 | 🌊 **Activaciones Copernicus** | Zonas inundadas y daños en edificios y vías | Copernicus EMS | No |
 | ⚠️ **Avisos meteorológicos** | Meteoalerta por niveles | AEMET | Gratuita |
 | 🚧 **Carreteras** | Cortes, inundaciones, desprendimientos y peligros | DGT, Servei Català de Trànsit y Trafikoa | No |
+| 💧 **Nivel de los ríos** | Nivel y caudal por umbral, solo en la cuenca del Duero | CHD | No |
 
-La capa de carreteras cubre toda España. Algunos cortes se publican sin coordenadas y no se pueden dibujar: el panel indica cuántos.
+La capa de carreteras cubre toda España. Algunos cortes se publican sin coordenadas y no se pueden dibujar: el panel indica cuántos. De los tramos de más de 5 km se marcan solo los dos extremos, porque la fuente no da el trazado.
 
 ---
 
@@ -80,7 +81,7 @@ La capa de carreteras cubre toda España. Algunos cortes se publican sin coorden
 
 | Versión | Fichero | ATAK |
 | :--- | :--- | :--- |
-| **0.2.2** | [`ATAK-Plugin-EmergenciasES-0.2.2--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.2.2/ATAK-Plugin-EmergenciasES-0.2.2--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
+| **0.3.1** | [`ATAK-Plugin-EmergenciasES-0.3.1--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.3.1/ATAK-Plugin-EmergenciasES-0.3.1--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
 
 1. Instale **ATAK-CIV 5.9** desde Google Play o [tak.gov](https://tak.gov). El plugin no carga en otras versiones.
 2. Descargue el APK en el móvil y ábralo para instalarlo.
@@ -107,7 +108,7 @@ está el manual:
 * **Es una ayuda, no una fuente oficial.** No sustituye al 112, a la dirección de la emergencia ni a los avisos de cada organismo.
 * **Los puntos de agua no son un inventario.** Solo aparece lo que han cartografiado los voluntarios de OpenStreetMap; compruébelo sobre el terreno.
 * **El marcaje INSARAG** debe validarse con su unidad antes de usarlo en operaciones.
-* **Es una versión temprana (0.2).** La versión firmada se ha probado en un Samsung S21 con ATAK 5.9; las capas con clave, solo en versiones anteriores. [Cuente lo que falle](https://github.com/carlosgt91/emergencias-es/issues), sin incluir datos reales de una intervención.
+* **Es una versión temprana (0.3).** La versión firmada se ha probado en un Samsung S21 con ATAK 5.9; las capas con clave, solo en versiones anteriores. [Cuente lo que falle](https://github.com/carlosgt91/emergencias-es/issues), sin incluir datos reales de una intervención.
 
 ---
 
@@ -129,6 +130,7 @@ está el manual:
 | `www.ign.es` | Terremotos |
 | `opendata.aemet.es` | AEMET (con clave) |
 | `nap.dgt.es` | Carreteras |
+| `datos.chduero.es` | Nivel de los ríos (Duero) |
 | `servicios.idee.es` | Zonas inundables |
 | `overpass-api.de`, `overpass.private.coffee`, `overpass.kumi.systems` | Puntos de agua |
 
@@ -155,6 +157,7 @@ Instrucciones en [`relay/`](relay/README.md).
 | Terremotos | Instituto Geográfico Nacional |
 | Avisos y tiempo | © AEMET |
 | Carreteras | Dirección General de Tráfico, Servei Català de Trànsit y Trafikoa (Gobierno Vasco), punto de acceso nacional |
+| Nivel de los ríos | Confederación Hidrográfica del Duero, portal de datos abiertos (datos provisionales) |
 | Zonas inundables | Ministerio para la Transición Ecológica y el Reto Demográfico (SNCZI) |
 | Puntos de agua y helipuertos | © colaboradores de OpenStreetMap (ODbL) |
 | Municipios | Wikidata (CC0) |

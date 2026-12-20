@@ -134,6 +134,24 @@ public final class Dgt {
         }
     }
 
+    /** The kilometre post of one end of a stretch, "" when not given (DATEX II 1.0). */
+    private static String kmDe(String rec, String nombre) {
+        final Matcher m = Pattern.compile("<(?:\\w+:)?" + nombre + "[\\s>]").matcher(rec);
+        return m.find() ? tag(rec.substring(m.end()), "kilometerPoint") : "";
+    }
+
+    /**
+     * The source gives only the two ends of a stretch. Joined by a straight line, one of a few
+     * km follows the road well enough; "A-5, km 4 to 407" crossed half of Spain away from it.
+     * Longer than this, the two ends are drawn as points.
+     */
+    static final double LINEA_MAX_KM = 5;
+
+    private static double distanciaKm(double lat1, double lon1, double lat2, double lon2) {
+        return Math.hypot(lat2 - lat1, (lon2 - lon1) * Math.cos(Math.toRadians((lat1 + lat2) / 2)))
+                * 111.2;
+    }
+
     private static final Pattern DETALLE =
             Pattern.compile("<(?:\\w+:)?(\\w+Type)>([^<]+)</");
 
@@ -195,6 +213,8 @@ public final class Dgt {
         if (z != null && (z[0] != a[0] || z[1] != a[1])) {
             j.put("lat2", z[0]);
             j.put("lon2", z[1]);
+            j.put("km1", kmDe(rec, "from"));
+            j.put("km2", kmDe(rec, "to"));
         }
     }
 
@@ -315,6 +335,20 @@ public final class Dgt {
         return n;
     }
 
+    /** The DGT gives the direction as a code; the others, as a place name, left as it is. */
+    static String sentido(String s) {
+        switch (s) {
+            case "both":
+                return "ambos";
+            case "positive":
+                return "kilometraje creciente";
+            case "negative":
+                return "kilometraje decreciente";
+            default:
+                return s;
+        }
+    }
+
     /** The compact JSON back to things to draw. */
     public static List<Rasgo> rasgos(String json, long ahoraMs) throws JSONException {
         final List<Rasgo> out = new ArrayList<>();
@@ -327,7 +361,9 @@ public final class Dgt {
             final int origen = Math.max(0, Math.min(j.optInt("origen"), PREFIJOS.length - 1));
             final Rasgo r;
             final String id = PREFIJOS[origen] + j.optString("id", String.valueOf(i));
-            if (j.has("lat2"))
+            final boolean largo = j.has("lat2") && distanciaKm(j.getDouble("lat1"),
+                    j.getDouble("lon1"), j.getDouble("lat2"), j.getDouble("lon2")) > LINEA_MAX_KM;
+            if (j.has("lat2") && !largo)
                 r = Rasgo.linea(id, new double[] {
                         j.getDouble("lat1"), j.getDouble("lat2")
                 }, new double[] {
@@ -354,12 +390,18 @@ public final class Dgt {
                 b.append("Motivo: ").append(j.optString("motivo").replaceAll("\\s+", " ")).append('\n');
             if (!via.isEmpty())
                 b.append("Vía: ").append(via).append(km.isEmpty() ? "" : ", km " + km).append('\n');
+            if (largo) {
+                final String k1 = j.optString("km1"), k2 = j.optString("km2");
+                b.append("Tramo largo")
+                        .append(k1.isEmpty() || k2.isEmpty() ? "" : ", del km " + k1 + " al " + k2)
+                        .append(": se marcan sus dos extremos; la fuente no da el trazado.\n");
+            }
             final String lugar = (j.optString("municipio") + ", " + j.optString("provincia"))
                     .replaceAll("^, |, $", "");
             if (!lugar.isEmpty())
                 b.append(lugar).append('\n');
             if (!j.optString("sentido").isEmpty())
-                b.append("Sentido: ").append(j.optString("sentido")).append('\n');
+                b.append("Sentido: ").append(sentido(j.optString("sentido"))).append('\n');
             final long t = hora(j.optString("inicio"));
             if (t > 0) {
                 r.tiempoMs = t;
@@ -373,6 +415,14 @@ public final class Dgt {
                     .append(", punto de acceso nacional de tráfico.");
             r.detalle = b.toString();
             out.add(r);
+            if (largo) {
+                final Rasgo f = Rasgo.punto(id + "-fin", j.getDouble("lat2"), j.getDouble("lon2"));
+                f.color = r.color;
+                f.titulo = r.titulo;
+                f.detalle = r.detalle;
+                f.tiempoMs = r.tiempoMs;
+                out.add(f);
+            }
         }
         return out;
     }

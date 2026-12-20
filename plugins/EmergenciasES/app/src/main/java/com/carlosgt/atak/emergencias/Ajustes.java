@@ -63,18 +63,21 @@ public final class Ajustes {
     private static final String FILTRO_AVISO = "emergencias_filtro_aviso_min";
     private static final String FILTRO_FOCOS = "emergencias_filtro_focos_horas";
     private static final String FILTRO_SISMO = "emergencias_filtro_sismo_mag";
+    private static final String FILTRO_RIO = "emergencias_filtro_rio_min";
 
     public com.carlosgt.atak.emergencias.datos.Filtros filtros() {
         final com.carlosgt.atak.emergencias.datos.Filtros x = new com.carlosgt.atak.emergencias.datos.Filtros();
         x.avisoMin = p.getInt(FILTRO_AVISO, x.avisoMin);
         x.focosHoras = p.getInt(FILTRO_FOCOS, x.focosHoras);
         x.sismoMag = p.getFloat(FILTRO_SISMO, (float) x.sismoMag);
+        x.rioMin = p.getInt(FILTRO_RIO, x.rioMin);
         return x;
     }
 
     public void filtros(com.carlosgt.atak.emergencias.datos.Filtros x) {
         p.edit().putInt(FILTRO_AVISO, x.avisoMin).putInt(FILTRO_FOCOS, x.focosHoras)
-                .putFloat(FILTRO_SISMO, (float) x.sismoMag).apply();
+                .putFloat(FILTRO_SISMO, (float) x.sismoMag)
+                .putInt(FILTRO_RIO, x.rioMin).apply();
     }
 
     public void registrar(SharedPreferences.OnSharedPreferenceChangeListener l) {

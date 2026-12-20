@@ -83,7 +83,8 @@ def test_token(servidor, monkeypatch):
 def test_mismos_ids_que_el_plugin():
     ids = set(relay.FUENTES)
     assert {"effis_focos_0", "effis_focos_1", "effis_perimetros_0", "effis_perimetros_1",
-            "ign_sismos_0", "copernicus_0", "dgt_0", "dgt_1", "dgt_2"} <= ids
+            "ign_sismos_0", "copernicus_0", "dgt_0", "dgt_1", "dgt_2",
+            "chd_aforos_0"} <= ids
     assert not any(i.startswith(("firms_", "aemet_")) for i in ids)  # sin claves
 
 

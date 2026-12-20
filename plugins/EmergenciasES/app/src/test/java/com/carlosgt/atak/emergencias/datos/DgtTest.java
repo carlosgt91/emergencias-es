@@ -38,7 +38,8 @@ public class DgtTest {
         final JSONArray a = new JSONArray(new String(Dgt.filtrar(xml, 0), StandardCharsets.UTF_8));
         assertEquals(6, a.length());
         final List<Rasgo> r = Dgt.rasgos(a.toString(), AHORA);
-        assertEquals(6, r.size());
+        // one of the 6 is 60 km long: its two ends
+        assertEquals(7, r.size());
         boolean cortada = false, inundacion = false, desprendimiento = false;
         for (Rasgo x : r) {
             assertTrue(x.detalle.contains("Fuente: DGT"));
@@ -66,6 +67,26 @@ public class DgtTest {
         } finally {
             f.delete();
         }
+    }
+
+    /** A-5 km 4 to 407 was a straight line of 326 km across the map. */
+    @Test
+    public void tramoLargoPorSusExtremos() throws Exception {
+        final String rec = "<sit:situationRecord id=\"1\"><causeType>poorEnvironment</causeType>"
+                + "<roadName>A-5</roadName><to><latitude>%s</latitude><longitude>%s</longitude>"
+                + "<kilometerPoint>%s</kilometerPoint></to><from><latitude>40.40801</latitude>"
+                + "<longitude>-3.744106</longitude><kilometerPoint>4.0</kilometerPoint></from>"
+                + "</sit:situationRecord>";
+        final List<Rasgo> l = Dgt.rasgos(new JSONArray().put(Dgt.registro(String.format(rec,
+                "38.885223", "-7.0267754", "407.0"))).toString(), AHORA);
+        assertEquals(2, l.size());
+        assertTrue(!l.get(0).linea && !l.get(1).linea && !l.get(0).id.equals(l.get(1).id));
+        assertEquals(38.885223, l.get(1).lat[0], 1e-6);
+        assertTrue(l.get(1).detalle, l.get(1).detalle.contains("del km 4.0 al 407.0"));
+        final List<Rasgo> c = Dgt.rasgos(new JSONArray().put(Dgt.registro(String.format(rec,
+                "40.39", "-3.77", "7.0"))).toString(), AHORA);
+        assertEquals(1, c.size());
+        assertTrue(c.get(0).linea && !c.get(0).detalle.contains("Tramo largo"));
     }
 
     @Test
@@ -132,5 +153,7 @@ public class DgtTest {
         assertEquals("", Datex1.km(""));
         assertEquals("accidente", Dgt.es("rearCollision", "accident"));
         assertEquals("incidencia", Dgt.es("algoNuevo", "otraCosa"));
+        assertEquals("ambos", Dgt.sentido("both"));
+        assertEquals("Girona", Dgt.sentido("Girona"));
     }
 }

@@ -17,6 +17,8 @@ Data layers (refreshed automatically, kept on the device for offline use):
   - AEMET weather warnings (personal key)
   - Road closures and hazards (DGT, Servei Català de Trànsit and Trafikoa,
     from the DGT national access point, DATEX II)
+  - River level and flow of the Duero basin against its warning thresholds
+    (Confederación Hidrográfica del Duero, provisional data)
 
 Field tools (everything created is a normal ATAK item, shared over CoT):
 
@@ -44,8 +46,17 @@ service directly.
 _________________________________________________________________
 STATUS
 
-Version 0.2.2, for ATAK-CIV 5.9, signed by tak.gov on 2026-12-16 and run on a Samsung
-S21 with the official ATAK-CIV 5.9.0.3 (layers without a key). New since 0.2.1:
+Version 0.3.1, for ATAK-CIV 5.9, signed by tak.gov on 2026-12-20 and run on a Samsung
+S21 with the official ATAK-CIV 5.9.0.3 (layers without a key). New since 0.3.0: a road incident whose ends are more
+than 5 km apart is drawn as its two ends, not as a straight line away from the road
+(the source gives no path).
+
+Version 0.3.0 was signed by tak.gov on 2026-12-19 and run on a Samsung S21 with the
+official ATAK-CIV 5.9.0.3. New since 0.2.2: river level and flow of the Duero basin, with a filter by warning
+threshold.
+
+Version 0.2.2 was signed by tak.gov on 2026-12-16 and run on a Samsung S21 with the
+official ATAK-CIV 5.9.0.3 (layers without a key). New since 0.2.1:
 the road layer also covers Cataluña and the Basque Country, leaves out works that
 have not started or have ended, and says how many closures come without coordinates.
 
@@ -74,6 +85,7 @@ PORTS REQUIRED
     rapidmapping.emergency.copernicus.eu Copernicus EMS activations/products
     opendata.aemet.es                    AEMET (only with a key)
     nap.dgt.es                           road incidents (DGT, Cataluña, Basque Country)
+    datos.chduero.es                     river gauges, Duero basin
     servicios.idee.es                    flood-hazard zones (WMS)
     overpass-api.de, overpass.private.coffee, overpass.kumi.systems
                                          OpenStreetMap water points
@@ -129,5 +141,6 @@ DEVELOPER NOTES
 
   Data sources and ownership: EFFIS and Copernicus EMS (European Union, CC BY
   4.0); NASA FIRMS (NASA open data); IGN; AEMET (© AEMET); DGT, Servei Català de
-  Trànsit and Trafikoa (national access point); SNCZI (Ministerio para la Transición Ecológica y el Reto Demográfico,
+  Trànsit and Trafikoa (national access point); Confederación Hidrográfica del
+  Duero (open data portal, provisional data); SNCZI (Ministerio para la Transición Ecológica y el Reto Demográfico,
   via IDEE INSPIRE WMS); OpenStreetMap (© OpenStreetMap contributors, ODbL).

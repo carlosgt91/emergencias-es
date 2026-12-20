@@ -163,7 +163,7 @@ public class LectoresTest {
             if (f != Fuente.AVISOS)
                 assertEquals(f.name(), f.partes(), f.urls("k").size());
         assertEquals(Fuente.SISMOS, Fuente.porId("ign_sismos"));
-        assertTrue(Arrays.asList(Fuente.values()).size() == 7); // + DGT
+        assertTrue(Arrays.asList(Fuente.values()).size() == 8); // + RIOS
     }
 
     @Test

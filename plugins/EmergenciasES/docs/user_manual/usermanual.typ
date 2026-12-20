@@ -3,7 +3,7 @@
 
 #show: userguide.with(
   plugin-name: "Emergencias ES",
-  plugin-version: "0.2.2",
+  plugin-version: "0.3.1",
   platform: "ATAK",
   platform-version: "5.9.0",
 )
@@ -61,10 +61,13 @@
   - *Avisos AEMET* (Meteoalerta), por nivel (requiere clave).
   - *Carreteras cortadas y peligros* (DGT, Servei Català de Trànsit y Trafikoa): cortes de carretera y de calzada
     (rojo), inundaciones (azul), desprendimientos y aludes (marrón), otros
-    peligros en la vía (naranja) y meteorología adversa (amarillo). Los cortes de
-    carril por obras no se muestran. Algunos cortes se publican sin coordenadas y
+    peligros en la vía (naranja) y meteorología adversa (amarillo). De los
+    tramos de más de 5 km se marcan solo los dos extremos, porque la fuente no da
+    el trazado. Los cortes de carril por obras no se muestran. Algunos cortes se publican sin coordenadas y
     no salen en el mapa: el panel dice cuántos faltan y si alguno de los tres
     servicios no responde.
+  - *Nivel de los ríos: Duero (CHD):* nivel y caudal de las estaciones de la cuenca
+    del Duero, por umbral. Son datos provisionales; el resto de cuencas no está.
 
   Toque cualquier elemento para ver su ficha. *Actualizar* recarga todas las capas.
 ]
@@ -75,9 +78,10 @@
 
 - *Filtros* (flecha *▾* de cada capa): focos de las últimas 6, 12, 24 o 48 horas;
   sismos desde magnitud 2, 3 o 4; avisos de AEMET todos, naranja y rojo, o solo
-  rojo. Cambiar un filtro no vuelve a descargar los datos.
+  rojo; ríos desde el umbral amarillo, naranja o rojo. Cambiar un filtro no vuelve a descargar los datos.
 - *Por defecto* los avisos de AEMET muestran solo *naranja y rojo*. Para ver los
-  amarillos, elija *Todos*.
+  amarillos, elija *Todos*. Los ríos muestran solo las estaciones que superan un
+  umbral; con *Todas* salen también las normales y las que no tienen dato.
 - *Activar todo* y *Desactivar todo* actúan sobre las capas que pueden funcionar:
   las que necesitan clave se quedan apagadas si no la tienen.
 - Las capas aparecen también en el *Gestor de capas* de ATAK, dentro de

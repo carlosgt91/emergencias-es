@@ -315,6 +315,9 @@ public final class Panel {
                 if (com.carlosgt.atak.emergencias.datos.Filtros.MAGNITUDES[i] == fx.sismoMag)
                     k = i;
             elegido = k;
+        } else if (f == Fuente.RIOS) {
+            textos = new String[] {"Todas", "Amarillo o más", "Naranja y rojo", "Solo rojo"};
+            elegido = Math.max(0, Math.min(3, fx.rioMin));
         } else if (f == Fuente.FOCOS_EFFIS || f == Fuente.FOCOS_FIRMS) {
             textos = new String[] {"6 h", "12 h", "24 h", "48 h", "Todo"};
             int k = 2;
@@ -344,6 +347,8 @@ public final class Panel {
                     n.avisoMin = i + 1;
                 } else if (f == Fuente.SISMOS) {
                     n.sismoMag = com.carlosgt.atak.emergencias.datos.Filtros.MAGNITUDES[i];
+                } else if (f == Fuente.RIOS) {
+                    n.rioMin = i;
                 } else {
                     n.focosHoras = com.carlosgt.atak.emergencias.datos.Filtros.HORAS[i];
                 }
@@ -386,6 +391,10 @@ public final class Panel {
                 return clave(new int[] {0xFFE53935, 0xFF1E88E5, 0xFF8B4513, 0xFFFFD700, 0xFFFB8C00},
                         new String[] {"cortada", "inundación", "desprendimiento", "meteorología", "otros"},
                         "");
+            case RIOS:
+                return clave(new int[] {0xFF2E9E4F, 0xFFFFD700, 0xFFFF8C00, 0xFFFF2020, 0xFF9E9E9E},
+                        new String[] {"normal", "amarillo", "naranja", "rojo", "sin dato o sin umbral"},
+                        "Solo la cuenca del Duero. Datos provisionales. Fuente: CHD.");
             default:
                 return "";
         }
@@ -585,6 +594,7 @@ public final class Panel {
         cabecera("Fuentes");
         nota("NASA FIRMS · Copernicus EMS y EFFIS (UE, CC BY 4.0) · IGN · AEMET · DGT · "
                 + "Servei Català de Trànsit · Trafikoa (Gobierno Vasco) · "
+                + "Confederación Hidrográfica del Duero (datos provisionales) · "
                 + "Zonas inundables: Ministerio para la Transición Ecológica y el Reto "
                 + "Demográfico (SNCZI, servicio INSPIRE de IDEE) · Puntos de agua: OpenStreetMap. "
                 + "Los focos por satélite llevan 1–3 h de retraso: no son el frente actual.");

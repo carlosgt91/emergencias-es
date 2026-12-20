@@ -68,6 +68,9 @@ def construir_fuentes() -> dict:
     # ~4 MB de DATEX II; el plugin lo filtra al leerlo (datos/Dgt.java)
     f["dgt_0"] = ("https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml",
                   10 * 60, "application/xml")
+    f["chd_aforos_0"] = ("https://datos.chduero.es/dataset/3bc3143d-bd3a-4344-870a-2a9f0b3494db/"
+                         "resource/ae2e72f4-9bb7-4933-b10b-71fdd71ec4b4/download/estado_aforos.json",
+                         10 * 60, "application/json")
     # Cataluña (SCT) y País Vasco (Trafikoa), DATEX II 1.0 (datos/Datex1.java)
     for n, zona in ((1, "sct"), (2, "dt-gv")):
         f[f"dgt_{n}"] = (f"https://nap.dgt.es/datex2/{zona}/SituationPublication/all/content.xml",
