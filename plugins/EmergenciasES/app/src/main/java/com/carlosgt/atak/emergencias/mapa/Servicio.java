@@ -6,9 +6,11 @@ import android.util.Log;
 
 import com.carlosgt.atak.emergencias.Ajustes;
 import com.carlosgt.atak.emergencias.aemet.AemetClient;
+import com.carlosgt.atak.emergencias.datos.Capa;
 import com.carlosgt.atak.emergencias.datos.Dgt;
 import com.carlosgt.atak.emergencias.datos.Fuente;
 import com.carlosgt.atak.emergencias.datos.Rasgo;
+import com.carlosgt.atak.emergencias.datos.Rios;
 import com.carlosgt.atak.emergencias.net.Red;
 
 import java.io.File;
@@ -32,7 +34,8 @@ import java.util.concurrent.TimeUnit;
  *
  * <p>Offline first: at start each layer is drawn from what is on disk, then refreshed
  * when due. A failed download keeps the last good data on the map and says how old it
- * is. With a relay configured, every part is read from it instead of the internet.
+ * is. With a relay configured, every part is read from it; if it does not answer, the
+ * layers this device can read on its own are read directly, and the panel says so.
  */
 public final class Servicio {
 
@@ -62,19 +65,37 @@ public final class Servicio {
     private final Map<Fuente, List<Rasgo>> ultimos = new java.util.concurrent.ConcurrentHashMap<>();
     private final List<Runnable> oyentes = new CopyOnWriteArrayList<>();
     private volatile boolean parado;
-    private volatile String fallosCarreteras = "";
+    /** Parts of a layer that did not answer last time, by name. */
+    private final Map<Fuente, String> fallosPartes =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    /** Layers read directly last time because the relay failed, and why. */
+    private final Map<Fuente, String> sinRelay =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    private final CapasServidor capas;
 
     public Servicio(Pintor pintor, Ajustes ajustes) {
         this.pintor = pintor;
         this.ajustes = ajustes;
         for (Fuente f : Fuente.values())
             estados.put(f, new Estado());
+        capas = new CapasServidor(pintor, ajustes, trabajo, new Runnable() {
+            @Override
+            public void run() {
+                avisar();
+            }
+        });
+    }
+
+    /** The layers of the unit's server, besides the plugin's own. */
+    public CapasServidor capas() {
+        return capas;
     }
 
     public void arrancar() {
         trabajo.execute(new Runnable() {
             @Override
             public void run() {
+                capas.desdeDisco();
                 for (Fuente f : Fuente.values())
                     if (ajustes.activa(f))
                         desdeDisco(f);
@@ -90,6 +111,7 @@ public final class Servicio {
 
     public void parar() {
         parado = true;
+        capas.parar();
         reloj.shutdownNow();
         trabajo.shutdownNow();
     }
@@ -118,6 +140,7 @@ public final class Servicio {
 
     /** Downloads every active layer that is due (or all of them, when forced). */
     public void revisar(final boolean forzar) {
+        capas.revisar(forzar);
         final long ahora = System.currentTimeMillis();
         for (final Fuente f : Fuente.values()) {
             if (!ajustes.activa(f))
@@ -181,7 +204,7 @@ public final class Servicio {
             guardar(f, partes);
             e.datosMs = System.currentTimeMillis();
             e.error = null;
-            e.aviso = f == Fuente.DGT ? avisoCarreteras(partes) : null;
+            e.aviso = aviso(f, partes);
             dibujar(f, rasgos);
         } catch (Exception ex) {
             Log.w(TAG, f.id + ": " + ex);
@@ -201,8 +224,16 @@ public final class Servicio {
     private List<byte[]> bajar(Fuente f) throws Exception {
         final List<byte[]> partes = new ArrayList<>();
         final String relay = ajustes.relay();
+        sinRelay.remove(f);
         if (f == Fuente.DGT)
-            return carreteras();
+            return porPartes(f, Dgt.ZONAS);
+        if (f == Fuente.RIOS) {
+            final byte[] capa = relay.isEmpty() ? null : riosDelServidor(relay);
+            if (capa == null)
+                return porPartes(f, Rios.ZONAS);
+            partes.add(capa);
+            return partes;
+        }
         if (f == Fuente.AVISOS) {
             // 3-4 MB of CAP files: to a file and read from there one file at a time, never
             // whole in memory (as one byte[] it could run ATAK out of memory)
@@ -216,8 +247,7 @@ public final class Servicio {
                                 ajustes.tokenRelay(), true);
                         hecho = true;
                     } catch (IOException e) {
-                        if (!"HTTP 404".equals(e.getMessage()))
-                            throw e;
+                        seguirSinRelay(f, e);
                     }
                 }
                 if (!hecho)
@@ -238,52 +268,137 @@ public final class Servicio {
                             ajustes.tokenRelay()));
                 return partes;
             } catch (IOException e) {
-                // 404: the relay does not serve this source (no key for it there), so
-                // read it directly with this device's own key. Anything else is reported.
-                if (!"HTTP 404".equals(e.getMessage()))
-                    throw e;
+                seguirSinRelay(f, e);
                 partes.clear();
             }
         }
         final List<String> urls = f.urls(ajustes.claveFirms());
         if (urls.isEmpty())
             throw new IOException("falta la clave de NASA FIRMS (Preferencias)");
-        for (String u : urls)
-            partes.add(Red.get(u));
+        try {
+            for (String u : urls)
+                partes.add(Red.get(u));
+        } catch (IOException e) {
+            // what FIRMS answers to a wrong MAP_KEY
+            if (f == Fuente.FOCOS_FIRMS && "HTTP 400".equals(e.getMessage()))
+                throw new IOException("NASA FIRMS no acepta la clave (Preferencias)");
+            throw e;
+        }
         return partes;
     }
 
     /**
-     * The files of the DGT, Cataluña and the Basque Country. One that fails keeps its last
-     * data and is named in the panel; the layer only fails when none of them answers.
+     * The relay did not serve a layer: returns when this device can read it directly, or
+     * throws the same problem. A 404 (no key for it there, or a relay from before that
+     * layer) is not worth telling; anything else shows in the panel.
      */
-    private List<byte[]> carreteras() throws Exception {
+    private void seguirSinRelay(Fuente f, IOException e) throws IOException {
+        if ("HTTP 404".equals(e.getMessage()))
+            return;
+        if (f.clave && (f == Fuente.FOCOS_FIRMS ? ajustes.claveFirms() : ajustes.claveAemet())
+                .isEmpty())
+            throw e;
+        Log.w(TAG, f.id + ", relay: " + e);
+        sinRelay.put(f, Red.explicar(e));
+    }
+
+    /** Every basin already read by the server, or null to read them one by one here. */
+    private byte[] riosDelServidor(String relay) throws IOException {
+        try {
+            final byte[] datos = Red.get(relay + "/v1/capa/rios", Red.MAX_POR_DEFECTO,
+                    ajustes.tokenRelay());
+            final String json = new String(datos, "UTF-8");
+            if (Capa.leer(json, System.currentTimeMillis()).isEmpty())
+                throw new IOException("sin estaciones");
+            fallosPartes.put(Fuente.RIOS, Capa.sinActualizar(json));
+            return datos;
+        } catch (org.json.JSONException e) {
+            seguirSinRelay(Fuente.RIOS, new IOException("datos ilegibles"));
+        } catch (IOException e) {
+            seguirSinRelay(Fuente.RIOS, e);
+        }
+        return null;
+    }
+
+    /**
+     * The roads (DGT, Cataluña, Basque Country) and the rivers (one service per basin). A
+     * part that fails keeps its last data and is named in the panel; the layer only fails
+     * when none of them answers.
+     */
+    private List<byte[]> porPartes(Fuente f, String[] zonas) throws Exception {
         final List<byte[]> partes = new ArrayList<>();
         final StringBuilder fallos = new StringBuilder();
         Exception primero = null;
         int bien = 0;
-        for (int i = 0; i < Dgt.URLS.length; i++) {
+        for (int i = 0; i < zonas.length; i++) {
             try {
-                partes.add(carretera(i));
+                final byte[] parte = f == Fuente.DGT ? carretera(i) : rio(i);
+                if (parte == null) { // a basin that needs a key nobody here has
+                    partes.add(new byte[0]);
+                    continue;
+                }
+                partes.add(parte);
                 bien++;
             } catch (Exception e) {
-                Log.w(TAG, "carreteras, " + Dgt.ZONAS[i] + ": " + e);
+                Log.w(TAG, f.id + ", " + zonas[i] + ": " + e);
                 if (primero == null)
                     primero = e;
-                final File a = archivo(Fuente.DGT, i);
-                byte[] anterior = "[]".getBytes("UTF-8");
+                final File a = archivo(f, i);
+                byte[] anterior = (f == Fuente.DGT ? "[]" : "").getBytes("UTF-8");
                 if (a.isFile())
                     try (InputStream in = new FileInputStream(a)) {
                         anterior = Red.leer(in, 64 * 1024 * 1024);
                     }
+                // part 0 may hold the server's layer: the basins read here would be lost
+                if (f == Fuente.RIOS && anterior.length > 0 && anterior[0] == '{' && i == 0)
+                    anterior = new byte[0];
                 partes.add(anterior);
-                fallos.append(fallos.length() == 0 ? "" : ", ").append(Dgt.ZONAS[i]);
+                fallos.append(fallos.length() == 0 ? "" : ", ").append(zonas[i]);
             }
         }
         if (bien == 0)
             throw primero;
-        fallosCarreteras = fallos.toString();
+        fallosPartes.put(f, fallos.toString());
         return partes;
+    }
+
+    private byte[] rio(int i) throws Exception {
+        final String relay = ajustes.relay();
+        byte[] datos = null;
+        if (!relay.isEmpty() && !sinRelay.containsKey(Fuente.RIOS)) {
+            try {
+                datos = Red.get(relay + "/v1/" + Fuente.RIOS.id + "_" + i, Red.MAX_POR_DEFECTO,
+                        ajustes.tokenRelay());
+            } catch (IOException e) {
+                seguirSinRelay(Fuente.RIOS, e);
+            }
+        }
+        if (datos == null && i == Rios.EBRO) {
+            datos = ebro();
+            if (datos == null)
+                return null;
+        }
+        if (datos == null)
+            datos = Red.get(Rios.URLS[i]);
+        Rios.comprobar(i, datos, System.currentTimeMillis());
+        return datos;
+    }
+
+    /** The Ebro read with this device's own key, its calls joined; null without a key. */
+    private byte[] ebro() throws Exception {
+        final org.json.JSONArray todo = new org.json.JSONArray();
+        for (String u : Rios.urlsEbro(ajustes.claveEbro())) {
+            final org.json.JSONArray tanda;
+            try {
+                tanda = new org.json.JSONArray(new String(Red.get(u), "UTF-8"));
+            } catch (org.json.JSONException noSonDatos) {
+                // the message of the parser quotes what it read, and that may hold the key
+                throw new IOException("el SAIH Ebro no acepta la clave o no da datos");
+            }
+            for (int i = 0; i < tanda.length(); i++)
+                todo.put(tanda.get(i));
+        }
+        return todo.length() == 0 ? null : todo.toString().getBytes("UTF-8");
     }
 
     private byte[] carretera(int i) throws Exception {
@@ -292,13 +407,12 @@ public final class Servicio {
         final String relay = ajustes.relay();
         try {
             boolean hecho = false;
-            if (!relay.isEmpty()) {
+            if (!relay.isEmpty() && !sinRelay.containsKey(Fuente.DGT)) {
                 try {
                     Red.aArchivo(relay + "/v1/dgt_" + i, xml, 64L << 20, ajustes.tokenRelay(), true);
                     hecho = true;
                 } catch (IOException e) {
-                    if (!"HTTP 404".equals(e.getMessage()))
-                        throw e;
+                    seguirSinRelay(Fuente.DGT, e);
                 }
             }
             if (!hecho)
@@ -309,15 +423,20 @@ public final class Servicio {
         }
     }
 
-    /** What the road layer does not show, for the panel; null when nothing is missing. */
-    private String avisoCarreteras(List<byte[]> partes) {
-        final int n = Dgt.sinSituar(partes, System.currentTimeMillis());
+    /** What a layer of several services lacks, for the panel; null when nothing is missing. */
+    private String aviso(Fuente f, List<byte[]> partes) {
+        final int n = f == Fuente.DGT ? Dgt.sinSituar(partes, System.currentTimeMillis()) : 0;
         final String sin = n == 0 ? "" : n == 1 ? "1 corte sin coordenadas, fuera del mapa"
                 : n + " cortes sin coordenadas, fuera del mapa";
-        final String mal = fallosCarreteras.isEmpty() ? "" : "sin actualizar: " + fallosCarreteras;
-        if (sin.isEmpty() && mal.isEmpty())
-            return null;
-        return mal + (mal.isEmpty() || sin.isEmpty() ? "" : " · ") + sin;
+        final String fallos = fallosPartes.get(f);
+        final String mal = fallos == null || fallos.isEmpty() ? "" : "sin actualizar: " + fallos;
+        final String porque = sinRelay.get(f);
+        final String directo = porque == null ? "" : "servidor: " + porque + "; lectura directa";
+        final StringBuilder b = new StringBuilder();
+        for (String s : new String[] {directo, mal, sin})
+            if (!s.isEmpty())
+                b.append(b.length() == 0 ? "" : " · ").append(s);
+        return b.length() == 0 ? null : b.toString();
     }
 
     private void dibujar(final Fuente f, List<Rasgo> rasgos) {
@@ -380,8 +499,7 @@ public final class Servicio {
         try {
             final List<Rasgo> rasgos = f.leer(partes, System.currentTimeMillis());
             estados.get(f).datosMs = fecha;
-            if (f == Fuente.DGT)
-                estados.get(f).aviso = avisoCarreteras(partes);
+            estados.get(f).aviso = aviso(f, partes);
             dibujar(f, rasgos);
             avisar();
         } catch (Exception ex) {

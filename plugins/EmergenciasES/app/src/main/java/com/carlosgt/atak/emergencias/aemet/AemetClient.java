@@ -14,8 +14,9 @@ import java.nio.charset.Charset;
  * answers {estado, descripcion, datos, metadatos}, and "datos" is a short-lived URL that
  * holds the actual data. That second document is served in ISO-8859-15, not UTF-8.
  *
- * <p>The key is the operator's own (AEMET gives one per person) and is only ever sent to
- * opendata.aemet.es. Plain Java, no ATAK types.
+ * <p>With a unit relay, it is asked first and answers with the unit's key; the operator's
+ * own key, if any, is the fallback and is only ever sent to opendata.aemet.es. Plain Java,
+ * no ATAK types.
  */
 public final class AemetClient {
 
@@ -28,10 +29,26 @@ public final class AemetClient {
         }
     }
 
-    private final String apiKey;
+    private final String apiKey, relay, token;
 
     public AemetClient(String apiKey) {
+        this(apiKey, "", "");
+    }
+
+    /** @param relay base address of the unit relay, or "" to ask AEMET directly. */
+    public AemetClient(String apiKey, String relay, String token) {
         this.apiKey = apiKey == null ? "" : apiKey.trim();
+        this.relay = relay;
+        this.token = token;
+    }
+
+    /** The relay did not answer: goes on with the own key, or says what is wrong. */
+    private void withoutRelay(IOException e) throws IOException {
+        if (hasKey())
+            return;
+        if ("HTTP 404".equals(e.getMessage()))
+            throw new KeyProblem("the relay has no AEMET key");
+        throw new IOException("servidor de la unidad: " + Red.explicar(e));
     }
 
     public boolean hasKey() {
@@ -49,11 +66,26 @@ public final class AemetClient {
 
     /** The data document behind one endpoint, streamed to a file (big documents). */
     public void toFile(String path, File dest, long maxBytes) throws IOException {
+        if (!relay.isEmpty()) {
+            try {
+                Red.aArchivo(relay + "/v1/aemet/" + path, dest, maxBytes, token, true);
+                return;
+            } catch (IOException e) {
+                withoutRelay(e);
+            }
+        }
         Red.aArchivo(dataUrl(path), dest, maxBytes);
     }
 
     /** The data document behind one endpoint, as AEMET sent it (a tar for the warnings). */
     public byte[] getBytes(String path, int maxBytes) throws IOException {
+        if (!relay.isEmpty()) {
+            try {
+                return Red.get(relay + "/v1/aemet/" + path, maxBytes, token);
+            } catch (IOException e) {
+                withoutRelay(e);
+            }
+        }
         return Red.get(dataUrl(path), maxBytes);
     }
 

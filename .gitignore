@@ -1,5 +1,4 @@
 __pycache__/
 .pytest_cache/
-
-# Local: véase «Desarrollo» en el README
-gradle.properties
+.env
+Emergencias-ES.zip

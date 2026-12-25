@@ -17,8 +17,10 @@ Data layers (refreshed automatically, kept on the device for offline use):
   - AEMET weather warnings (personal key)
   - Road closures and hazards (DGT, Servei Català de Trànsit and Trafikoa,
     from the DGT national access point, DATEX II)
-  - River level and flow of the Duero basin against its warning thresholds
-    (Confederación Hidrográfica del Duero, provisional data)
+  - River level and flow of the Duero, Cantábrico, Segura, Miño-Sil,
+    Guadalquivir and Guadiana basins and the Andalusian Hidrosur network against
+    the warning levels of each authority, and of the inner basins of Catalonia
+    (no published levels: change over the last hour). Provisional data
 
 Field tools (everything created is a normal ATAK item, shared over CoT):
 
@@ -41,13 +43,26 @@ Field tools (everything created is a normal ATAK item, shared over CoT):
 Optional unit relay: a small container (separate, not part of this APK) that
 downloads every source once for the whole unit over a satellite link and serves
 it on the local network. With no relay configured the plugin reads each
-service directly.
+service directly. The relay can also publish a catalogue of extra layers (points,
+lines and areas, as GeoJSON data only, never code), off until the operator turns
+them on, and answers the AEMET weather lookup with the unit's own key. If it stops answering, the layers the device can read on its own are read
+directly and the panel says so.
 
 _________________________________________________________________
 STATUS
 
-Version 0.3.1, for ATAK-CIV 5.9, signed by tak.gov on 2026-12-20 and run on a Samsung
-S21 with the official ATAK-CIV 5.9.0.3 (layers without a key). New since 0.3.0: a road incident whose ends are more
+Version 0.4.1, for ATAK-CIV 5.9. New since 0.4.0: the river layer also covers the
+Miño-Sil, Guadalquivir and Guadiana basins, the Andalusian Hidrosur network and the
+inner basins of Catalonia. The viewers of the Guadiana and Catalan authorities hand
+every visitor a guest session; the plugin asks for the same one, with no account and no
+user data.
+
+Version 0.4.0, for ATAK-CIV 5.9. New since 0.3.1: the river layer also covers the
+Cantábrico and Segura basins; a basin whose service does not answer keeps its last
+data and is named in the panel.
+
+Version 0.3.1 was signed by tak.gov on 2026-12-20 and run on a Samsung S21 with the
+official ATAK-CIV 5.9.0.3. New since 0.3.0: a road incident whose ends are more
 than 5 km apart is drawn as its two ends, not as a straight line away from the road
 (the source gives no path).
 
@@ -86,6 +101,13 @@ PORTS REQUIRED
     opendata.aemet.es                    AEMET (only with a key)
     nap.dgt.es                           road incidents (DGT, Cataluña, Basque Country)
     datos.chduero.es                     river gauges, Duero basin
+    visor.saichcantabrico.es             river gauges, Cantábrico basin
+    saihweb.chsegura.es                  river gauges, Segura basin
+    saih.chminosil.es                    river gauges, Miño-Sil basin
+    www.chguadalquivir.es                river gauges, Guadalquivir basin
+    www.redhidrosurmedioambiente.es      river gauges, Andalusian basins (Hidrosur)
+    siraguadiana.com                     river gauges, Guadiana basin
+    api.aetr.aca.gencat.cat              river gauges, Catalonia (ACA)
     servicios.idee.es                    flood-hazard zones (WMS)
     overpass-api.de, overpass.private.coffee, overpass.kumi.systems
                                          OpenStreetMap water points
@@ -141,6 +163,8 @@ DEVELOPER NOTES
 
   Data sources and ownership: EFFIS and Copernicus EMS (European Union, CC BY
   4.0); NASA FIRMS (NASA open data); IGN; AEMET (© AEMET); DGT, Servei Català de
-  Trànsit and Trafikoa (national access point); Confederación Hidrográfica del
-  Duero (open data portal, provisional data); SNCZI (Ministerio para la Transición Ecológica y el Reto Demográfico,
+  Trànsit and Trafikoa (national access point); Confederaciones
+  Hidrográficas del Duero, del Cantábrico, del Segura (CC BY-SA 4.0), del Miño-Sil,
+  del Guadalquivir and del Guadiana, Red Hidrosur (Junta de Andalucía) and Agència
+  Catalana de l'Aigua, provisional data; SNCZI (Ministerio para la Transición Ecológica y el Reto Demográfico,
   via IDEE INSPIRE WMS); OpenStreetMap (© OpenStreetMap contributors, ODbL).

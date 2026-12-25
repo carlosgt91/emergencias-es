@@ -19,6 +19,7 @@ import com.carlosgt.atak.emergencias.campo.Cuadricula;
 import com.carlosgt.atak.emergencias.campo.Inundables;
 import com.carlosgt.atak.emergencias.campo.Insarag;
 import com.carlosgt.atak.emergencias.campo.ProductosCopernicus;
+import com.carlosgt.atak.emergencias.datos.Capa;
 import com.carlosgt.atak.emergencias.datos.Fuente;
 import com.carlosgt.atak.emergencias.datos.Lectores;
 import com.carlosgt.atak.emergencias.datos.Rasgo;
@@ -58,7 +59,7 @@ public final class Panel {
     /** Tab on screen: 0 layers, 1 tools, 2 settings and products. Kept while the plugin lives. */
     private static int pestana;
     /** Layers whose filters and legend are unfolded. */
-    private static final java.util.Set<Fuente> abiertas = java.util.EnumSet.noneOf(Fuente.class);
+    private static final java.util.Set<String> abiertas = new java.util.HashSet<>();
 
     private final LinearLayout marco;
     private final LinearLayout pestanas;
@@ -200,6 +201,9 @@ public final class Panel {
                 for (Fuente f : Fuente.values())
                     if (!app.ajustes().activa(f) && disponible(f))
                         app.servicio().activar(f, true);
+                for (Capa c : app.servicio().capas().lista())
+                    if (!app.ajustes().activa(c))
+                        app.servicio().capas().activar(c, true);
                 construir();
             }
         }, 1f);
@@ -209,6 +213,9 @@ public final class Panel {
                 for (Fuente f : Fuente.values())
                     if (app.ajustes().activa(f))
                         app.servicio().activar(f, false);
+                for (Capa c : app.servicio().capas().lista())
+                    if (app.ajustes().activa(c))
+                        app.servicio().capas().activar(c, false);
                 construir();
             }
         }, 1f);
@@ -224,6 +231,11 @@ public final class Panel {
         }, 0.8f);
         for (Fuente f : Fuente.values())
             filaCapa(f);
+        final java.util.List<Capa> delServidor = app.servicio().capas().lista();
+        if (!delServidor.isEmpty())
+            cabecera("Capas del servidor");
+        for (Capa c : delServidor)
+            filaCapa(c);
         nota("Las capas también salen en el Gestor de capas de ATAK (Emergencias ES), "
                 + "con una casilla para ocultarlas sin dejar de actualizarlas.");
     }
@@ -237,13 +249,74 @@ public final class Panel {
     }
 
     private void filaCapa(final Fuente f) {
-        final boolean on = app.ajustes().activa(f);
-        final Servicio.Estado e = app.servicio().estado(f);
         final com.carlosgt.atak.emergencias.datos.Filtros fx = app.ajustes().filtros();
+        final String filtro = com.carlosgt.atak.emergencias.datos.Filtros.tiene(f)
+                ? fx.resumen(f) : "";
+        final LinearLayout det = filaCapa(f.titulo, f.id, app.ajustes().activa(f),
+                app.servicio().estado(f), f.minutos, filtro, disponible(f), new Encender() {
+                    @Override
+                    public void poner(boolean on) {
+                        app.servicio().activar(f, on);
+                    }
+                });
+        if (det == null)
+            return;
+        filtros(det, f, fx);
+        final Capa c = app.servicio().capas().deFuente(f);
+        nota(det, c == null ? leyenda(f) : clave(c.colores, c.textos, c.pie));
+        recortada(det, app.servicio().estado(f));
+    }
+
+    private static final String[] NIVELES = {
+            "Todos", "Amarillo o más", "Naranja y rojo", "Solo rojo"
+    };
+
+    /** A layer of the unit's server: it brings its own name, colours and source. */
+    private void filaCapa(final Capa c) {
+        final com.carlosgt.atak.emergencias.mapa.CapasServidor s = app.servicio().capas();
+        final int minimo = Math.max(0, Math.min(3, app.ajustes().nivelMinimo(c)));
+        final LinearLayout det = filaCapa(c.titulo, "srv-" + c.id, app.ajustes().activa(c),
+                s.estado(c), c.minutos, c.porNivel && minimo > 0 ? NIVELES[minimo].toLowerCase(
+                        java.util.Locale.ROOT) : "", true, new Encender() {
+                            @Override
+                            public void poner(boolean on) {
+                                s.activar(c, on);
+                            }
+                        });
+        if (det == null)
+            return;
+        if (c.porNivel)
+            opciones(det, NIVELES, minimo, new Elegir() {
+                @Override
+                public void elegir(int i) {
+                    app.ajustes().nivelMinimo(c, i);
+                    s.redibujar(c);
+                }
+            });
+        nota(det, clave(c.colores, c.textos, c.pie));
+        recortada(det, s.estado(c));
+    }
+
+    private void recortada(LinearLayout det, Servicio.Estado e) {
+        if (e.recortado)
+            nota(det, "Solo se dibujan " + Lectores.MAXIMO + ": acerca el mapa o filtra.");
+    }
+
+    private interface Encender {
+        void poner(boolean on);
+    }
+
+    private interface Elegir {
+        void elegir(int i);
+    }
+
+    /** The row of a layer. Returns where its filter and legend go, or null when folded. */
+    private LinearLayout filaCapa(String titulo, final String id, boolean on, Servicio.Estado e,
+            int minutos, String filtro, boolean disponible, final Encender encender) {
         final LinearLayout l = fila();
         l.setPadding(0, dp(4), 0, 0);
         final TextView nombre = new TextView(pc);
-        nombre.setText(f.titulo);
+        nombre.setText(titulo);
         nombre.setTextSize(14);
         nombre.setTextColor(on ? Color.WHITE : Color.rgb(170, 170, 170));
         l.addView(nombre, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -253,18 +326,18 @@ public final class Panel {
         sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(android.widget.CompoundButton b, boolean v) {
-                app.servicio().activar(f, v);
+                encender.poner(v);
                 construir();
             }
         });
         l.addView(sw, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
-        final boolean abierta = abiertas.contains(f);
+        final boolean abierta = abiertas.contains(id);
         final Button mas = boton(l, abierta ? "▴" : "▾", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!abiertas.remove(f))
-                    abiertas.add(f);
+                if (!abiertas.remove(id))
+                    abiertas.add(id);
                 construir();
             }
         }, 0f);
@@ -276,29 +349,26 @@ public final class Panel {
                 t.append(" de ").append(e.total);
             t.append(e.recortado ? "+" : "").append(" · ")
                     .append(e.descargando ? "descargando…" : hace(e.datosMs));
-            if (e.datosMs > 0 && System.currentTimeMillis() - e.datosMs > 3L * f.minutos * 60000)
+            if (e.datosMs > 0 && System.currentTimeMillis() - e.datosMs > 3L * minutos * 60000)
                 t.append(" ⚠ antiguo");
-            if (com.carlosgt.atak.emergencias.datos.Filtros.tiene(f))
-                t.append(" · ").append(fx.resumen(f));
+            if (!filtro.isEmpty())
+                t.append(" · ").append(filtro);
             nota(t.toString()).setPadding(dp(12), 0, dp(4), dp(2));
             if (e.error != null)
                 nota("⚠ " + e.error).setTextColor(Color.rgb(255, 190, 90));
             else if (on && e.aviso != null)
                 nota("⚠ " + e.aviso).setTextColor(Color.rgb(255, 190, 90));
-        } else if (!disponible(f)) {
+        } else if (!disponible) {
             nota("Necesita clave (Ajustes → Preferencias de herramientas → Emergencias ES).")
                     .setPadding(dp(12), 0, dp(4), dp(2));
         }
         if (!abierta)
-            return;
+            return null;
         final LinearLayout det = new LinearLayout(pc);
         det.setOrientation(LinearLayout.VERTICAL);
         det.setPadding(dp(16), 0, dp(4), dp(6));
         raiz.addView(det);
-        filtros(det, f, fx);
-        nota(det, leyenda(f));
-        if (on && e.recortado)
-            nota(det, "Solo se dibujan " + Lectores.MAXIMO + ": acerca el mapa o filtra.");
+        return det;
     }
 
     /** The filter of a layer as radio buttons; a change redraws without downloading. */
@@ -328,20 +398,9 @@ public final class Panel {
         } else {
             return;
         }
-        final android.widget.RadioGroup g = new android.widget.RadioGroup(pc);
-        g.setOrientation(LinearLayout.HORIZONTAL);
-        for (int i = 0; i < textos.length; i++) {
-            final android.widget.RadioButton rb = new android.widget.RadioButton(pc);
-            rb.setText(textos[i]);
-            rb.setTextSize(12);
-            rb.setId(i + 1);
-            g.addView(rb);
-        }
-        g.check(elegido + 1);
-        g.setOnCheckedChangeListener(new android.widget.RadioGroup.OnCheckedChangeListener() {
+        opciones(det, textos, elegido, new Elegir() {
             @Override
-            public void onCheckedChanged(android.widget.RadioGroup grupo, int id) {
-                final int i = id - 1;
+            public void elegir(int i) {
                 final com.carlosgt.atak.emergencias.datos.Filtros n = app.ajustes().filtros();
                 if (f == Fuente.AVISOS) {
                     n.avisoMin = i + 1;
@@ -360,6 +419,25 @@ public final class Panel {
                 } else {
                     app.servicio().redibujar(f);
                 }
+            }
+        });
+    }
+
+    private void opciones(LinearLayout det, String[] textos, int elegido, final Elegir e) {
+        final android.widget.RadioGroup g = new android.widget.RadioGroup(pc);
+        g.setOrientation(LinearLayout.HORIZONTAL);
+        for (int i = 0; i < textos.length; i++) {
+            final android.widget.RadioButton rb = new android.widget.RadioButton(pc);
+            rb.setText(textos[i]);
+            rb.setTextSize(12);
+            rb.setId(i + 1);
+            g.addView(rb);
+        }
+        g.check(elegido + 1);
+        g.setOnCheckedChangeListener(new android.widget.RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(android.widget.RadioGroup grupo, int id) {
+                e.elegir(id - 1);
             }
         });
         final android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(pc);
@@ -394,7 +472,15 @@ public final class Panel {
             case RIOS:
                 return clave(new int[] {0xFF2E9E4F, 0xFFFFD700, 0xFFFF8C00, 0xFFFF2020, 0xFF9E9E9E},
                         new String[] {"normal", "amarillo", "naranja", "rojo", "sin dato o sin umbral"},
-                        "Solo la cuenca del Duero. Datos provisionales. Fuente: CHD.");
+                        "Solo las cuencas del Duero, Cantábrico, Segura, Miño-Sil, Guadalquivir, "
+                                + "Guadiana, las andaluzas de Hidrosur y las internas de "
+                                + "Cataluña (sin umbrales: en gris). "
+                                + (app.ajustes().claveEbro().isEmpty()
+                                        ? "El Ebro sale si lo da el servidor o con tu clave del "
+                                                + "SAIH Ebro (sin umbrales: en gris). Faltan "
+                                        : "Ebro con tu clave (sin umbrales: en gris). Faltan ")
+                                + "Júcar, Tajo y Baleares. Datos provisionales. "
+                                + "Fuente: CHD, CHC, CHS, CHMS, CHG, CHGn, CHE, Red Hidrosur y ACA.");
             default:
                 return "";
         }
@@ -585,16 +671,21 @@ public final class Panel {
         cabecera("Conexión y claves");
         final String relay = app.ajustes().relay();
         nota(relay.isEmpty() ? "Acceso directo a cada servicio (sin relay)."
-                : "Datos a través del relay " + relay + ".");
-        nota("NASA FIRMS: " + (app.ajustes().claveFirms().isEmpty() ? "sin clave" : "clave puesta")
-                + " · AEMET: " + (app.ajustes().claveAemet().isEmpty() ? "sin clave" : "clave puesta"));
+                : "Datos a través del relay " + relay + ". Pone él las claves: las de abajo solo "
+                        + "se usan si no responde o no las tiene.");
+        nota("Claves de este móvil: NASA FIRMS: " + (app.ajustes().claveFirms().isEmpty() ? "sin clave" : "clave puesta")
+                + " · AEMET: " + (app.ajustes().claveAemet().isEmpty() ? "sin clave" : "clave puesta")
+                + " · SAIH Ebro: " + (app.ajustes().claveEbro().isEmpty() ? "sin clave" : "clave puesta"));
         nota("Relay y claves: Ajustes de ATAK → Preferencias de herramientas → Emergencias ES "
                 + "(también por paquete de preferencias o MDM).");
 
         cabecera("Fuentes");
         nota("NASA FIRMS · Copernicus EMS y EFFIS (UE, CC BY 4.0) · IGN · AEMET · DGT · "
                 + "Servei Català de Trànsit · Trafikoa (Gobierno Vasco) · "
-                + "Confederación Hidrográfica del Duero (datos provisionales) · "
+                + "Confederaciones Hidrográficas del Duero, del Cantábrico, del Segura, del "
+                + "Miño-Sil, del Guadalquivir y del Guadiana, Red Hidrosur (Junta de "
+                + "Andalucía) y Agència Catalana de l'Aigua "
+                + "(datos provisionales; Segura, CC BY-SA 4.0) · "
                 + "Zonas inundables: Ministerio para la Transición Ecológica y el Reto "
                 + "Demográfico (SNCZI, servicio INSPIRE de IDEE) · Puntos de agua: OpenStreetMap. "
                 + "Los focos por satélite llevan 1–3 h de retraso: no son el frente actual.");
@@ -711,7 +802,8 @@ public final class Panel {
 
     private void tiempo() {
         final String clave = app.ajustes().claveAemet();
-        if (clave.isEmpty()) {
+        final String relay = app.ajustes().relay(), token = app.ajustes().tokenRelay();
+        if (clave.isEmpty() && relay.isEmpty()) {
             aviso("Falta la clave de AEMET (Ajustes → Preferencias de herramientas → Emergencias ES).");
             return;
         }
@@ -724,7 +816,8 @@ public final class Panel {
                     try (InputStream in = pc.getAssets().open("municipios.csv")) {
                         AemetWeather.loadMunicipios(in);
                     }
-                    final AemetWeather.Report r = AemetWeather.forPoint(new AemetClient(clave),
+                    final AemetWeather.Report r = AemetWeather.forPoint(
+                            new AemetClient(clave, relay, token),
                             com.carlosgt.atak.emergencias.Ajustes.carpeta("aemet"),
                             c.getLatitude(), c.getLongitude());
                     texto("Tiempo en la cruz", AemetWeather.text(r));

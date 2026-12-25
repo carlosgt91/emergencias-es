@@ -1,16 +1,18 @@
 services:
   relay:
     build: .
-    image: emergencias-es-relay:0.1
+    image: emergencias-es-relay:0.2
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      # 8080 por defecto; cámbielo en .env si ya lo usa otro servicio de la máquina.
+      - "${RELAY_DIRECCION:-0.0.0.0}:${RELAY_PUERTO_PUBLICO:-8080}:8080"
     environment:
       # Vacío = sin autenticación. Ponerlo si la red no es de confianza.
       RELAY_TOKEN: ${RELAY_TOKEN:-}
       # Opcionales: una sola clave para toda la unidad (sin ellas, esas capas no se sirven).
       RELAY_CLAVE_FIRMS: ${RELAY_CLAVE_FIRMS:-}
       RELAY_CLAVE_AEMET: ${RELAY_CLAVE_AEMET:-}
+      RELAY_CLAVE_SAIH_EBRO: ${RELAY_CLAVE_SAIH_EBRO:-}
     volumes:
       - datos:/datos
     read_only: true

@@ -23,7 +23,8 @@ public enum Fuente {
     COPERNICUS("copernicus", "Activaciones Copernicus EMS", 60, false),
     AVISOS("aemet_avisos", "Avisos AEMET", 15, true),
     DGT("dgt", "Carreteras cortadas y peligros", 10, false),
-    RIOS("chd_aforos", "Nivel de los ríos: Duero (CHD)", 15, false);
+    /** The id keeps the name of the first basin: settings and relays already use it. */
+    RIOS("chd_aforos", "Nivel de los ríos", 15, false);
 
     /** Peninsula + Balearics, and the Canaries, lon/lat (WFS 1.1.0 MapServer, FIRMS). */
     static final String[] CAJAS = {
@@ -87,7 +88,7 @@ public enum Fuente {
                 Collections.addAll(u, Dgt.URLS);
                 break;
             case RIOS:
-                u.add(Chd.URL);
+                Collections.addAll(u, Rios.URLS);
                 break;
         }
         return u;
@@ -103,6 +104,8 @@ public enum Fuente {
                 return CAJAS.length * SENSORES_FIRMS.length;
             case DGT:
                 return Dgt.URLS.length;
+            case RIOS:
+                return Rios.URLS.length;
             default:
                 return 1;
         }
@@ -110,6 +113,8 @@ public enum Fuente {
 
     /** Reads every part; a part that fails to parse is reported, the others kept. */
     public List<Rasgo> leer(List<byte[]> partes, long ahoraMs) throws Exception {
+        if (this == RIOS) // the flow of a basin comes in a part of its own
+            return Rios.leer(partes, ahoraMs);
         final List<Rasgo> out = new ArrayList<>();
         Exception primero = null;
         for (int k = 0; k < partes.size(); k++) {
@@ -147,8 +152,6 @@ public enum Fuente {
                 return avisos(p, ahoraMs);
             case DGT:
                 return Dgt.rasgos(s, ahoraMs);
-            case RIOS:
-                return Chd.rios(s, ahoraMs);
             default:
                 return Collections.emptyList();
         }

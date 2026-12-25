@@ -5,7 +5,7 @@
 # Emergencias ES
 
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.9-blue.svg)](https://tak.gov)
-[![Versión](https://img.shields.io/badge/Versión-v0.3.1-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.3.1)
+[![Versión](https://img.shields.io/badge/Versión-v0.4.1-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.4.1)
 [![Firmado](https://img.shields.io/badge/APK-firmado%20por%20tak.gov-success.svg)](#-instalación)
 [![Licencia](https://img.shields.io/badge/Licencia-uso%20no%20comercial-lightgrey.svg)](AVISOS.md)
 
@@ -13,7 +13,7 @@
 *Incendios, inundaciones, terremotos, avisos meteorológicos y carreteras cortadas,*  
 *con zonas, sectores, personas buscadas y perímetros compartidos con todo el equipo.*
 
-### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.3.1/ATAK-Plugin-EmergenciasES-0.3.1--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.3.1/Emergencias-ES-0.3.1-manual.pdf)
+### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.4.1/ATAK-Plugin-EmergenciasES-0.4.1--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.4.1/Emergencias-ES-0.4.1-manual.pdf)
 
 </div>
 
@@ -26,7 +26,7 @@ emergencia españoles: bomberos, protección civil, sanitarios, rescate, fuerzas
 seguridad y voluntariado. Pone en el mapa las fuentes oficiales españolas y europeas que
 ATAK no trae, y añade las herramientas que hacen falta sobre el terreno.
 
-* **Sin servidor propio.** Cada móvil consulta directamente a los organismos.
+* **Con o sin servidor.** Cada móvil puede consultar directamente a los organismos o usar un [servidor de la unidad](#-con-o-sin-servidor).
 * **Se comparte con todos.** Lo que se crea es un elemento normal de ATAK: lo ven también los equipos que no tienen el plugin.
 * **Aguanta sin cobertura.** Conserva en el móvil el último dato bueno e indica su antigüedad.
 
@@ -49,7 +49,7 @@ ATAK no trae, y añade las herramientas que hacen falta sobre el terreno.
 | 🌊 **Activaciones Copernicus** | Zonas inundadas y daños en edificios y vías | Copernicus EMS | No |
 | ⚠️ **Avisos meteorológicos** | Meteoalerta por niveles | AEMET | Gratuita |
 | 🚧 **Carreteras** | Cortes, inundaciones, desprendimientos y peligros | DGT, Servei Català de Trànsit y Trafikoa | No |
-| 💧 **Nivel de los ríos** | Nivel y caudal por umbral, solo en la cuenca del Duero | CHD | No |
+| 💧 **Nivel de los ríos** | Nivel y caudal por umbral en las cuencas del Duero, Cantábrico, Segura, Miño-Sil, Guadalquivir, Guadiana, andaluzas de Hidrosur e internas de Cataluña (estas, sin umbrales) | CHD, CHC, CHS, CHMS, CHG, CHGn, Red Hidrosur y ACA | No |
 
 La capa de carreteras cubre toda España. Algunos cortes se publican sin coordenadas y no se pueden dibujar: el panel indica cuántos. De los tramos de más de 5 km se marcan solo los dos extremos, porque la fuente no da el trazado.
 
@@ -81,7 +81,7 @@ La capa de carreteras cubre toda España. Algunos cortes se publican sin coorden
 
 | Versión | Fichero | ATAK |
 | :--- | :--- | :--- |
-| **0.3.1** | [`ATAK-Plugin-EmergenciasES-0.3.1--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.3.1/ATAK-Plugin-EmergenciasES-0.3.1--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
+| **0.4.1** | [`ATAK-Plugin-EmergenciasES-0.4.1--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.4.1/ATAK-Plugin-EmergenciasES-0.4.1--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
 
 1. Instale **ATAK-CIV 5.9** desde Google Play o [tak.gov](https://tak.gov). El plugin no carga en otras versiones.
 2. Descargue el APK en el móvil y ábralo para instalarlo.
@@ -92,12 +92,12 @@ El APK está **firmado por tak.gov**, requisito para cargar en el ATAK oficial.
 
 ### Claves gratuitas (opcional)
 
-Solo hacen falta para los avisos y el tiempo de AEMET y para los focos de NASA FIRMS. Se
-ponen en *Configuración → Preferencias de herramientas → Emergencias ES*, donde también
-está el manual:
+Solo hacen falta para los avisos y el tiempo de AEMET y para los focos de NASA FIRMS. **Si su
+unidad tiene servidor, no tiene que pedir ninguna:** importe el paquete que le den.
 
-* **AEMET OpenData:** [opendata.aemet.es](https://opendata.aemet.es)
-* **NASA FIRMS:** [firms.modaps.eosdis.nasa.gov/api/map_key](https://firms.modaps.eosdis.nasa.gov/api/map_key)
+Sin servidor, [pida las suyas](relay/README.md#1-pedir-las-claves) (solo piden un correo) y
+póngalas en *Configuración → Preferencias de herramientas → Emergencias ES*, donde también
+está el manual. Después active la capa «Focos NASA FIRMS», que viene apagada.
 
 > 💡 **Antes de salir a una zona con mala cobertura**, abra el panel con conexión y descargue las zonas inundables y los mapas de Copernicus que vaya a necesitar.
 
@@ -108,7 +108,7 @@ está el manual:
 * **Es una ayuda, no una fuente oficial.** No sustituye al 112, a la dirección de la emergencia ni a los avisos de cada organismo.
 * **Los puntos de agua no son un inventario.** Solo aparece lo que han cartografiado los voluntarios de OpenStreetMap; compruébelo sobre el terreno.
 * **El marcaje INSARAG** debe validarse con su unidad antes de usarlo en operaciones.
-* **Es una versión temprana (0.3).** La versión firmada se ha probado en un Samsung S21 con ATAK 5.9; las capas con clave, solo en versiones anteriores. [Cuente lo que falle](https://github.com/carlosgt91/emergencias-es/issues), sin incluir datos reales de una intervención.
+* **Es una versión temprana (0.4).** La 0.4.1 firmada se ha probado en un Samsung S21 con ATAK 5.9 (carga y capas de EFFIS); las capas con clave, solo en versiones anteriores, y el servidor, solo en emulador. [Cuente lo que falle](https://github.com/carlosgt91/emergencias-es/issues), sin incluir datos reales de una intervención.
 
 ---
 
@@ -131,6 +131,14 @@ está el manual:
 | `opendata.aemet.es` | AEMET (con clave) |
 | `nap.dgt.es` | Carreteras |
 | `datos.chduero.es` | Nivel de los ríos (Duero) |
+| `visor.saichcantabrico.es` | Nivel de los ríos (Cantábrico) |
+| `saihweb.chsegura.es` | Nivel de los ríos (Segura) |
+| `saih.chminosil.es` | Nivel de los ríos (Miño-Sil) |
+| `www.chguadalquivir.es` | Nivel de los ríos (Guadalquivir) |
+| `www.redhidrosurmedioambiente.es` | Nivel de los ríos (cuencas andaluzas, Hidrosur) |
+| `siraguadiana.com` | Nivel de los ríos (Guadiana) |
+| `api.aetr.aca.gencat.cat` | Nivel de los ríos (Cataluña, ACA) |
+| `www.saihebro.com` | Nivel de los ríos (Ebro, con clave) |
 | `servicios.idee.es` | Zonas inundables |
 | `overpass-api.de`, `overpass.private.coffee`, `overpass.kumi.systems` | Puntos de agua |
 
@@ -140,11 +148,46 @@ las redirecciones. La única excepción es el relay de la unidad, si se configur
 
 ---
 
-## 📡 Relay para una unidad (opcional)
+## 📡 Con o sin servidor
 
-Si varios móviles comparten un enlace limitado, un pequeño contenedor descarga los datos
-una sola vez y los reparte por la red local, con una única clave para todos.
-Instrucciones en [`relay/`](relay/README.md).
+El plugin funciona de las dos maneras, sin cambiar de versión:
+
+| | Sin servidor | Con el servidor de la unidad |
+| :--- | :--- | :--- |
+| **Para quién** | Uso individual o pocos móviles | Unidades con su propio TAK Server |
+| **Claves de AEMET y FIRMS** | Cada usuario pone las suyas en el móvil | Una sola vez, en el servidor |
+| **Consumo de datos** | Cada móvil descarga todo | Se descarga una vez para todos |
+| **Capas nuevas** | Con cada versión del plugin | También sin actualizar el plugin |
+| **Qué hay que montar** | Nada | Un contenedor Docker junto al TAK Server |
+
+Con servidor, el móvil lo consulta primero. Si no responde, lee por su cuenta lo que puede,
+con sus propias claves si las tiene, y lo indica en el panel.
+
+### Por qué ha cambiado la arquitectura
+
+Hasta la 0.4.0, cada móvil descargaba e interpretaba por su cuenta todas las fuentes. Al
+crecer el número de cuencas y de usuarios aparecieron tres problemas:
+
+* **Cada usuario tenía que pedir sus claves** de AEMET y de NASA FIRMS y escribirlas en el móvil.
+* **Cada móvil repetía las mismas descargas.** Solo los ríos son 12 ficheros, unos 3 MB; con el servidor, uno de unos 36 kB.
+* **Añadir una cuenca o una fuente exigía una versión nueva** del plugin, firmarla otra vez en tak.gov y actualizar todos los móviles.
+
+Desde la 0.4.1, el servidor puede hacer ese trabajo y entregar las capas ya preparadas; el
+plugin solo las dibuja. El servidor sigue siendo opcional.
+
+```mermaid
+flowchart LR
+  F["AEMET, NASA, DGT, IGN, confederaciones…"] -->|una descarga| R["Relay de Emergencias ES<br>(guarda las claves)"]
+  R -->|capas preparadas| M["Móviles con ATAK"]
+  F -.->|sin servidor, o si no responde| M
+  T["TAK Server"] <-->|posiciones, zonas, mensajes| M
+```
+
+El relay **no es un complemento del TAK Server ni lo modifica**: es un servicio aparte que
+puede ir en la misma máquina o en otra. Sirve cualquier TAK Server, porque lo único que se
+reparte a través de él es un paquete de datos con la dirección del relay.
+
+**➡️ [Guía de montaje del servidor, paso a paso](relay/README.md)**
 
 ---
 
@@ -157,7 +200,7 @@ Instrucciones en [`relay/`](relay/README.md).
 | Terremotos | Instituto Geográfico Nacional |
 | Avisos y tiempo | © AEMET |
 | Carreteras | Dirección General de Tráfico, Servei Català de Trànsit y Trafikoa (Gobierno Vasco), punto de acceso nacional |
-| Nivel de los ríos | Confederación Hidrográfica del Duero, portal de datos abiertos (datos provisionales) |
+| Nivel de los ríos | Confederaciones Hidrográficas del Duero, del Cantábrico, del Segura (CC BY-SA 4.0), del Miño-Sil, del Guadalquivir y del Guadiana; Red Hidrosur (Junta de Andalucía); Agència Catalana de l'Aigua; datos provisionales |
 | Zonas inundables | Ministerio para la Transición Ecológica y el Reto Demográfico (SNCZI) |
 | Puntos de agua y helipuertos | © colaboradores de OpenStreetMap (ODbL) |
 | Municipios | Wikidata (CC0) |

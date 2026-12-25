@@ -1,0 +1,72 @@
+[
+ {
+  "CodPuntoMedicion": "01A01A1",
+  "NombreCortoPM": "A.Contraparada",
+  "CodVariableHidrologicaNivel": "01A01U12",
+  "CodVariableHidrologicaCaudal": "01A01Q02",
+  "x": 463,
+  "y": 408,
+  "UltimoDatoNivel": "0,46",
+  "UltimoDatoCaudal": "7,558",
+  "ColorFondo": "#CCFFFF",
+  "ColorTexto": "#000000",
+  "CotaMaximaSeccion": "4,53",
+  "PorcentajeNivel": "10,2"
+ },
+ {
+  "CodPuntoMedicion": "02C01C1",
+  "NombreCortoPM": "CPMI",
+  "CodVariableHidrologicaNivel": "02C01U12",
+  "CodVariableHidrologicaCaudal": "02C01Q01",
+  "x": 283,
+  "y": 485,
+  "UltimoDatoNivel": "0,81",
+  "UltimoDatoCaudal": "3,798",
+  "ColorFondo": "#FFFFFF",
+  "ColorTexto": "#000000",
+  "CotaMaximaSeccion": "3,10",
+  "PorcentajeNivel": "26,1"
+ },
+ {
+  "CodPuntoMedicion": "03A02A1",
+  "NombreCortoPM": "A.Bayo",
+  "CodVariableHidrologicaNivel": "03A02U01",
+  "CodVariableHidrologicaCaudal": "03A02Q02",
+  "x": 237,
+  "y": 255,
+  "UltimoDatoNivel": "0,95",
+  "UltimoDatoCaudal": "16,379",
+  "ColorFondo": "#99CCFF",
+  "ColorTexto": "#000000",
+  "CotaMaximaSeccion": "4,50",
+  "PorcentajeNivel": "21,1"
+ },
+ {
+  "CodPuntoMedicion": "04A01A1",
+  "NombreCortoPM": "A.ConfluenciaTaibilla",
+  "CodVariableHidrologicaNivel": null,
+  "CodVariableHidrologicaCaudal": "04A01Q01",
+  "x": 264,
+  "y": 94,
+  "UltimoDatoNivel": "-",
+  "UltimoDatoCaudal": "0,681",
+  "ColorFondo": "#CCFFFF",
+  "ColorTexto": "#000000",
+  "CotaMaximaSeccion": "2,00",
+  "PorcentajeNivel": "-"
+ },
+ {
+  "CodPuntoMedicion": "07C02A1",
+  "NombreCortoPM": "A.Cola Az.Merancho",
+  "CodVariableHidrologicaNivel": "07C02U12",
+  "CodVariableHidrologicaCaudal": "07C02Q01",
+  "x": 491,
+  "y": 488,
+  "UltimoDatoNivel": "1,47",
+  "UltimoDatoCaudal": "2,605",
+  "ColorFondo": "#6699CC",
+  "ColorTexto": "#FFFFFF",
+  "CotaMaximaSeccion": "3,26",
+  "PorcentajeNivel": "45,0"
+ }
+]

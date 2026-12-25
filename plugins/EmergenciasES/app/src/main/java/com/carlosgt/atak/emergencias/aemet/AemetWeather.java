@@ -154,7 +154,8 @@ public final class AemetWeather {
 
     static String describe(Exception e) {
         if (e instanceof AemetClient.KeyProblem)
-            return "Falta la clave de AEMET o no es válida (Preferencias de Emergencias ES).";
+            return "Falta la clave de AEMET o no es válida (en el servidor de la unidad o en "
+                    + "Preferencias de Emergencias ES).";
         final String m = e.getMessage();
         return m == null ? e.getClass().getSimpleName() : m;
     }

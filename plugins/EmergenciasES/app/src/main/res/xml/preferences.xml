@@ -19,6 +19,12 @@
             android:summary="Gratuita en opendata.aemet.es. Para avisos y tiempo en la cruz."
             android:inputType="textPassword"
             android:singleLine="true" />
+        <com.atakmap.android.gui.PanEditTextPreference
+            android:key="emergencias_ebro_key"
+            android:title="Clave SAIH Ebro"
+            android:summary="Gratuita en saihebro.com. Sin ella los ríos del Ebro solo salen si los da el servidor."
+            android:inputType="textPassword"
+            android:singleLine="true" />
     </com.atakmap.android.gui.PanPreferenceCategory>
 
     <com.atakmap.android.gui.PanPreferenceCategory android:title="Equipo">

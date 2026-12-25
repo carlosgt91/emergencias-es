@@ -1,0 +1,640 @@
+{
+ "type": "FeatureCollection",
+ "caduca_min": 360,
+ "sin_actualizar": [
+  "Guadalquivir (Córdoba)",
+  "Guadalquivir (Granada)",
+  "Guadalquivir (Jaén)"
+ ],
+ "features": [
+  {
+   "type": "Feature",
+   "id": "chd-2000",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.75761,
+     41.91126
+    ]
+   },
+   "properties": {
+    "titulo": "Revinuesa en Vinuesa",
+    "nivel": 0,
+    "hora": 1797670800000,
+    "detalle": "Nivel: 0,42 m\nCaudal: 5,7 m³/s\nUmbrales: amarillo 0,75 m, naranja 0,95 m, rojo 1,05 m\nMunicipio: Vinuesa (Soria)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Duero (CHD)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chd-2001",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.693171,
+     41.876358
+    ]
+   },
+   "properties": {
+    "titulo": "Duero en Salida del embalse de La Cuerda del Pozo",
+    "nivel": 0,
+    "hora": 1797670200000,
+    "detalle": "Nivel: 0,27 m\nCaudal: 1,1 m³/s\nUmbrales: amarillo 1,60 m, naranja 2,00 m, rojo 2,30 m\nMunicipio: El Royo (Soria)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Duero (CHD)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chd-2005",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.083775,
+     41.575522
+    ]
+   },
+   "properties": {
+    "titulo": "Ucero en Osma",
+    "nivel": 0,
+    "hora": 1797641400000,
+    "detalle": "Nivel: 0,97 m\nCaudal: 3,5 m³/s\nUmbrales: amarillo 2,25 m, naranja 2,60 m, rojo 2,95 m\nMunicipio: El Burgo de Osma (Soria)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Duero (CHD)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chd-2125",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.682561,
+     42.423281
+    ]
+   },
+   "properties": {
+    "titulo": "Ubierna en Sotopalacios",
+    "nivel": null,
+    "hora": null,
+    "detalle": "Nivel: sin dato\nCaudal: sin dato\nUmbrales: la CHD no los publica para esta estación\nMunicipio: Quintanilla-Vivar (Burgos)\nMedido: sin hora ⚠ lectura antigua\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Duero (CHD)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chd-2108",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.744544,
+     42.895207
+    ]
+   },
+   "properties": {
+    "titulo": "Carrión en Salida del embalse de Camporredondo",
+    "nivel": null,
+    "hora": 1797670200000,
+    "detalle": "Nivel: 0,03 m\nCaudal: 0,3 m³/s\nUmbrales: la CHD no los publica para esta estación\nMunicipio: Velilla del río Carrión (Palencia)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Duero (CHD)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chc-1424",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.19922,
+     43.17957
+    ]
+   },
+   "properties": {
+    "titulo": "Eo en Ribera de Piquín",
+    "nivel": 0,
+    "hora": 1797762900000,
+    "detalle": "Nivel: 0,63 m\nCaudal: 12,6 m³/s\nUmbrales: amarillo 2,10 m, naranja 2,60 m, rojo 3,50 m\nMunicipio: Ribeira de Piquín (Lugo)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Cantábrico (CHC)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chc-1426",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.18923,
+     43.35595
+    ]
+   },
+   "properties": {
+    "titulo": "Eo en A Pontenova",
+    "nivel": 0,
+    "hora": 1797762600000,
+    "detalle": "Nivel: 1,91 m\nCaudal: 22,6 m³/s\nUmbrales: amarillo 3,20 m, naranja 4,00 m, rojo 4,70 m\nMunicipio: Pontenova (A) (Lugo)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Cantábrico (CHC)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chc-1429",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -6.99458,
+     43.438
+    ]
+   },
+   "properties": {
+    "titulo": "Suarón en Mazo de Meredo",
+    "nivel": 0,
+    "hora": 1797747600000,
+    "detalle": "Nivel: 0,90 m\nCaudal: 1,8 m³/s\nUmbrales: amarillo 1,80 m, naranja 2,40 m, rojo 3,00 m\nMunicipio: Vegadeo (Asturias)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Cantábrico (CHC)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chc-1397",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -6.58325,
+     43.48014
+    ]
+   },
+   "properties": {
+    "titulo": "Negro en Paladeperre · nivel amarillo",
+    "nivel": 1,
+    "hora": 1797762900000,
+    "detalle": "Nivel: 2,57 m (supera el umbral amarillo)\nCaudal: 17,0 m³/s\nUmbrales: amarillo 2,50 m, naranja n/d, rojo n/d\nMunicipio: Valdés (Asturias)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Cantábrico (CHC)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chc-1394",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -6.41567,
+     43.46148
+    ]
+   },
+   "properties": {
+    "titulo": "Orio en Puente Ayones",
+    "nivel": null,
+    "hora": 1797760800000,
+    "detalle": "Nivel: 0,99 m\nCaudal: sin dato\nUmbrales: la CHC no los publica para esta estación\nMunicipio: Valdés (Asturias)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Cantábrico (CHC)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chc-1377",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.87152,
+     43.25254
+    ]
+   },
+   "properties": {
+    "titulo": "Riosa en La Foz · nivel amarillo",
+    "nivel": 1,
+    "hora": 1797762900000,
+    "detalle": "Nivel: 1,37 m (supera el umbral amarillo)\nCaudal: 11,8 m³/s\nUmbrales: amarillo 1,25 m, naranja 1,75 m, rojo 2,50 m\nMunicipio: Morcín (Asturias)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Cantábrico (CHC)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chs-01A01A1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2143,
+     38.00947
+    ]
+   },
+   "properties": {
+    "titulo": "Río Segura - Contraparada",
+    "nivel": 0,
+    "hora": null,
+    "detalle": "Nivel: 0,46 m\nCaudal: 7,6 m³/s\nUmbrales: amarillo 1,15 m, naranja 1,58 m, rojo 2,18 m\nDesborda a 4,53 m\nMunicipio: Molina de Segura (Murcia)\nMedido: la CHS no publica la hora de la lectura\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Segura (CHS), CC BY-SA 4.0."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chs-02C01C1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.30137,
+     38.14359
+    ]
+   },
+   "properties": {
+    "titulo": "C.P.M.I. - Cabecera",
+    "nivel": null,
+    "hora": null,
+    "detalle": "Nivel: 0,81 m\nCaudal: 3,8 m³/s\nUmbrales: la CHS no los publica para esta estación\nMedido: la CHS no publica la hora de la lectura\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Segura (CHS), CC BY-SA 4.0."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chs-03A02A1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.68972,
+     38.28555
+    ]
+   },
+   "properties": {
+    "titulo": "Río Segura (Bayo)",
+    "nivel": 0,
+    "hora": null,
+    "detalle": "Nivel: 0,95 m\nCaudal: 16,4 m³/s\nUmbrales: amarillo 1,90 m, naranja 2,60 m, rojo 3,80 m\nDesborda a 4,50 m\nMunicipio: Calasparra (Murcia)\nMedido: la CHS no publica la hora de la lectura\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Segura (CHS), CC BY-SA 4.0."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chs-04A01A1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.15927,
+     38.39286
+    ]
+   },
+   "properties": {
+    "titulo": "Río Taibilla (Confluencia con Segura)",
+    "nivel": null,
+    "hora": null,
+    "detalle": "Nivel: sin dato\nCaudal: 0,7 m³/s\nUmbrales: amarillo 0,50 m, naranja 1,00 m, rojo 1,50 m\nDesborda a 2,00 m\nMunicipio: Letur (Albacete)\nMedido: la CHS no publica la hora de la lectura\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Segura (CHS), CC BY-SA 4.0."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chs-07C02A1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.00643,
+     38.06038
+    ]
+   },
+   "properties": {
+    "titulo": "Cola del Azarbe de Merancho",
+    "nivel": 0,
+    "hora": null,
+    "detalle": "Nivel: 1,47 m\nCaudal: 2,6 m³/s\nUmbrales: amarillo 2,64 m, naranja 2,84 m, rojo 3,04 m\nDesborda a 3,26 m\nMunicipio: Orihuela (Alicante)\nMedido: la CHS no publica la hora de la lectura\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Segura (CHS), CC BY-SA 4.0."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chms-A002",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.37418,
+     43.1717
+    ]
+   },
+   "properties": {
+    "titulo": "RIO AZÚMARA EN REGUNTILLE",
+    "nivel": 0,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 0,48 m\nCaudal: sin dato\nUmbrales: amarillo 1,20 m, naranja 1,50 m, rojo 2,50 m\nMunicipio: Castro de Rei (Lugo)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Miño-Sil (CHMS)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chms-A004",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.60459,
+     43.13946
+    ]
+   },
+   "properties": {
+    "titulo": "RIO MIÑO EN CELA",
+    "nivel": 0,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 0,77 m\nCaudal: sin dato\nUmbrales: amarillo 1,70 m, naranja 2,50 m, rojo 3,00 m\nMunicipio: Begonte (Lugo)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Miño-Sil (CHMS)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chms-N033",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.74469,
+     43.26815
+    ]
+   },
+   "properties": {
+    "titulo": "RIO LABRADA EN FRAGA · nivel amarillo",
+    "nivel": 1,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 2,71 m (supera el umbral amarillo)\nCaudal: sin dato\nUmbrales: amarillo 2,40 m, naranja 2,85 m, rojo 3,25 m\nMunicipio: Villalba (Lugo)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Miño-Sil (CHMS)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chms-N001",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.58762,
+     43.02454
+    ]
+   },
+   "properties": {
+    "titulo": "RIO MIÑO EN LUGO",
+    "nivel": 0,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 1,70 m\nCaudal: sin dato\nUmbrales: amarillo 2,60 m, naranja 2,90 m, rojo 3,90 m\nMunicipio: Lugo (Lugo)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Miño-Sil (CHMS)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hs-009R02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.45199,
+     36.4282
+    ]
+   },
+   "properties": {
+    "titulo": "RÍO HOZGARGANTA (JIMENA)",
+    "nivel": 0,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 0,47 m\nCaudal: 4,4 m³/s\nUmbrales: amarillo 2,00 m, naranja 3,00 m, rojo 4,00 m\nMunicipio: Jimena de la Frontera (Cádiz)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Red Hidrosur, Junta de Andalucía."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hs-034R03",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.71604,
+     36.85982
+    ]
+   },
+   "properties": {
+    "titulo": "AZUD DE PAREDONES",
+    "nivel": 0,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 0,72 m\nCaudal: 2,7 m³/s\nUmbrales: amarillo 1,00 m, naranja 1,50 m, rojo 2,00 m\nMunicipio: Álora (Málaga)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Red Hidrosur, Junta de Andalucía."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hs-086R02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.51904,
+     37.35153
+    ]
+   },
+   "properties": {
+    "titulo": "RÍO ALMANZORA (SERÓN)",
+    "nivel": 0,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 0,00 m\nCaudal: 0,0 m³/s\nUmbrales: amarillo 1,00 m, naranja 1,25 m, rojo 1,50 m\nMunicipio: Serón (Almería)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Red Hidrosur, Junta de Andalucía."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hs-090R02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.58998,
+     36.98285
+    ]
+   },
+   "properties": {
+    "titulo": "RÍO NACIMIENTO (TERQUE)",
+    "nivel": 0,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 0,00 m\nCaudal: 0,0 m³/s\nUmbrales: amarillo 1,00 m, naranja 1,50 m, rojo 2,00 m\nMunicipio: Terque (Almería)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Red Hidrosur, Junta de Andalucía."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hs-090R03",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.58998,
+     36.98285
+    ]
+   },
+   "properties": {
+    "titulo": "RÍO ANDARAX (TERQUE)",
+    "nivel": 0,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 0,09 m\nCaudal: 0,0 m³/s\nUmbrales: amarillo 1,50 m, naranja 2,00 m, rojo 2,50 m\nMunicipio: Terque (Almería)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Red Hidrosur, Junta de Andalucía."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hs-307R02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.1777,
+     37.28387
+    ]
+   },
+   "properties": {
+    "titulo": "PIEDRAS EN DESEMBOCADURA",
+    "nivel": null,
+    "hora": 1797775200000,
+    "detalle": "Nivel: 1,05 m\nCaudal: sin dato\nUmbrales: la Red Hidrosur no los publica para esta estación\nMunicipio: Lepe (Huelva)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Red Hidrosur, Junta de Andalucía."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chg-I15",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.10741,
+     37.60348
+    ]
+   },
+   "properties": {
+    "titulo": "Villar",
+    "nivel": 0,
+    "hora": 1797776520000,
+    "detalle": "Nivel: 0,32 m\nCaudal: 2,76 m³/s\nAviso de la CHG: ninguno\nMunicipio: Écija (Sevilla)\nMedido: {hora} (hora de la página){antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Guadalquivir (CHG)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chg-A10",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.60338,
+     37.37015
+    ]
+   },
+   "properties": {
+    "titulo": "Río Anzur en Lucena",
+    "nivel": 0,
+    "hora": 1797776520000,
+    "detalle": "Nivel: 0,19 m\nCaudal: sin dato\nAviso de la CHG: ninguno\nMunicipio: Lucena (Córdoba)\nMedido: {hora} (hora de la página){antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Guadalquivir (CHG)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chg-A11",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.21419,
+     37.87589
+    ]
+   },
+   "properties": {
+    "titulo": "Río Salado en Porcuna",
+    "nivel": 0,
+    "hora": 1797776520000,
+    "detalle": "Nivel: 0,42 m\nCaudal: 2,13 m³/s\nAviso de la CHG: ninguno\nMunicipio: Porcuna (Jaén)\nMedido: {hora} (hora de la página){antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Guadalquivir (CHG)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chg-A14",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.80452,
+     37.82046
+    ]
+   },
+   "properties": {
+    "titulo": "Río Guadajoz en Córdoba",
+    "nivel": 0,
+    "hora": 1797776520000,
+    "detalle": "Nivel: 0,29 m\nCaudal: 1,28 m³/s\nAviso de la CHG: ninguno\nMunicipio: Córdoba (Córdoba)\nMedido: {hora} (hora de la página){antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Guadalquivir (CHG)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chg-A66",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.72905,
+     37.43237
+    ]
+   },
+   "properties": {
+    "titulo": "Río Colomera en Colomera 1",
+    "nivel": null,
+    "hora": 1797776520000,
+    "detalle": "Nivel: 0,06 m\nCaudal: sin dato\nAviso de la CHG: no se sabe\nMunicipio: Colomera (Granada)\nMedido: {hora} (hora de la página){antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Guadalquivir (CHG)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chgn-NR1-02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.95917,
+     38.75258
+    ]
+   },
+   "properties": {
+    "titulo": "Tortillo en Fuenllana",
+    "nivel": null,
+    "hora": 1797775800000,
+    "detalle": "Nivel: 0,33 m\nCaudal: sin dato\nUmbrales: la CHGn no los publica para esta estación\nMunicipio: Fuenllana (Ciudad Real)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Guadiana (CHGn)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chgn-NR1-04",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.10988,
+     38.8186
+    ]
+   },
+   "properties": {
+    "titulo": "Azuer aguas arriba Embalse",
+    "nivel": 0,
+    "hora": 1797776400000,
+    "detalle": "Nivel: 0,19 m\nCaudal: sin dato\nUmbrales: amarillo 0,84 m, naranja 1,27 m, rojo 1,69 m\nMunicipio: Alhambra (Ciudad Real)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Guadiana (CHGn)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chgn-NR2-28",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -6.5364,
+     38.71608
+    ]
+   },
+   "properties": {
+    "titulo": "Badén Guadajira · nivel naranja",
+    "nivel": 2,
+    "hora": 1797776400000,
+    "detalle": "Nivel: 0,55 m (supera el umbral naranja)\nCaudal: sin dato\nUmbrales: amarillo 0,35 m, naranja 0,50 m, rojo 1,70 m\nMunicipio: Solana de los Barros (Badajoz)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Guadiana (CHGn)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chgn-NR2-50",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -6.925,
+     39.0075
+    ]
+   },
+   "properties": {
+    "titulo": "Badén de Bótoa · nivel rojo",
+    "nivel": 3,
+    "hora": 1797776400000,
+    "detalle": "Nivel: 0,66 m (supera el umbral rojo)\nCaudal: sin dato\nUmbrales: amarillo 0,20 m, naranja 0,30 m, rojo 0,40 m\nMunicipio: Valdebótoa (Badajoz)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Confederación Hidrográfica del Guadiana (CHGn)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "aca-01982d59-a9f2-7e45-a3db-65eed46b931c",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.54264,
+     41.59278
+    ]
+   },
+   "properties": {
+    "titulo": "Arenys de Munt (riera d'Arenys)",
+    "nivel": null,
+    "hora": 1797776100000,
+    "detalle": "Nivel: 0,00 m\nCambio del nivel: 0,00 m en 1 h, 0,00 m en 12 h\nCaudal: 0,0 m³/s\nUmbrales: la ACA no los publica para esta estación\nMunicipio: Arenys de Munt (Barcelona)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Agència Catalana de l'Aigua (ACA)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "aca-01982d59-ab5c-713e-82fa-65f5b4944ba9",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.79865,
+     42.17758
+    ]
+   },
+   "properties": {
+    "titulo": "Esponellà (Fluvià)",
+    "nivel": null,
+    "hora": 1797776700000,
+    "detalle": "Nivel: 0,34 m\nCambio del nivel: 0,00 m en 1 h, +0,01 m en 12 h\nCaudal: 1,8 m³/s\nUmbrales: la ACA no los publica para esta estación\nMunicipio: Esponellà (Girona)\nMedido: {hora}{antigua}\nDato provisional, sin validar. Fuente: Agència Catalana de l'Aigua (ACA)."
+   }
+  }
+ ]
+}

@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 
 import com.atakmap.coremap.filesystem.FileSystemUtils;
+import com.carlosgt.atak.emergencias.datos.Capa;
 import com.carlosgt.atak.emergencias.datos.Fuente;
 
 import java.io.File;
@@ -17,6 +18,7 @@ public final class Ajustes {
 
     public static final String CLAVE_FIRMS = "emergencias_firms_key";
     public static final String CLAVE_AEMET = "emergencias_aemet_key";
+    public static final String CLAVE_EBRO = "emergencias_ebro_key";
     public static final String RELAY_URL = "emergencias_relay_url";
     public static final String RELAY_TOKEN = "emergencias_relay_token";
     private static final String ACTIVA = "emergencias_activa_";
@@ -33,6 +35,10 @@ public final class Ajustes {
 
     public String claveAemet() {
         return p.getString(CLAVE_AEMET, "").trim();
+    }
+
+    public String claveEbro() {
+        return p.getString(CLAVE_EBRO, "").trim();
     }
 
     /** Relay base URL without trailing slash, or "" for direct access. */
@@ -58,6 +64,37 @@ public final class Ajustes {
 
     public void activa(Fuente f, boolean on) {
         p.edit().putBoolean(ACTIVA + f.id, on).apply();
+    }
+
+    // ------------------------------------------- capas del servidor de la unidad
+
+    private static final String SERVIDOR = "emergencias_srv_";
+
+    /** Apagada hasta que la encienda el operador. */
+    public boolean activa(Capa c) {
+        return p.getBoolean(SERVIDOR + "activa_" + c.id, false);
+    }
+
+    public void activa(Capa c, boolean on) {
+        p.edit().putBoolean(SERVIDOR + "activa_" + c.id, on).apply();
+    }
+
+    /** Nivel más bajo que se dibuja; 0, todo. */
+    public int nivelMinimo(Capa c) {
+        return p.getInt(SERVIDOR + "nivel_" + c.id, 0);
+    }
+
+    public void nivelMinimo(Capa c, int n) {
+        p.edit().putInt(SERVIDOR + "nivel_" + c.id, n).apply();
+    }
+
+    /** De qué servidor es el catálogo guardado. */
+    public String servidorCatalogo() {
+        return p.getString(SERVIDOR + "catalogo_de", "");
+    }
+
+    public void servidorCatalogo(String relay) {
+        p.edit().putString(SERVIDOR + "catalogo_de", relay).apply();
     }
 
     private static final String FILTRO_AVISO = "emergencias_filtro_aviso_min";

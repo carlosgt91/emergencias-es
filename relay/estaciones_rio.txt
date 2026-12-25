@@ -1,0 +1,674 @@
+[cantabrico]
+1060;Lesaka;Navarra;43.24847;-1.70073
+1061;Bera/Vera de Bidasoa;Navarra;43.27542;-1.70206
+1062;Bera/Vera de Bidasoa;Navarra;43.28091;-1.68237
+1063;Sunbilla;Navarra;43.16489;-1.66925
+1064;Etxalar;Navarra;43.23424;-1.63893
+1065;Doneztebe/Santesteban;Navarra;43.13147;-1.67173
+1066;Betelu;Navarra;43.02351;-1.98010
+1067;Baztan;Navarra;43.14727;-1.51878
+1070;Beintza-Labaien;Navarra;43.06842;-1.71657
+1071;Urroz;Navarra;43.07274;-1.71197
+1074;Leitza;Navarra;43.07938;-1.91714
+1078;Baliarrain;Guipúzcoa;43.08199;-2.12437
+1079;Beasain;Guipúzcoa;43.06929;-2.24003
+1081;Lasarte-Oria;Guipúzcoa;43.25068;-2.02149
+1100;Bertizarana;Navarra;43.13059;-1.64565
+1105;Hernani;Guipúzcoa;43.24356;-1.94154
+1106;Irun;Guipúzcoa;43.29500;-1.72975
+1108;Errenteria;Guipúzcoa;43.21234;-1.87552
+1115;Astigarraga;Guipúzcoa;43.27756;-1.95531
+1163;Lemoa;Vizcaya;43.21168;-2.75491
+1164;Lemoa;Vizcaya;43.20116;-2.77144
+1165;Arrigorriaga;Vizcaya;43.20227;-2.89692
+1166;Arrigorriaga;Vizcaya;43.24233;-2.91937
+1176;Valle de Mena;Burgos;43.10057;-3.28435
+1177;Valle de Mena;Burgos;43.16037;-3.28401
+1178;Alonsotegi;Vizcaya;43.24302;-2.99431
+1185;Castro-Urdiales;Cantabria;43.36636;-3.22127
+1186;Guriezo;Cantabria;43.35454;-3.32951
+1187;Castro-Urdiales;Cantabria;43.35716;-3.20037
+1193;Soba;Cantabria;43.19501;-3.56879
+1195;Voto;Cantabria;43.35522;-3.49834
+1196;Ampuero;Cantabria;43.33005;-3.43617
+1201;Ramales de la Victoria;Cantabria;43.26381;-3.46154
+1202;Ramales de la Victoria;Cantabria;43.26575;-3.42413
+1204;Hazas de Cesto;Cantabria;43.41356;-3.57957
+1205;Entrambasaguas;Cantabria;43.38202;-3.68793
+1206;Entrambasaguas;Cantabria;43.40581;-3.71864
+1207;Riotuerto;Cantabria;43.35267;-3.70694
+1208;Liérganes;Cantabria;43.34677;-3.73979
+1214;Santa María de Cayón;Cantabria;43.28439;-3.83923
+1215;Puente Viesgo;Cantabria;43.30137;-3.96720
+1216;Piélagos;Cantabria;43.33343;-3.96993
+1217;Santa María de Cayón;Cantabria;43.31756;-3.87605
+1218;Santiurde de Toranzo;Cantabria;43.27945;-3.94509
+1219;Santiurde de Toranzo;Cantabria;43.18889;-3.90627
+1231;San Miguel de Aguayo;Cantabria;43.09467;-3.99992
+1235;Corrales de Buelna (Los);Cantabria;43.24909;-4.06136
+1237;Torrelavega;Cantabria;43.35270;-4.06395
+1240;Torrelavega;Cantabria;43.36573;-4.04831
+1242;Torrelavega;Cantabria;43.35872;-4.07609
+1243;Reocín;Cantabria;43.36003;-4.10677
+1244;Arenas de Iguña;Cantabria;43.20579;-4.06029
+1245;Mazcuerras;Cantabria;43.28371;-4.23578
+1246;Ruente;Cantabria;43.27568;-4.24671
+1247;Cabuérniga;Cantabria;43.18142;-4.29722
+1248;Ruente;Cantabria;43.25697;-4.27032
+1252;Polaciones;Cantabria;43.11328;-4.40501
+1253;Tudanca;Cantabria;43.13313;-4.38795
+1254;Herrerías;Cantabria;43.29558;-4.45635
+1255;Tudanca;Cantabria;43.14917;-4.37749
+1256;Herrerías;Cantabria;43.30076;-4.46104
+1261;Vega de Liébana;Cantabria;43.09828;-4.64791
+1262;Valdáliga;Cantabria;43.32887;-4.35100
+1263;Vega de Liébana;Cantabria;43.09816;-4.64562
+1264;Cillorigo de Liébana;Cantabria;43.16168;-4.61169
+1265;Cillorigo de Liébana;Cantabria;43.16167;-4.61235
+1268;Peñamellera Baja;Asturias;43.31714;-4.60717
+1269;Peñamellera Baja;Asturias;43.32629;-4.58508
+1272;Posada de Valdeón;León;43.15970;-4.91411
+1274;Cabrales;Asturias;43.25915;-4.83055
+1276;Peñamellera Alta;Asturias;43.31483;-4.68483
+1277;Cabrales;Asturias;43.30227;-4.81838
+1281;Llanes;Asturias;43.43583;-4.94135
+1285;Llanes;Asturias;43.40987;-4.88983
+1292;Parres;Asturias;43.39549;-5.18258
+1293;Amieva;Asturias;43.28941;-5.13414
+1294;Onís;Asturias;43.35186;-5.12640
+1295;Onís;Asturias;43.35063;-5.13210
+1296;Ponga;Asturias;43.16939;-5.17713
+1297;Oseja de Sajambre;León;43.14048;-5.05439
+1298;Amieva;Asturias;43.27591;-5.15011
+1299;Parres;Asturias;43.31486;-5.13055
+1300;Parres;Asturias;43.40195;-5.14054
+1301;Parres;Asturias;43.38282;-5.18472
+1302;Parres;Asturias;43.36698;-5.18460
+1303;Piloña;Asturias;43.36967;-5.28951
+1304;Castrillón;Asturias;43.57225;-5.95774
+1305;Villaviciosa;Asturias;43.46974;-5.44576
+1306;Gijón;Asturias;43.52073;-5.65297
+1307;Colunga;Asturias;43.48536;-5.27538
+1329;Caso;Asturias;43.18346;-5.38809
+1330;Caso;Asturias;43.20485;-5.36649
+1331;Sobrescobio;Asturias;43.21604;-5.46753
+1332;Caso;Asturias;43.17968;-5.36181
+1333;Caso;Asturias;43.22057;-5.42782
+1334;Sobrescobio;Asturias;43.22815;-5.47316
+1335;Laviana;Asturias;43.23179;-5.48850
+1337;Oviedo;Asturias;43.36757;-5.96419
+1338;Ribera de Arriba;Asturias;43.30544;-5.85743
+1339;Langreo;Asturias;43.29607;-5.68092
+1340;Oviedo;Asturias;43.38239;-5.97498
+1342;Siero;Asturias;43.38865;-5.66599
+1343;Llanera;Asturias;43.41808;-5.89309
+1344;Siero;Asturias;43.40835;-5.79202
+1345;Ribera de Arriba;Asturias;43.29366;-5.91832
+1346;Quirós;Asturias;43.19915;-6.01915
+1347;Belmonte de Miranda;Asturias;43.18706;-6.27966
+1348;Salas;Asturias;43.41086;-6.16639
+1349;Cangas del Narcea;Asturias;43.19716;-6.54256
+1351;Oviedo;Asturias;43.31708;-5.80640
+1352;Belmonte de Miranda;Asturias;43.35104;-6.20043
+1353;Cangas del Narcea;Asturias;43.19309;-6.54580
+1354;Belmonte de Miranda;Asturias;43.32308;-6.30066
+1355;Tineo;Asturias;43.29120;-6.42911
+1356;Belmonte de Miranda;Asturias;43.32044;-6.30378
+1358;Belmonte de Miranda;Asturias;43.34390;-6.20400
+1359;Salas;Asturias;43.36994;-6.15199
+1360;Pravia;Asturias;43.46550;-6.11289
+1361;Tineo;Asturias;43.26014;-6.49747
+1363;Lena;Asturias;43.12010;-5.81653
+1366;Cangas del Narcea;Asturias;43.27165;-6.45309
+1367;Morcín;Asturias;43.29953;-5.88005
+1368;Candamo;Asturias;43.43171;-6.05850
+1370;Pravia;Asturias;43.49775;-6.09522
+1371;Ribera de Arriba;Asturias;43.31241;-5.91185
+1372;Ribera de Arriba;Asturias;43.31005;-5.89921
+1373;Pravia;Asturias;43.46431;-6.11433
+1374;Proaza;Asturias;43.22474;-6.03877
+1375;Oviedo;Asturias;43.33993;-5.98351
+1376;Oviedo;Asturias;43.34924;-5.96902
+1377;Morcín;Asturias;43.25254;-5.87152
+1378;Grado;Asturias;43.38827;-6.06646
+1379;Pravia;Asturias;43.48837;-6.13541
+1382;Aller;Asturias;43.17977;-5.76106
+1383;Cangas del Narcea;Asturias;43.15219;-6.56898
+1384;Cangas del Narcea;Asturias;43.10716;-6.66604
+1385;Cangas del Narcea;Asturias;43.15881;-6.54130
+1386;Proaza;Asturias;43.21667;-6.03863
+1387;Proaza;Asturias;43.21648;-6.03765
+1388;Aller;Asturias;43.15053;-5.60335
+1394;Valdés;Asturias;43.46148;-6.41567
+1395;Valdés;Asturias;43.50167;-6.43634
+1397;Valdés;Asturias;43.48014;-6.58325
+1398;Valdés;Asturias;43.52995;-6.53497
+1399;Tineo;Asturias;43.41358;-6.50219
+1401;Nogais (As);Lugo;42.80859;-7.11048
+1402;Navia de Suarna;Lugo;42.89357;-6.98558
+1404;Ibias;Asturias;43.05553;-6.87541
+1405;Villayón;Asturias;43.49273;-6.72387
+1406;Pesoz;Asturias;43.23661;-6.84751
+1407;Navia de Suarna;Lugo;43.02455;-6.96232
+1408;Boal;Asturias;43.38832;-6.82479
+1409;Villayón;Asturias;43.47863;-6.72790
+1414;Franco (El);Asturias;43.52851;-6.87651
+1424;Ribeira de Piquín;Lugo;43.17957;-7.19922
+1426;Pontenova (A);Lugo;43.35595;-7.18923
+1427;San Tirso de Abres;Asturias;43.41338;-7.14400
+1428;San Tirso de Abres;Asturias;43.40807;-7.14593
+1429;Vegadeo;Asturias;43.43800;-6.99458
+1847;Lesaka;Navarra;43.27684;-1.77421
+
+[segura]
+01A01A1;Río Segura - Contraparada;Molina de Segura;Murcia;38.00947;-1.21430;1.15;1.58;2.18;4.53
+01A02A1;Río Segura - Beniscornia;Murcia;Murcia;37.98494;-1.16632;2.22;3.28;4.73;8.5
+01A03A1;Río Segura - Murcia Autovía;Murcia;Murcia;37.97925;-1.13733;1.93;2.68;3.67;5.23
+01A04A1;Río Segura - La Fica;Murcia;Murcia;37.98272;-1.11174;2.4;3.4;5.1;6.8
+01A05A1;Río Chícamo, Macisvenda;Abanilla;Murcia;38.26125;-1.00189;0.24;0.47;0.7;0.93
+01C02C1;C.P.M.I. - La Matanza;;;38.13380;-1.06466;;;;
+01L01C1;Canal de Crevillente - Cabecera;;;38.14534;-1.07050;;;;
+01O02A1;Río Pliego (Marco de control);Mula;Murcia;38.01794;-1.49774;1.19;1.76;2.7;5.78
+01O03A1;Río Mula (Marco de control);Albudeite;Murcia;38.03058;-1.36468;1.54;2.65;3.73;7.57
+01O04A1;Rbla Salada (Marco de control);Murcia;Murcia;37.99114;-1.26623;1.37;1.84;2.43;7.06
+01O05A1;Río Guadalentín - El Palmar;Murcia;Murcia;37.94436;-1.15883;2.17;3.06;4.48;6.5
+01O06A1;Río Guadalentín - Paretón de Totana AgAb;Totana;Murcia;37.72425;-1.45800;0.04;0.66;1.53;3.5
+01O06A2;Rbla de las Moreras - Paretón de Totana;Totana;Murcia;37.72363;-1.45833;0.3;1.6;2.49;6.4
+01R01A1;Río Segura - Azud de Contraparada;Murcia;Murcia;37.99396;-1.21388;1.09;1.31;1.6;2.5
+01R02C2;Azud de Abanilla;Abanilla;Murcia;38.17488;-1.04217;0.01;0.14;0.22;1.8
+02A01A1;Río Segura - Almadenes;Cieza;Murcia;38.23803;-1.55709;1;1.53;2.33;3.7
+02A02A1;Río Segura - Ojós;Ojós;Murcia;38.14910;-1.33970;0.82;1.23;1.35;4.1
+02A03A1;Río Segura - Menjú;Cieza;Murcia;38.22070;-1.41535;1.8;2.57;2.8;3
+02A04A1;Río Segura - Blanca;Blanca;Murcia;38.17901;-1.37817;1.9;2.21;2.91;4.2
+02A05A1;Río Argos (Ab. Emb. Argos);Calasparra;Murcia;38.23933;-1.68245;1.25;2.5;3.75;4.99
+02C01C1;C.P.M.I. - Cabecera;;;38.14359;-1.30137;;;;
+02O01A1;Río Moratalla;Moratalla;Murcia;38.24690;-1.74051;0.93;1.21;1.64;4.3
+02O03A1;Rbla del Tinajón;Ulea;Murcia;38.14149;-1.27446;1.1;1.41;1.87;6.69
+02R01A1;Río Segura (Cieza);Cieza;Murcia;38.23740;-1.43059;1.23;2.2;3.51;5.28
+02R02A1;Río Segura (Archena);Archena;Murcia;38.12903;-1.30376;1.45;2.2;2.4;7.25
+03A02A1;Río Segura (Bayo);Calasparra;Murcia;38.28555;-1.68972;1.9;2.6;3.8;4.5
+03A03A1;Río Segura (Calasparra);Calasparra;Murcia;38.25062;-1.70093;1.4;2.2;3.05;3.9
+03A04A1;Río Mundo (Azaraque);Hellín;Albacete;38.40580;-1.66033;1.51;3.03;4.54;6.05
+03A05A1;Río Mundo (Liétor);Liétor;Albacete;38.54225;-1.96427;1.01;2.02;3.03;4.04
+03A06A1;Cabecera del río Mundo, Riópar;Riópar;Albacete;38.48381;-2.36161;1.41;2.82;4.23;5.65
+03A07A1;Río Bogarra, Bogarra;Bogarra;Albacete;38.58004;-2.21071;0.73;1.45;2.18;2.9
+03L01C1;Cola del A.T.S.;;;38.55637;-1.92088;;;;
+03M01A1;Rbla de Minateda;Hellín;Albacete;38.40077;-1.63867;1.17;1.31;1.58;2.8
+03R02A1;Río Mundo (Aguas abajo Talave);Hellín;Albacete;38.50319;-1.85379;2.13;2.84;3.67;6.68
+03R03A1;Río Mundo (azud de Liétor);Liétor;Albacete;38.53542;-1.94648;0.85;1.29;1.99;2.2
+03R04A1;Río Mundo (Ag.Ab.Camarillas);Hellín;Albacete;38.32120;-1.66268;1.5;2;3;4
+04A01A1;Río Taibilla (Confluencia con Segura);Letur;Albacete;38.39286;-2.15927;0.5;1;1.5;2
+04A02A1;Río Segura (Aguas abajo Cenajo);Hellín;Albacete;38.36815;-1.76956;1.23;1.64;2.16;2.43
+04A03A1;Río Segura (Aguas abajo Fuensanta);Yeste;Albacete;38.39618;-2.20906;1.8;2.5;3.2;3.9
+04A04A1;Río Segura (El Gallego);Elche de la Sierra;Albacete;38.40884;-2.01278;1.25;1.6;2;2.35
+04A05A1;Río Segura (Las Juntas);Santiago de la Espada;Jaén;38.21842;-2.45454;1.41;2.81;4.22;5.62
+04A06A1;Río Segura (La Graya);Yeste;Albacete;38.30745;-2.34755;2.34;4.66;6.96;11.76
+04A07A1;Río Tus, Balneario de Tus;Yeste;Albacete;38.36975;-2.41906;1.11;2.21;3.32;4.42
+05A01A1;Río Guadalentín Salabosque;Murcia;Murcia;37.94774;-1.14451;2.62;3.64;5.21;6.46
+05A02A1;Rbla. Charcones (La Escarihuela) Vano1;Lorca;Murcia;37.48836;-1.71988;0.25;0.6;0.75;1
+05A03A1;Rbla. Charcones (Pulpí);Pulpí;Almería;37.41651;-1.74294;0.81;1.63;2.44;3.25
+05A04A1;Rbla del Pinar Vano1;Cuevas del Almanzora;Almería;37.37480;-1.76272;1.5;3;4.5;5.98
+05A05A1;Rbla Guazamara Vano1;Cuevas del Almanzora;Almería;37.34823;-1.78174;0.62;1.24;1.86;2.48
+05A06A1;Rbla Las Gachas;Cuevas del Almanzora;Almería;37.33141;-1.77648;0.36;0.72;1.07;1.43
+05A07A1;Rbla Canalejas Vano1;Cuevas del Almanzora;Almería;37.31110;-1.76485;1.63;3.25;4.88;6.5
+05A08A1;Río Almanzora Vano1;Cuevas del Almanzora;Almería;37.24401;-1.77917;1;2;3;4
+05A09A1;Rbla Chirivel;Chirivel;Almería;37.59389;-2.26791;0.25;0.5;0.75;1
+05A10A1;Rbla Chirivel (Vélez Rubio) Vano1;Vélez Rubio;Almería;37.64442;-2.05915;0.63;1.25;1.87;7
+05A11A1;Río Chico (Vélez Rubio);Vélez Rubio;Almería;37.65584;-2.07879;0.79;1.04;1.29;1.54
+05A12A1;Barranco La Fuente (Vélez Blanco);Vélez Blanco;Almería;37.69265;-2.09529;1;1.5;1.8;2
+05O01A1;Puerto Lumbreras;Puerto Lumbreras;Murcia;37.56116;-1.81222;0.4;0.61;0.88;6.33
+05R01A1;Guadalentín (Lorca);Lorca;Murcia;37.67606;-1.69100;0.59;0.85;1.24;4.95
+05R01A2;Caudal derivado por Rbla Tiata;Lorca;Murcia;37.67597;-1.69104;1;2;3;4
+06A01A1;La Puebla , Rbla Albujón;Cartagena;Murcia;37.72067;-0.91456;0.78;1.6;2.4;3.2
+06A02A1;Pozo Estrecho, Rbla Albujón;Cartagena;Murcia;37.72387;-0.97941;0.26;1.45;2.14;2.85
+06A03A1;Rambla del Albujón;Cartagena;Murcia;37.72135;-1.04921;0.1;0.55;1.34;1.78
+06A04A1;El Estrecho, Rbla Albujón;Cartagena;Murcia;37.72585;-1.10995;0.77;3.7;5.55;7.4
+06A05A1;Fuente Álamo, Rbla Albujón;Fuente Álamo;Murcia;37.72467;-1.17222;1.02;2.04;3.06;4.08
+06A06A1;Los Cegarras, Rbla de la Murta;Fuente Álamo;Murcia;37.75398;-1.14460;0.83;1.65;2.48;3.3
+06A07A1;RM332, Rbla Moreras;Mazarrón;Murcia;37.58848;-1.31657;0.68;1.35;2.03;4.3
+06A08A1;Las Hermanillas, Rbla Moreras;Mazarrón;Murcia;37.63555;-1.34331;0.63;1.26;1.88;4.86
+06A09A1;Camposol, Rbla Moreras;Mazarrón;Murcia;37.67123;-1.34972;0.74;1.49;2.23;6.84
+06A10A1;RM315, Rbla Moreras;Totana;Murcia;37.71565;-1.42092;1.98;4;5.93;7.91
+06A11A1;Los Patojos, Rbla Benipila;Cartagena;Murcia;37.62143;-1.01279;0.55;1.1;1.65;2.2
+06A12A1;Canteras, Rbla Canteras;Cartagena;Murcia;37.61095;-1.04358;0.5;1;1.5;2
+06A13A1;Cedacero, Rbla La Azohía;Cartagena;Murcia;37.59162;-1.14712;1.06;2.11;3.17;8.75
+06A14A1;Ramonete, Rbla Miñarros;Lorca;Murcia;37.54137;-1.47720;0.66;1.31;1.97;4
+06A15A1;Casas Estrechas, Rbla Cab.Negro;Cartagena;Murcia;37.60768;-1.06968;0.3;0.4;0.54;2
+06A16A1;Loma de Escribano, Rbl Minglano Cañarete;Águilas;Murcia;37.43262;-1.62724;1.25;2.51;3.76;5.01
+06A17A1;Cope- Águilas, Rbla Quiñoneros;Águilas;Murcia;37.41690;-1.56396;0.34;0.68;1.8;2.8
+06A18A1;Desemb. Rambla Albujón;Cartagena;Murcia;37.71628;-0.86107;0.25;0.69;1.35;4.45
+06A19A1;La Maraña - Balsicas;Torre Pacheco;Murcia;37.79522;-0.94157;0.85;1.5;2.25;3
+06A21A1;Rambla de las Colonias;Torre Pacheco;Murcia;37.80512;-0.92571;0.85;2.4;2.86;3.18
+06M01A1;Rbla de Benipila;Cartagena;Murcia;37.60363;-0.99403;0.55;1.6;3.25;6.7
+07A01A1;Río Segura - Beniel;Murcia;Murcia;38.04821;-1.00623;3.61;4.45;5.24;7.8
+07A03A1;Río Segura - Jacarilla;Jacarilla;Alicante;38.07233;-0.87099;3.7;4.36;5.42;6.94
+07A03C1;Canal desagüe Pedrera (Derramador);Jacarilla;Alicante;38.06618;-0.87504;0.64;1.28;1.92;2.55
+07A04A1;Río Segura - Azud de Rojales;Rojales;Alicante;38.08917;-0.72151;3.82;4.55;5.17;6.32
+07A05A1;Río Segura - Las Norias;Orihuela;Alicante;38.05433;-1.00048;1;2;3;4
+07A06A1;Río Segura - Orihuela;Orihuela;Alicante;38.08472;-0.93937;2.08;3.62;5.16;6.4
+07C02A1;Cola del Azarbe de Merancho;Orihuela;Alicante;38.06038;-1.00643;2.64;2.84;3.04;3.26
+07C03A1;Río Segura - Azud de los Huertos;Orihuela;Alicante;38.07537;-0.97171;2.1;2.97;3.89;5.22
+07C04A1;Cabecera del Azarbe de Hurchillo;Orihuela;Alicante;38.04266;-0.97695;1.75;2.5;3;3.42
+07C05A1;Cola del Azarbe de Hurchillo;Bigastro;Alicante;38.07261;-0.89648;3.85;4.15;4.45;5.35
+07C08C4;Caudal DF Pedrera (Rambla Derramador);Orihuela;Alicante;38.03566;-0.86669;0.66;1.32;1.98;2.63
+07C08C5;Caudal Toma CCCC;;;38.03566;-0.86669;;;;
+07C10C5;Caudal de Salida Canal de Crevillente a RLMI;;;38.25352;-0.79159;;;;
+07R02A1;Río Segura - Alquerías;Murcia;Murcia;38.01261;-1.04388;2.67;3.7;5.08;7.8
+07R03A1;Río Segura - Manzano y Ferrer;Orihuela;Alicante;38.08491;-0.89921;4.28;4.82;5.45;7.68
+07R04A1;Río Segura - Benejúzar;Orihuela;Alicante;38.07784;-0.85211;3.5;4.15;5.19;7.58
+07R05A1;Río Segura - Formentera;Benijófar;Alicante;38.08356;-0.74356;3.68;4.52;5.45;7.3
+07R06A1;Río Segura - Aguas Abajo de Rojales;Rojales;Alicante;38.09135;-0.71315;3.26;4.08;5.18;6.35
+
+[mino_sil]
+A002;Castro de Rei;Lugo;43.17170;-7.37418
+A003;Cospeito;Lugo;43.16816;-7.54802
+A004;Begonte;Lugo;43.13946;-7.60459
+A007;Guitiriz;Lugo;43.17197;-7.79376
+A008;Begonte;Lugo;43.14854;-7.69033
+A009;Outeiro de Rei;Lugo;43.06675;-7.64663
+A014;O Páramo;Lugo;42.85938;-7.44304
+A015;O Páramo;Lugo;42.87183;-7.52762
+A019;Folgoso de la Ribera;León;42.68503;-6.29244
+A022;Vega de Espinareda;León;42.75799;-6.64840
+A024;Cacabelos;León;42.64604;-6.73201
+A026;Villafranca del Bierzo;León;42.60590;-6.81706
+A029;Puente de Domingo Flórez;León;42.41462;-6.81049
+A030;O Barco de Valdeorras;Ourense;42.41668;-6.96292
+A031;Quiroga;Lugo;42.46201;-7.34727
+A032;O Incio;Lugo;42.64481;-7.34791
+A033;Monforte de Lemos;Lugo;42.55516;-7.47839
+A037;O Carballiño;Ourense;42.43683;-8.08127
+A041;A Arnoia;Ourense;42.25171;-8.13739
+A043;Ponteareas;Pontevedra;42.18874;-8.51480
+A044;Tui;Pontevedra;42.06664;-8.63625
+A046;Bande;Ourense;42.02118;-7.88354
+A142;Villafranca del Bierzo;León;42.70803;-6.77912
+N001;Lugo;Lugo;43.02454;-7.58762
+N002;Sarria;Lugo;42.76206;-7.41425
+N003;Ponferrada;León;42.55174;-6.59194
+N004;Cacabelos;León;42.59938;-6.72819
+N005;Camponaraya;León;42.57872;-6.66693
+N007;Carucedo;León;42.51352;-6.80743
+N008;Oencia;León;42.55357;-6.90795
+N009;Porto;Zamora;42.16639;-6.89623
+N010;Ourense;Ourense;42.35025;-7.85446
+N012;Leiro;Ourense;42.37291;-8.11909
+N013;Ribadavia;Ourense;42.29015;-8.14191
+N015;Salvaterra do Miño;Pontevedra;42.08093;-8.49311
+N016;Mondariz;Pontevedra;42.23711;-8.45761
+N017;Ponteareas;Pontevedra;42.15976;-8.50429
+N018;O Porriño;Pontevedra;42.16180;-8.62467
+N019;Lobios;Ourense;41.86495;-8.10662
+N021;Padrenda;Ourense;42.15400;-8.19763
+N022;Abadín;Lugo;43.30454;-7.49570
+N023;Salvaterra do Miño;Pontevedra;42.10423;-8.50652
+N024;Guntín;Lugo;42.88416;-7.70521
+N025;Tomiño;Pontevedra;41.93401;-8.76088
+N026;Tui;Pontevedra;42.04290;-8.64387
+N027;Ribadavia;Ourense;42.28301;-8.14272
+N028;A Peroxa;Ourense;42.45099;-7.73518
+N029;Celanova;Ourense;42.20112;-7.96998
+N030;Baños de Molgas;Ourense;42.24138;-7.67476
+N031;Xinzo de Limia;Ourense;42.06066;-7.73635
+N032;Baralla;Lugo;42.91960;-7.21181
+N033;Villalba;Lugo;43.26815;-7.74469
+N034;Villalba;Lugo;43.28651;-7.68823
+N035;Arbo;Pontevedra;42.11981;-8.29604
+N036;Igüeña;León;42.70755;-6.21946
+N037;Toreno;León;42.75846;-6.52967
+N038;Allariz;Ourense;42.19259;-7.79159
+N039;Chantada;Lugo;42.60690;-7.77436
+N040;A Pobra do Brollón;Lugo;42.55515;-7.39282
+N041;O Rosal;Pontevedra;41.93318;-8.82888
+N042;Toreno;León;42.69741;-6.50852
+N043;Torre del Bierzo;León;42.59589;-6.32377
+N044;Friol;Lugo;43.02692;-7.80110
+N045;Quiroga;Lugo;42.47237;-7.26022
+N046;Lobios;Ourense;41.89822;-8.08327
+N047;Ourense;Ourense;42.33623;-7.86830
+N048;Cospeito;Lugo;43.18900;-7.59843
+N049;Celanova;Ourense;42.13702;-7.92904
+N050;Mondariz-Balneario;Pontevedra;42.22786;-8.46581
+N051;Sarria;Lugo;42.78547;-7.41628
+N052;A Veiga;Ourense;42.23498;-7.00326
+N053;Encinedo;León;42.26765;-6.66705
+N054;Cabrillanes;León;42.96637;-6.21224
+N055;Villablino;León;42.94369;-6.34826
+N056;Carballedo;Lugo;42.45516;-7.73531
+Q123;O Barco de Valdeorras;Ourense;42.41480;-7.00496
+
+[hidrosur]
+009R02;Jimena de la Frontera;Cádiz;36.42820;-5.45199;2;3;4
+011R02;Jimena de la Frontera;Cádiz;36.47038;-5.40739;3;4;5
+013R02;Jubrique;Málaga;36.56745;-5.24672;1.1;1.6;2.1
+034R03;Álora;Málaga;36.85982;-4.71604;1;1.5;2
+038R03;Cartama;Málaga;36.72877;-4.61401;2.5;3.5;4.5
+043R02;Benamargosa;Málaga;36.84705;-4.20439;1.7;2.3;2.8
+046R01;Cartama;Málaga;36.72816;-4.66529;;;
+069R02;Torvizcon;Granada;36.89376;-3.29976;1;1.5;2
+073R02;Órgiva;Granada;36.88466;-3.41554;0.5;1;1.5
+074R02;El Valle;Granada;36.93166;-3.57999;0.6;0.9;1.2
+085R03;Cantoria;Almería;37.34716;-2.17101;1.5;2;2.5
+086R02;Serón;Almería;37.35153;-2.51904;1;1.25;1.5
+090R02;Terque;Almería;36.98285;-2.58998;1;1.5;2
+090R03;Terque;Almería;36.98285;-2.58998;1.5;2;2.5
+103R01;Cortes de la Frontera;Málaga;36.58034;-5.33723;1.4;1.7;2
+104R02;Tolox;Málaga;36.70077;-4.87767;1;1.5;2
+106R02;Almogía;Málaga;36.82788;-4.51115;1;2;3.2
+127R02;Antequera;Málaga;37.04024;-4.69592;2.5;3;4
+128R02;Ardales;Málaga;36.88644;-4.84908;1.5;2;2.5
+129R02;Teba;Málaga;36.93151;-4.92842;1.5;2;2.5
+130R02;Archidona;Málaga;37.08178;-4.45545;2;3;5
+167R02;Trevelez;Granada;37.00080;-3.26257;0.5;0.8;1.25
+212R02;Jeréz de la Frontera;Cádiz;36.64115;-6.09444;4;5;6
+214R02;Benalup;Cádiz;36.35764;-5.79195;4.5;5.5;6.5
+219R02;Arcos de la Frontera;Cádiz;36.69363;-5.85850;4;5;6
+220R02;Jeréz de la Frontera;Cádiz;36.64917;-5.92462;2;3;4
+224R02;Ubrique;Cádiz;36.66084;-5.45431;1;2;3
+302R02;Rosal de la Frontera;Huelva;37.95101;-7.21235;;;
+303R02;Paymogo;Huelva;37.72335;-7.32551;;;
+304R02;Puebla de Guzmán;Huelva;37.69437;-7.20832;;;
+305R02;Puebla de Guzmán;Huelva;37.64256;-7.26366;;;
+307R02;Lepe;Huelva;37.28387;-7.17770;;;
+308R02;Calañas;Huelva;37.59427;-6.84500;;;
+309R02;Villanueva de las Cruces;Huelva;37.63308;-6.99689;;;
+310R02;Gibraleón;Huelva;37.38049;-6.97972;;;
+312R02;Villarrasa;Huelva;37.42217;-6.61220;;;
+314R02;Nerva;Huelva;37.65261;-6.53492;;;
+
+[guadalquivir]
+A01;Río Guadix en Guadix;Guadix;Granada;37.31699;-3.14400
+A02;Río Fardes en Villanueva de las Torres;Villanueva de las Torres;Granada;37.53471;-3.10641
+A03;Río Guadahortuna en Alicún de Ortega;Alicún de Ortega;Granada;37.59396;-3.11749
+A04;Río Jandulilla en Bélmez de la Moraleda;Bélmez de la Moraleda;Jaén;37.74627;-3.35948
+A05;Río Dílar en Dílar;Dílar;Granada;37.06481;-3.55172
+A06;Río Guadalimar en Torreblascopedro;Torreblascopedro;Jaén;38.01681;-3.63684
+A07;Río Guadalbullón en Mengíbar;Mengíbar;Jaén;37.97458;-3.78090
+A08;Río Guadalquivir en Mengíbar;Mengíbar;Jaén;37.98393;-3.79905
+A09;Río Guadiel Jabalquinto;Jabalquinto;Jaén;38.03115;-3.77776
+A10;Río Anzur en Lucena;Lucena;Córdoba;37.37015;-4.60338
+A11;Río Salado en Porcuna;Porcuna;Jaén;37.87589;-4.21419
+A12;Río Rivera de Huesna en El Pedroso;El Pedroso;Sevilla;37.85351;-5.73280
+A13;Río Guadiana Menor en Úbeda;Úbeda;Jaén;37.88161;-3.21168
+A14;Río Guadajoz en Córdoba;Córdoba;Córdoba;37.82046;-4.80452
+A16;Río Cabra en Aguilar de la Frontera;Aguilar de la Frontera;Córdoba;37.49813;-4.75800
+A17;Río Genil en Écija;Écija;Sevilla;37.55807;-5.07780
+A18;Río Corbones en Carmona 2;Carmona;Sevilla;37.56375;-5.60695
+A19;Río Guadaíra en Alcalá de Guadaíra (Pte. Sifón);Alcalá de Guadaíra;Sevilla;37.36121;-5.90419
+A20;Río Genil en Íllora (Puente Tocón);Íllora;Granada;37.20362;-3.94013
+A21;Arroyo El Partido en Hinojos;Hinojos;Huelva;37.17439;-6.45773
+A22;Río Guadiamar en Aznalcázar;Aznalcázar;Sevilla;37.30289;-6.25988
+A23;Río Genil en Pinos Genil;Pinos Genil;Granada;37.16252;-3.49305
+A24;Río Guadalmena en Chiclana de Segura (Llano de Vela);Chiclana de Segura;Jaén;38.31765;-2.94312
+A25;Río Guadalquivir en Santo Tomé;Santo Tomé;Jaén;38.03485;-3.09330
+A26;Río Guadiana Menor en Freila;Freila;Granada;37.56113;-2.95835
+A27;Río Víboras en Martos;Martos;Jaén;37.64194;-4.06556
+A28;Río Quiebrajano en Jaén (Pte. Jontoya);Jaén;Jaén;37.76016;-3.75134
+A29;Río Ojailén en Puertollano;Puertollano;Ciudad Real;38.65916;-4.01903
+A30;Río de las Yeguas en Casariche;Casariche;Sevilla;37.29499;-4.76195
+A31;Río Corbones en La Puebla de Cazalla;La Puebla de Cazalla;Sevilla;37.14003;-5.28982
+A32;Río Genil en Puente Genil;Puente Genil;Córdoba;37.38196;-4.77544
+A33;Río Rivera de Huelva en Guillena;Guillena;Sevilla;37.66874;-6.13316
+A34;Río Corbones en Carmona 1;Carmona;Sevilla;37.48010;-5.57511
+A35;Río Guadajoz en Castro del Río;Castro del Río;Córdoba;37.69093;-4.50351
+A37;Río Ríofrío en Loja;Loja;Granada;37.15605;-4.20723
+A38;Río Tíscar en Quesada;Quesada;Jaén;37.77336;-3.02395
+A39;Río Guadiamar en Sanlúcar la Mayor (El Guijo);Sanlúcar la Mayor;Sevilla;37.43648;-6.21480
+A40;Río Guadalquivir en Sorihuela del Guadalimar (Arroyo María);Sorihuela del Guadalimar;Jaén;38.17881;-2.83527
+A41;Río Guarrizas en Vilches (Ruinas del Puente);Vilches;Jaén;38.13878;-3.53632
+A42;Río del Barrio en Lanteira;Lanteira;Granada;37.13146;-3.13419
+A43;Río Guadalquivir en Cazorla (Cerrada del Utrero);Cazorla;Jaén;37.93079;-2.92823
+A44;Arroyo de Aguascebas Grande en Villacarrillo;Villacarrillo;Jaén;38.07443;-3.01972
+A45;Río Guardal en Huéscar 2 (El Doctor);Huéscar;Granada;37.88559;-2.67038
+A48;Río Colomera en Colomera 2;Colomera;Granada;37.35099;-3.70272
+A49;Río Rivera de Huesna en Villanueva del Río y Minas 2;Villanueva del Río y Minas;Sevilla;37.64597;-5.73724
+A50;Río Rivera de Huelva en Zufre;Zufre;Huelva;37.87727;-6.39799
+A51;Río Guadiamar en Gerena;Gerena;Sevilla;37.52393;-6.18947
+A52;Arroyo Madrefuentes en Palma del Río;Palma del Río;Córdoba;37.66209;-5.35541
+A53;Río Alhorí en Jérez del Marquesado;Jérez del Marquesado;Granada;37.15006;-3.19892
+A54;Arroyo de la Rocina en Almonte;Almonte;Huelva;37.12559;-6.49430
+A55;Río Guadaíra en Sevilla;Sevilla;Sevilla;37.35310;-5.95930
+A56;Arroyo Santa María en Almonte;Almonte;Huelva;37.19551;-6.46106
+A58;Río Frailes en Pinos Puente;Pinos Puente;Granada;37.25876;-3.76902
+A59;Río Guadalquivir en Villanueva de la Reina;Villanueva de la Reina;Jaén;38.00562;-3.91960
+A63;Río Guardal en Huéscar;Huéscar;Granada;37.85110;-2.65506
+A64;Río Guadalimar en Linares;Linares;Jaén;38.06802;-3.58487
+A65;Arroyo La Cigüeña en Aznalcázar;Aznalcázar;Sevilla;37.20737;-6.27078
+A66;Río Colomera en Colomera 1;Colomera;Granada;37.43237;-3.72905
+A68;Río Frailes en Frailes;Frailes;Granada;37.47977;-3.84048
+A69;Río Rivera de Huesna en Villanueva del Río y Minas 1 (Azud);Villanueva del Río y Minas;Sevilla;37.66828;-5.71733
+A70;Río Frailes en Tózar;Tózar;Granada;37.36539;-3.80378
+A71;Arroyo Parroso en Villanueva del Río y Minas;Villanueva del Río y Minas;Sevilla;37.64266;-5.74391
+A75;Río Guardal en Huéscar 1 (Natividad);Huéscar;Granada;37.89160;-2.67516
+I15;Villar;Écija;Sevilla;37.60348;-5.10741
+M01;Río Guadiana Menor en Baza;Baza;Granada;37.52041;-2.71036
+M02;Río Guadalmena en Siles;Siles;Jaén;38.51389;-2.78528
+M03;Río Guadalbullón en Cambil;Cambil;Jaén;37.68151;-3.62645
+M04;Río Eliche en Los Villares;Los Villares;Jaén;37.69380;-3.81944
+M05;Río Blanco en Écija;Écija;Sevilla;37.50076;-5.06168
+M06;Arroyo de Siete Arroyos en Villaverde del Río;Villaverde del Río;Sevilla;37.59332;-5.88101
+M07;Río Guadaíra en El Arahal;Arahal;Sevilla;37.22972;-5.61704
+M08;Río Viar en Puebla del Maestre;Puebla del Maestre;Badajoz;38.10417;-6.04833
+M09;Río Guadalquivir en Sevilla;Sevilla;Sevilla;37.39216;-6.01617
+M10;Río Guadalquivir en Andújar;Andújar;Jaén;38.03274;-4.06173
+M11;Río Guadalquivir en Villacarrillo;Villacarrillo;Jaén;38.06947;-3.03624
+M13;Río Guadalquivir en Córdoba;Córdoba;Córdoba;37.85182;-4.80022
+M15;Río Cuzna en Pozoblanco;Pozoblanco;Córdoba;38.21056;-4.81944
+M16;Río Bembézar en Hornachuelos;Hornachuelos;Córdoba;38.05361;-5.40194
+M17;Río Salado en Luque;Luque;Córdoba;37.55248;-4.18786
+M18;Río San Juan en Alcaudete;Alcaudete;Jaén;37.54167;-4.04056
+M21;Río Jándula en Mestanza;Mestanza;Ciudad Real;38.40111;-3.95472
+M22;Río Guadalbacar en Constantina;Constantina;Sevilla;37.82953;-5.53834
+M23;Río Rivera de Huesna en Constantina;Constantina;Sevilla;37.93167;-5.70500
+M25;Río Rivera de Cala en Almadén de la Plata;Almadén de la Plata;Sevilla;37.88028;-6.14750
+M26;Río Guadalimar en Villacarrillo;Villacarrillo;Jaén;38.15944;-3.14722
+M27;Río Guadalén en Castellar;Castellar;Jaén;38.41278;-3.22667
+M28;Arroyo Montesina en Hornachuelos;Hornachuelos;Córdoba;38.05402;-5.40151
+M31;Arroyo Tamarguillo en Sevilla;Sevilla;Sevilla;37.42502;-5.96058
+M32;Río Guadalbullón en La Guardia de Jaén;La Guardia de Jaén;Jaén;37.77694;-3.74333
+M33;Río Eliche en Jaén;Jaén;Jaén;37.72052;-3.76418
+M34;Río Quiebrajano en Jaén;Jaén;Jaén;37.72016;-3.76266
+M35;Río Guadalquivir en Alcolea (Azud);Córdoba;Córdoba;37.94194;-4.65028
+M36;Arroyo de la Argamasilla en Écija;Écija;Sevilla;37.55597;-5.08430
+M37;Río Genil en Écija (El Judío);Écija;Sevilla;37.65942;-5.20569
+M38;Río Darro en Granada;Granada;Granada;37.17735;-3.59490
+M39;Río Genil en Granada;Granada;Granada;37.16400;-3.60725
+M40;Río Genil en Palma del Río;Palma del Río;Córdoba;37.68927;-5.27898
+M41;Río Blanco en Aguadulce;Aguadulce;Sevilla;37.24901;-5.00643
+M42;Río Cubillas en Deifontes;Deifontes;Granada;37.33172;-3.58740
+M43;Río Grande en Baños de la Encina;Baños de la Encina;Jaén;38.30889;-3.70583
+M44;Río Genil en Benamejí;Benamejí;Córdoba;37.24509;-4.52725
+M45;Río de Beas en Beas de Segura;Beas de Segura;Jaén;38.25365;-2.89570
+M46;Río Blanco en El Rubio;El Rubio;Sevilla;37.34776;-4.98404
+M47;Río Guadalquivir en Lora del Río;Lora del Río;Sevilla;37.64486;-5.52476
+M49;Río Guadalquivir en Almodóvar del Río;Almodóvar del Río;Córdoba;37.80246;-5.00376
+M53;Arroyo de Majalberraque en Umbrete;Umbrete;Sevilla;37.36467;-6.15879
+M54;Río Guadaíra en Alcalá de Guadaíra;Alcalá de Guadaíra;Sevilla;37.30812;-5.80210
+
+[guadiana]
+NR1-01;Carrizosa;Ciudad Real;38.83996;-2.95735
+NR1-02;Fuenllana;Ciudad Real;38.75258;-2.95917
+NR1-03;Montiel;Ciudad Real;38.81715;-3.00250
+NR1-04;Alhambra;Ciudad Real;38.81860;-3.10988
+NR1-05;Alhambra;Ciudad Real;38.88850;-3.15459
+NR1-06;Montiel;Ciudad Real;38.70126;-2.81929
+NR1-07;Montiel;Ciudad Real;38.70105;-2.85967
+NR1-08;Villanueva de la Fuente;Ciudad Real;38.68934;-2.68900
+NR1-09;La Solana;Ciudad Real;38.87907;-3.19956
+NR1-10;Manzanares;Ciudad Real;38.99122;-3.37758
+NR1-11;Torrenueva;Ciudad Real;38.65077;-3.36989
+NR1-12;Valdepeña;Ciudad Real;38.75492;-3.42147
+NR1-13;Moral  de Calatrava;Ciudad Real;38.78431;-3.56135
+NR1-14;Granatula de Calatrava;Ciudad Real;38.76472;-3.68437
+NR1-15;Granatula de Calatrava;Ciudad Real;38.75386;-3.62765
+NR2-37;Valdetorres;Badajoz;38.93860;-6.11112
+NR2-38;Valdetorres;Badajoz;38.94038;-6.11088
+NR2-12;Villanueva de la Serena;Badajoz;39.00809;-5.69760
+NR2-14;Villanueva de la Serena;Badajoz;39.00034;-5.75839
+NR2-21;Valdetorres;Badajoz;38.91729;-6.06662
+NR2-13;Villanueva de la Serena;Badajoz;38.97615;-5.75230
+NR2-16;Don Benito;Badajoz;38.99784;-5.86012
+NR2-20;Mengabril;Badajoz;38.92421;-5.99519
+NR2-22;Valdetorres;Badajoz;38.91927;-6.07517
+NR2-24;Villagonzalo;Badajoz;38.86948;-6.20403
+NR2-25;Villagonzalo;Badajoz;38.84433;-6.22498
+NR2-35;Medellín;Badajoz;38.97139;-5.95667
+NR2-44;Villanueva de la Serena;Badajoz;38.99030;-5.75759
+NR2-48;Guareña;Badajoz;38.93373;-6.05753
+NR2-49;Mengabril;Badajoz;38.93200;-6.00261
+NR2-10;Madrigalejo;Cáceres;39.14133;-5.62785
+NR2-11;Don Benito;Badajoz;39.06293;-5.65884
+NR2-15;Villar de Rena;Badajoz;39.08526;-5.78695
+NR2-17;Don Benito;Badajoz;39.05546;-5.86792
+NR2-18;Don Benito;Badajoz;39.05395;-6.00821
+NR2-19;Medellín;Badajoz;38.97257;-5.98224
+NR2-45;Logrosan;Cáceres;39.26059;-5.51611
+NR2-95;;Badajoz;39.04492;-5.80343
+NR2-23;Puebla de la Reina;Badajoz;38.62823;-6.16795
+NR2-26;Torremayor;Badajoz;38.88558;-6.48265
+NR2-27;Villalba de los Barros;Badajoz;38.61104;-6.50081
+NR2-28;Solana de los Barros;Badajoz;38.71608;-6.53640
+NR2-29;Montijo;Badajoz;38.88086;-6.54472
+NR2-30;Lobón;Badajoz;38.86239;-6.61096
+NR2-31;Badajoz;Badajoz;38.90328;-6.81769
+NR2-32;Villar del Rey;Badajoz;39.21538;-6.77049
+NR2-33;Alburquerque;Badajoz;39.29760;-6.81781
+NR2-34;Alburquerque;Badajoz;39.27914;-6.87100
+NR2-36;Talavera la Real;Badajoz;38.90238;-6.76171
+NR2-39;Badajoz;Badajoz;39.01221;-6.93882
+NR2-40;Badajoz;Badajoz;38.88280;-7.03502
+NR2-41;Villanueva del Fresno;Badajoz;38.33665;-7.15596
+NR2-42;Galeana;Badajoz;38.28220;-7.16832
+NR2-46;La Zarza;Badajoz;38.81383;-6.25201
+NR2-47;Badajoz;Badajoz;39.04366;-6.90688
+NR2-50;Valdebótoa;Badajoz;39.00750;-6.92500
+NR3-01;Cortegana;Huelva;37.93662;-6.77833
+NR2-54;La Coronada;Badajoz;38.91844;-5.66752
+NR2-56;Quintana de La Serena;Badajoz;38.73304;-5.65837
+NR2-43;Villanueva del Fresno;Badajoz;38.41474;-7.27958
+NR2-51;;Cáceres;39.44433;-5.33064
+NR2-52;;Badajoz;39.24888;-5.18413
+NR2-53;Valdivia;Badajoz;39.04465;-5.70711
+NR2-55;La Haba;Badajoz;38.90926;-5.79710
+NR2-58;Zalamea de la Serena;Badajoz;38.64376;-5.65110
+NR2-59;;Badajoz;38.69837;-5.82400
+NR2-61;Guareña;Badajoz;38.85183;-6.08361
+NR2-62;Cristina;Badajoz;38.83420;-6.09617
+NR2-63;Hornachos;Badajoz;38.54978;-6.07942
+NR2-64;;Badajoz;38.28793;-6.07778
+NR2-65;;Badajoz;38.08307;-6.27884
+NR2-66;;Badajoz;38.54934;-6.24014
+NR2-67;Villafranca de los Barros;Badajoz;38.55141;-6.33400
+NR2-68;Villafranca de los Barros;Badajoz;38.55207;-6.34739
+NR2-69;;Badajoz;38.67410;-6.40632
+NR2-70;Aceuchal;Badajoz;38.64169;-6.47929
+NR2-71;Trujillanos;Badajoz;38.95505;-6.25710
+NR2-72;Mérida;Badajoz;38.88251;-6.31968
+NR2-73;Calamonte;Badajoz;38.88506;-6.38201
+NR2-74;Esparragalejo;Badajoz;38.94820;-6.43855
+NR2-75;La Garrovilla;Badajoz;38.92541;-6.47697
+NR2-76;Puebla de la Calzada;Badajoz;38.90214;-6.55415
+NR2-77;Puebla de la Calzada;Badajoz;38.89981;-6.59836
+NR2-78;;Badajoz;39.05724;-6.77502
+NR2-79;;Badajoz;39.10185;-6.66144
+NR2-80;;Badajoz;39.11735;-6.68121
+NR2-82;;;39.12267;-6.94094
+NR2-83;;Badajoz;39.18244;-7.03355
+NR2-84;;Badajoz;39.21289;-7.16240
+NR2-85;;Badajoz;38.72673;-7.04944
+NR2-86;;Badajoz;38.60849;-6.82280
+NR2-87;;Badajoz;38.50984;-6.78009
+NR2-88;;Badajoz;38.50921;-6.85504
+NR2-89;;Badajoz;38.36414;-6.78438
+NR2-90;;Badajoz;38.33320;-6.95105
+NR2-91;;Badajoz;38.44110;-6.97293
+NR2-92;;Badajoz;38.52435;-7.01557
+NR2-93;;Badajoz;38.51208;-7.06983
+NR2-94;;Badajoz;38.51277;-7.27885
+NR3-02;;Huelva;37.89402;-6.75408
+
+[cataluna]
+01982d59-a9f2-7e45-a3db-65eed46b931c;Arenys de Munt (riera d'Arenys);Arenys de Munt;Barcelona;41.59278;2.54264
+01982d59-a9fe-7e17-b605-6cb1a76c7bde;Balsareny (Llobregat);Balsareny;Barcelona;41.85954;1.88022
+01982d59-aa05-73a0-a780-d6639cacd37f;Cardona (Cardener);Cardona;Barcelona;41.92067;1.69608
+01982d59-ac6e-7011-abc0-4553986e8b5a;Castellar de n'Hug (Llobregat);Castellar de N'Hug;Barcelona;42.25978;1.97748
+01982d59-aa0f-7fce-8ff7-133ff861874b;Castellbell i el Vilar (Llobregat);Castellbell i El Vilar;Barcelona;41.64656;1.85840
+01982d59-aa18-79a8-b2e5-7aa9656bf787;Castellbisbal (Llobregat);Castellbisbal;Barcelona;41.48460;1.93309
+01982d59-aa21-7f64-bf2e-9a6a5ae49049;Q sortida Embassament de Foix (Foix);Castellet i la Gornal;Barcelona;41.25362;1.65103
+01982d59-aa2a-7a24-b9d2-2453d080065a;Castellet i la Gornal (Foix);Castellet i la Gornal;Barcelona;41.26561;1.63383
+01982d59-aa32-71df-a822-5ff8d4dd6e22;Fogars de la Selva (Tordera);Fogars de la Selva;Barcelona;41.73896;2.69389
+01982d59-aa3a-72ae-89dc-757789545530;La Garriga (Congost);Garriga, La;Barcelona;41.69714;2.28406
+01982d59-aa42-7066-bc94-491fe07c8086;Guardiola de Berguedà (Llobregat);Guardiola de Berguedà;Barcelona;42.21439;1.86971
+01982d59-aa4a-7dc3-b316-5f955d8f762c;Lliçà de Vall (Tenes);Lliçà de Vall;Barcelona;41.58641;2.24565
+01982d59-aa52-7ac4-8d8d-c8a37d6a87b5;Martorell (Anoia);Martorell;Barcelona;41.47770;1.92929
+01982d59-aa5b-7e61-84fb-0188117fbd4c;Masies de Roda (Ter);Masies de Roda, Les;Barcelona;41.98436;2.28952
+01982d59-aa63-76df-ad26-5c8b5ff94812;Masies de Roda (Gurri);Masies de Roda, Les;Barcelona;41.98373;2.28995
+01982d59-ac64-7056-a55d-65c6aa5efaad;Montcada i Reixac (Ripoll);Montcada i Reixac;Barcelona;41.48783;2.18639
+01982d59-aa6b-729f-8047-9cb6b3cc9b15;Montornès del Vallès (Mogent);Montornès del Vallès;Barcelona;41.54672;2.26527
+01982d59-aa73-714c-88d8-db27189fcd97;Montseny (Tordera);Montseny;Barcelona;41.75263;2.39746
+01982d59-aa7b-73b3-a72d-4deb1d3659cf;Q sortida Embassament de La Llosa del Cavall (Cardener);Navès;Lleida;42.09778;1.58286
+01982d59-aa83-71d7-acd2-bd2725741005;Berga (Llobregat);Berga;Barcelona;42.08491;1.87848
+01982d59-ac80-7d1b-b594-3b858f445142;El Papiol (riera de Rubí);El Papiol;Barcelona;41.44886;1.99566
+01982d59-aa8c-7972-8511-140c3f8bc9f1;La Pobla de Claramunt (riera de Carme);Pobla de Claramunt, La;Barcelona;41.54151;1.66262
+01982d59-aa94-72d2-a0d6-a4efd23d8822;Puig-reig (riera de Merlès);Puig-Reig;Barcelona;41.93594;1.88534
+01982d59-aa9a-7e28-8d63-8306910cd675;Roda de Ter (Ter);Roda de Ter;Barcelona;41.98013;2.30814
+01982d59-aaa2-78f9-b724-b93f9e4ed936;Artès (riera Gavarresa);Artés;Barcelona;41.78763;1.91716
+01982d59-aaac-753f-b8e1-08a833064ae9;Sant Celoni (Tordera);Sant Celoni;Barcelona;41.68034;2.48898
+01982d59-aab6-71ba-9be5-ddbbc859e5de;Sant Joan Despí (Llobregat);Sant Joan Despí;Barcelona;41.35181;2.04660
+01982d59-aabf-7501-8543-8ab11c396388;Sant Quintí de Mediona (Mediona);Sant Quintí de Mediona;Barcelona;41.45870;1.66410
+01a10f2b-752e-7e94-9c68-0000942a31a7;Sant Quintí de Mediona;Sant Quintí de Mediona;Barcelona;41.45870;1.66410
+01982d59-aac8-79ef-bf14-c5507a67e27c;Sant Sadurní d'Anoia (Anoia);Sant Sadurní d'Anoia;Barcelona;41.44350;1.78819
+01982d59-aad1-740b-96e0-ce0b22fd771b;Santa Coloma de Gramenet (Besòs);Santa Coloma de Gramenet;Barcelona;41.45060;2.20059
+01982d59-aad9-78bb-8ab2-ce7ddb00058a;Sant Vicenç dels Horts (Llobregat);Sant Vicenç Dels Horts;Barcelona;41.38656;2.02336
+01982d59-aae1-79cc-b3e1-c9f82527557d;Q sortida Embassament de La Baells (Llobregat);Cercs;Barcelona;42.12001;1.87856
+01982d59-aaea-777c-a784-f0b6051b7649;Cercs (riera de Peguera);Cercs;Barcelona;42.14576;1.86080
+01982d59-aaf3-7222-92b2-e2f0ddb6b687;Súria (Cardener);Súria;Barcelona;41.81351;1.76273
+01982d59-ac77-7a43-b483-6a92001ad294;Fogars de la Selva (riera de Santa Coloma);Fogars de la Selva;Barcelona;41.74533;2.66932
+01982d59-aafb-792e-a003-bc37dbed69f2;Torelló (Ges);Torelló;Barcelona;42.04955;2.26461
+01982d59-ab03-72c0-8b88-978f36c01829;Vilada (riera Merdançol);Vilada;Barcelona;42.12949;1.94123
+01982d59-ab0b-7c8f-85c4-8aeb32934fd2;Vilada (riera de Vilada);Vilada;Barcelona;42.14078;1.93935
+01985625-07bf-7c60-99a1-5773d60cf589;Q sortida - Embassament de Sau (Ter);Vilanova de Sau;Barcelona;41.96662;2.41355
+01982d59-ab13-7624-b944-dcc3a3472041;Vilanova de Sau (riera Major);Vilanova de Sau;Barcelona;41.96434;2.42248
+01982d59-ab1b-773b-8987-6b1c0ab85d4d;Santa Llogaia d'Àlguema (Manol);Santa Llogaia d'Àlguema;Girona;42.23778;2.96906
+019c8da0-7a9f-7334-a172-461cef65ed82;Amer (Brugent);Amer;Girona;42.01420;2.60201
+01982d59-ab23-757c-9ceb-505a24a04d9d;Anglès (riera d'Osor);Anglès;Girona;41.96116;2.63048
+01982d59-ab2a-7f94-be72-af58f557255a;Bisbal d'Empordà (Daró);Bisbal d'Empordà, La;Girona;41.96459;3.03822
+01982d59-ab32-756f-abfc-2bd1efcf1c1d;Castelló d'Empúries (Muga);Castelló d'Empúries;Girona;42.25438;3.07200
+01982d59-ab3a-79ab-aac2-9491c7728315;Colomers (Ter);Colomers;Girona;42.07686;2.99116
+01982d59-ab41-7839-a89a-17a146f9b625;Cornellà de Terri (Terri);Cornellà del Terri;Girona;42.10085;2.79899
+01982d59-ab49-7096-a5d5-3ade943c3d4a;Q sortida Embassament de Darnius Boadella (Muga);Darnius;Girona;42.34059;2.83523
+01982d59-ab52-758b-9c63-7d5e385e2b44;Boadella d'Empordà (Muga);Boadella i les Escaules;Girona;42.33474;2.85969
+01982d59-ab5c-713e-82fa-65f5b4944ba9;Esponellà (Fluvià);Esponellà;Girona;42.17758;2.79865
+01982d59-ac96-7d0c-ad6e-8dda8ea4e436;Girona (Ter+Onyar);Girona;Girona;42.00080;2.82150
+01982d59-ab64-7b47-9c2f-341b00716443;Girona (Ter);Girona;Girona;41.99021;2.81916
+01982d59-ab6c-7e73-8b21-e9f5b5938151;Girona (Onyar);Girona;Girona;41.97506;2.82455
+01982d59-ab75-793a-898a-8ec79489cf7f;Maçanet de Cabrenys (Arnera);Maçanet de Cabrenys;Girona;42.37233;2.78915
+01982d59-ab7d-7f0f-b056-47e5db273c8b;Olot (Fluvià);Olot;Girona;42.18866;2.51003
+01982d59-ab85-78af-88c9-a5acdb68e2e8;Q sortida Embassament de Susqueda (Ter);Osor;Girona;41.98108;2.52736
+01982d59-ab8b-7990-924c-dcf25ab204c3;Peralada (Llobregat d'Empordà);Peralada;Girona;42.30530;3.00755
+01982d59-ab93-7896-adfc-9ebe931f97fd;Pont de Molins (Muga);Pont de Molins;Girona;42.31552;2.91797
+01982d59-ab9b-7437-a3c7-5f6484dadbd6;Riudellots de la Selva (Onyar);Riudellots de la Selva;Girona;41.89832;2.81648
+01982d59-aba3-7910-aea9-3188265728cc;Campllong (riera Gotarra);Campllong;Girona;41.89798;2.81884
+01982d59-abac-78fa-9752-1f4239b0381f;Sant Gregori (riera de Llémena);Sant Gregori;Girona;42.01552;2.72546
+01982d59-abb4-74a9-86cc-300c5b0ab001;Sant Joan de les Abadesses (Ter);Sant Joan de les Abadesses;Girona;42.22166;2.24326
+01982d59-abbd-74f2-9e91-5cce61f4cf2d;Ripoll (Ter);Ripoll;Girona;42.17219;2.19423
+01982d59-abc5-7e9f-a740-50c073475760;Sant Llorenç de la Muga (Muga);Sant Llorenç de la Muga;Girona;42.31650;2.78191
+01982d59-abcd-7df7-bdbb-edd6ec48da37;Santa Cristina d'Aro (Ridaura);Santa Cristina d'Aro;Girona;41.81814;2.97912
+01982d59-abd5-7aa6-aa05-71e0b1787618;La Cellera de Ter (Ter) - sortida Pasteral;Amer;Girona;41.98543;2.60322
+01982d59-abdd-7caa-a25f-3c0b78612c6f;Serinyà (Ser);Serinyà;Girona;42.16960;2.73057
+01982d59-abe5-724e-89b7-93723ec90a35;Serra de Daró (riu Daró);Serra de Daró;Girona;42.02501;3.07139
+01982d59-abed-7286-874c-fa9a783a3435;Torroella de Montgrí (Ter);Torroella de Montgrí;Girona;42.03516;3.12538
+01982d59-abf6-7fac-8278-12cd5398761d;Tortellà (Llierca);Tortellà;Girona;42.24767;2.60442
+01982d59-abfe-772e-91fb-37d2d6bf0e1e;Q sortida Embassament de Sant Ponç (Cardener);Clariana de Cardener;Lleida;41.96094;1.60561
+01982d59-ac06-7c67-8497-9c9436d46bf6;Guixers (Aigua de Valls);Guixers;Lleida;42.13594;1.67311
+01982d59-ac0e-7d4a-9a86-773576e0fa2e;Guixers (Cardener);Guixers;Lleida;42.14028;1.59962
+01982d59-ac16-793b-8811-bf8b3469fd5b;Navès (Aigua d'Ora);Navès;Lleida;42.00706;1.65242
+01982d59-ac1e-783c-8a7d-db6e4da3b08a;Q sortida Embassament de Siurana (Siurana);Cornudella de Montsant;Tarragona;41.24964;0.91180
+01982d59-ac28-7ce2-915f-487d554cbbe1;Cornudella de M_Assut (Siurana);Cornudella de Montsant;Tarragona;41.23441;0.89091
+01982d59-ac31-7ee1-b4c2-85d75adbeb8e;Cornudella de Montsant (Barranc de l'Argentera);Cornudella de Montsant;Tarragona;41.27432;0.92246
+01982d59-ac3a-783c-81c5-476b573d0e56;Cornudella de M_Toll del Forn (Siurana);Cornudella de Montsant;Tarragona;41.25355;0.93627
+01982d59-ac43-7c46-aa3e-11e44f25aad9;Cornudella de Montsant (Siurana);Cornudella de Montsant;Tarragona;41.23564;0.88249
+01982d59-ac4b-7c71-aa32-23e02525cae6;Montblanc (Francolí);Montblanc;Tarragona;41.36478;1.17985
+01982d59-ac54-7dfa-aeb0-378832dd2cf4;Duesaigües (riera de Riudecanyes);Duesaigües;Tarragona;41.14288;0.93672
+01982d59-ac9f-760a-8f4f-9f83aac231f7;Tarragona (Francolí);Tarragona;Tarragona;41.14878;1.23628
+01982d59-ac5c-7189-b7c0-bb6a374ec9d6;Vilabella (Gaià);Vilabella;Tarragona;41.23397;1.33729

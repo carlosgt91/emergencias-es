@@ -37,7 +37,8 @@
 - *Los focos por satélite no son el frente actual.* Llevan entre 1 y 3 horas de
   retraso y una posición aproximada de unos cientos de metros.
 - *Claves personales.* NASA FIRMS y AEMET exigen una clave gratuita. Sin ella,
-  esas dos fuentes no se muestran (salvo que el relay de la unidad las sirva).
+  esas dos fuentes no se muestran (salvo que el relay de la unidad las sirva:
+  entonces no hay que pedir ninguna).
   El resto funciona sin clave.
 - *Privacidad.* El plugin no envía su posición a ningún servicio de datos. Solo
   se transmite por la red TAK lo que usted crea y decide compartir.
@@ -66,8 +67,13 @@
     el trazado. Los cortes de carril por obras no se muestran. Algunos cortes se publican sin coordenadas y
     no salen en el mapa: el panel dice cuántos faltan y si alguno de los tres
     servicios no responde.
-  - *Nivel de los ríos: Duero (CHD):* nivel y caudal de las estaciones de la cuenca
-    del Duero, por umbral. Son datos provisionales; el resto de cuencas no está.
+  - *Nivel de los ríos:* nivel y caudal de las estaciones de las cuencas del *Duero*,
+    *Cantábrico*, *Segura*, *Miño-Sil*, *Guadalquivir* y *Guadiana*, de las andaluzas de la
+    *Red Hidrosur* y de las internas de *Cataluña*, con los avisos de cada organismo. Son
+    datos provisionales. *Faltan el Ebro, el Júcar, el Tajo y Baleares.* Cataluña no publica
+    umbrales: sus estaciones salen en gris, solo con el filtro «Todas», y su ficha dice
+    cuánto ha cambiado el nivel en la última hora. El Segura no publica la hora de la lectura; el Guadalquivir da el color del
+    aviso, pero no los umbrales en metros. Si un servicio no responde, el panel lo dice y se conserva su último dato.
 
   Toque cualquier elemento para ver su ficha. *Actualizar* recarga todas las capas.
 ]
@@ -331,9 +337,13 @@ donde también está este manual:
 - *Dirección del relay* y *token*, si la unidad lo usa.
 
 *Relay de la unidad (opcional).* Es un contenedor ligero que descarga los datos
-una sola vez y los sirve a todos los terminales de la red local. Ahorra el enlace
-(por ejemplo, Starlink) y permite usar una única clave para toda la unidad. Si el
-relay no sirve una fuente, cada terminal la pide directamente con su propia clave.
+una sola vez y los sirve a todos los terminales de la unidad, con una única clave para
+todos. Se configura importando el paquete que entrega el administrador. Si el
+relay no sirve una fuente o deja de responder, cada terminal la pide directamente si
+puede, y el panel lo indica.
+
+*Capas del servidor.* El relay puede ofrecer capas propias de la unidad. Salen al final
+de la pestaña *Capas*, apagadas hasta que se activan, con su leyenda y su fuente.
 ]
 
 #tak-slide[

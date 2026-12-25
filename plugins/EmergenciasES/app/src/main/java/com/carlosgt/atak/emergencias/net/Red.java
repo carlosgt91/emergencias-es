@@ -15,7 +15,8 @@ import java.util.zip.GZIPInputStream;
 import javax.net.ssl.SSLException;
 
 /**
- * HTTP GET with timeouts and a size cap, nothing else. Only the servers in
+ * HTTP GET with timeouts and a size cap, nothing else (a URL ending in "#post=form" sends
+ * that form instead, for the services that only answer to POST). Only the servers in
  * {@link #SERVIDORES} over https, plus the unit relay set in the preferences (the only
  * one allowed over plain http). Every hop of a redirect is checked against the same
  * list, and the host used to connect is always the one from the list, never the one
@@ -37,6 +38,14 @@ public final class Red {
             "opendata.aemet.es",
             "nap.dgt.es",
             "datos.chduero.es",
+            "visor.saichcantabrico.es",
+            "saihweb.chsegura.es",
+            "saih.chminosil.es",
+            "www.redhidrosurmedioambiente.es",
+            "www.chguadalquivir.es",
+            "siraguadiana.com",
+            "api.aetr.aca.gencat.cat",
+            "www.saihebro.com",
             "servicios.idee.es",
             "overpass-api.de",
             "overpass.private.coffee",
@@ -108,9 +117,21 @@ public final class Red {
         return get(url, max, null);
     }
 
-    /** @param token sent as "Authorization: Bearer" when not empty (relay only). */
+    /**
+     * Options can follow the URL: "#post=" a form to send, "#json=" a JSON body to send,
+     * "#cookie=" a fixed cookie some sites ask for (the language) and "#sesion=" the guest
+     * session of a public viewer ({@link Invitado}).
+     *
+     * @param token sent as "Authorization: Bearer" when not empty (relay only).
+     */
     public static byte[] get(String url, int max, String token) throws IOException {
-        String actual = url;
+        final String json = opcion(url, "json");
+        final String cuerpo = json != null ? json : opcion(url, "post");
+        final String cookie = opcion(url, "cookie");
+        final String sesion = opcion(url, "sesion");
+        final String[] invitado = sesion == null ? null : Invitado.cabecera(sesion);
+        final int almohadilla = url.indexOf('#');
+        String actual = almohadilla < 0 ? url : url.substring(0, almohadilla);
         for (int saltos = 0; saltos < 5; saltos++) {
             final URL u = permitida(new URL(actual));
             final String p = u.getProtocol();
@@ -122,7 +143,19 @@ public final class Red {
             c.setRequestProperty("Accept-Encoding", "gzip");
             if (token != null && !token.isEmpty())
                 c.setRequestProperty("Authorization", "Bearer " + token);
+            if (cookie != null && saltos == 0)
+                c.setRequestProperty("Cookie", cookie);
+            if (invitado != null && saltos == 0)
+                c.setRequestProperty(invitado[0], invitado[1]);
+            if (json != null && saltos == 0)
+                c.setRequestProperty("Content-Type", "application/json");
             try {
+                if (cuerpo != null && saltos == 0) {
+                    c.setDoOutput(true); // POST, a form unless it says otherwise
+                    try (java.io.OutputStream out = c.getOutputStream()) {
+                        out.write(cuerpo.getBytes("UTF-8"));
+                    }
+                }
                 final int code = c.getResponseCode();
                 if (code >= 300 && code < 400) {
                     final String loc = c.getHeaderField("Location");
@@ -148,6 +181,15 @@ public final class Red {
             }
         }
         throw new IOException("demasiadas redirecciones");
+    }
+
+    /** The value of "#name=" after the URL, up to the next "#", or null. */
+    static String opcion(String url, String nombre) {
+        final int i = url.indexOf('#' + nombre + '=');
+        if (i < 0)
+            return null;
+        final int desde = i + nombre.length() + 2, hasta = url.indexOf('#', desde);
+        return hasta < 0 ? url.substring(desde) : url.substring(desde, hasta);
     }
 
     /** Downloads to a file (large products), atomically, with the same rules as get(). */
