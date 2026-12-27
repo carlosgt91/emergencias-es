@@ -107,6 +107,17 @@ está el manual. Después active la capa «Focos NASA FIRMS», que viene apagada
 
 ---
 
+## 🗺️ Hoja de ruta
+
+El orden puede cambiar según lo que cuenten quienes lo usen.
+
+* **0.6.0, en preparación:** aviso METHANE en la cruz y alcance de una cámara en anillos (detectar, reconocer, identificar).
+* **Después:** lluvia y nieve previstas.
+
+[Proponga o cuente lo que echa en falta](https://github.com/carlosgt91/emergencias-es/issues).
+
+---
+
 ## ⚠️ Limitaciones
 
 * **Es una ayuda, no una fuente oficial.** No sustituye al 112, a la dirección de la emergencia ni a los avisos de cada organismo.
