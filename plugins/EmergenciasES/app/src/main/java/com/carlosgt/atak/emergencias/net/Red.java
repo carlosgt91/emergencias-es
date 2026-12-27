@@ -44,9 +44,11 @@ public final class Red {
             "www.redhidrosurmedioambiente.es",
             "www.chguadalquivir.es",
             "siraguadiana.com",
-            "api.aetr.aca.gencat.cat",
+            "aplicacions.aca.gencat.cat",
             "www.saihebro.com",
             "servicios.idee.es",
+            "services-eu1.arcgis.com",
+            "static.lauegi.report",
             "overpass-api.de",
             "overpass.private.coffee",
             "overpass.kumi.systems",
@@ -72,6 +74,12 @@ public final class Red {
         } catch (IOException e) {
             relayHost = null;
         }
+    }
+
+    /** The relay token goes to the relay only, also after a redirect to another allowed host. */
+    static boolean esRelay(URL u) {
+        final String r = relayHost;
+        return r != null && r.equalsIgnoreCase(u.getHost()) && u.getPort() == relayPuerto;
     }
 
     /**
@@ -141,7 +149,7 @@ public final class Red {
             c.setReadTimeout(60000);
             c.setRequestProperty("User-Agent", AGENTE);
             c.setRequestProperty("Accept-Encoding", "gzip");
-            if (token != null && !token.isEmpty())
+            if (token != null && !token.isEmpty() && esRelay(u))
                 c.setRequestProperty("Authorization", "Bearer " + token);
             if (cookie != null && saltos == 0)
                 c.setRequestProperty("Cookie", cookie);
@@ -214,7 +222,7 @@ public final class Red {
             c.setConnectTimeout(20000);
             c.setReadTimeout(60000);
             c.setRequestProperty("User-Agent", AGENTE);
-            if (token != null && !token.isEmpty())
+            if (token != null && !token.isEmpty() && esRelay(u))
                 c.setRequestProperty("Authorization", "Bearer " + token);
             try {
                 final int code = c.getResponseCode();

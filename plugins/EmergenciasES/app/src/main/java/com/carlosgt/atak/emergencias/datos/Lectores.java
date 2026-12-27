@@ -533,9 +533,56 @@ public final class Lectores {
     private static final Pattern MAGNITUD = Pattern.compile("magnitud\\s+([0-9.]+)");
     private static final Pattern LUGAR = Pattern.compile(" en (.+?) en la fecha");
 
-    /** IGN GeoRSS of the last ten days of earthquakes in and around Spain. */
+    private static final String FICHA_IGN = "https://www.ign.es/web/ign/portal/sis-catalogo-terremotos/"
+            + "-/catalogo-terremotos/detailTerremoto?evid=";
+
+    /**
+     * Los terremotos de los últimos diez días tal como los carga el mapa del IGN
+     * (terremotos.js: {@code var dias10 = GeoJSON}): todos, con profundidad y, si se han
+     * sentido, la intensidad. El RSS solo trae unos pocos.
+     */
+    private static List<Rasgo> sismosDelMapa(String js) throws org.json.JSONException {
+        final Matcher m = Pattern.compile("var\\s+dias10\\s*=\\s*").matcher(js);
+        if (!m.find())
+            throw new org.json.JSONException("el IGN no devolvió terremotos");
+        final org.json.JSONArray fs = new org.json.JSONObject(
+                new org.json.JSONTokener(js.substring(m.end()))).getJSONArray("features");
+        final List<Rasgo> out = new ArrayList<>();
+        for (int i = 0; i < fs.length() && out.size() < MAXIMO; i++) {
+            final org.json.JSONObject x = fs.getJSONObject(i);
+            final org.json.JSONObject p = x.optJSONObject("properties");
+            final org.json.JSONObject g = x.optJSONObject("geometry");
+            final org.json.JSONArray c = g == null ? null : g.optJSONArray("coordinates");
+            if (p == null || c == null)
+                continue;
+            final Rasgo r = Rasgo.punto("ign-" + p.optString("evid"), c.getDouble(1),
+                    c.getDouble(0));
+            r.tiempoMs = fechaUtc("yyyy-MM-dd HH:mm:ss", p.optString("fecha"));
+            r.valor = p.optDouble("mag");
+            final String intensidad = p.optString("intensidad").trim();
+            final boolean sentido = !intensidad.isEmpty();
+            r.color = Double.isNaN(r.valor) ? AMARILLO : r.valor >= 4.5 ? ROJO
+                    : r.valor >= 3.5 ? NARANJA : AMARILLO;
+            r.titulo = (Double.isNaN(r.valor) ? "Sismo" : String.format(Locale.US, "Sismo M%.1f",
+                    r.valor)) + (sentido ? SENTIDO + intensidad + ")" : "");
+            r.detalle = p.optString("loc") + "\nProfundidad: " + p.optString("depth") + " km\n"
+                    + "Fecha: " + p.optString("fecha") + " UTC\n"
+                    + "Ficha: " + FICHA_IGN + p.optString("evid") + "\n"
+                    + "Fuente: Instituto Geográfico Nacional.";
+            out.add(r);
+        }
+        if (out.isEmpty())
+            throw new org.json.JSONException("el IGN no devolvió terremotos");
+        return out;
+    }
+
+    static final String SENTIDO = " · sentido (";
+
+    /** Earthquakes in and around Spain: the IGN map data, or its RSS (an older relay). */
     public static List<Rasgo> sismos(byte[] xml, long ahoraMs) throws Exception {
         final String doc = new String(xml, Charset.forName("UTF-8"));
+        if (doc.trim().startsWith("var "))
+            return sismosDelMapa(doc);
         final Matcher items = ITEM.matcher(doc);
         final List<Rasgo> out = new ArrayList<>();
         while (items.find() && out.size() < MAXIMO) {

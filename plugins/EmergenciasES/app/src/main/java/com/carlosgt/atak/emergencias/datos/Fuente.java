@@ -24,7 +24,8 @@ public enum Fuente {
     AVISOS("aemet_avisos", "Avisos AEMET", 15, true),
     DGT("dgt", "Carreteras cortadas y peligros", 10, false),
     /** The id keeps the name of the first basin: settings and relays already use it. */
-    RIOS("chd_aforos", "Nivel de los ríos", 15, false);
+    RIOS("chd_aforos", "Nivel de los ríos", 15, false),
+    EMBALSES("miteco_embalses", "Embalses (boletín semanal)", 720, false);
 
     /** Peninsula + Balearics, and the Canaries, lon/lat (WFS 1.1.0 MapServer, FIRMS). */
     static final String[] CAJAS = {
@@ -76,7 +77,7 @@ public enum Fuente {
                         u.add(FIRMS + claveFirms.trim() + "/" + s + "/" + c + "/1");
                 break;
             case SISMOS:
-                u.add("https://www.ign.es/ign/RssTools/sismologia.xml");
+                u.add("https://www.ign.es/web/resources/sismologia/tproximos/terremotos.js");
                 break;
             case COPERNICUS:
                 u.add("https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/"
@@ -89,6 +90,9 @@ public enum Fuente {
                 break;
             case RIOS:
                 Collections.addAll(u, Rios.URLS);
+                break;
+            case EMBALSES:
+                u.add(Embalses.URL);
                 break;
         }
         return u;
@@ -152,6 +156,8 @@ public enum Fuente {
                 return avisos(p, ahoraMs);
             case DGT:
                 return Dgt.rasgos(s, ahoraMs);
+            case EMBALSES:
+                return Embalses.leer(s);
             default:
                 return Collections.emptyList();
         }

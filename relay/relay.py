@@ -76,7 +76,12 @@ def construir_fuentes() -> dict:
                 f[f"firms_{n}"] = (f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{CLAVE_FIRMS}/{s}/{c}/1",
                                    30 * 60, "text/csv")
                 n += 1
-    f["ign_sismos_0"] = ("https://www.ign.es/ign/RssTools/sismologia.xml", 10 * 60, "application/rss+xml")
+    f["ign_sismos_0"] = ("https://www.ign.es/web/resources/sismologia/tproximos/terremotos.js",
+                          10 * 60, "application/javascript")
+    f["miteco_embalses_0"] = (
+        "https://services-eu1.arcgis.com/RvnYk1PBUJ9rrAuT/arcgis/rest/services/Embalses_Mapa/FeatureServer/0/"
+        "query?where=1%3D1&outFields=embalse_nombre,ambito_nombre,agua_total,agua_actual,Porcentaje_Reserva,"
+        "Variacion_Porcentaje,fecha&outSR=4326&f=geojson", 12 * 3600, "application/json")
     # ~4 MB de DATEX II; el plugin lo filtra al leerlo (datos/Dgt.java)
     f["dgt_0"] = ("https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml",
                   10 * 60, "application/xml")
@@ -102,8 +107,8 @@ def construir_fuentes() -> dict:
     # Guadiana y Cataluña: sus visores dan a cualquier visitante una sesión de invitado.
     f["chd_aforos_10"] = ('https://siraguadiana.com/backend/Visor/resourceByID#sesion=sira'
                           '#json={"id":"NR","type":"ficha_redes_control"}', 15 * 60, "application/json")
-    f["chd_aforos_11"] = ("https://api.aetr.aca.gencat.cat/timeline/"
-                          "01982d81-f758-70de-a3c3-ecd52cd6e55f#sesion=aetr", 15 * 60, "application/json")
+    f["chd_aforos_11"] = ("https://aplicacions.aca.gencat.cat/sdim2/apirest/data/AFORAMENT-EST?limit=150",
+                          15 * 60, "application/json")
     if CLAVE_EBRO:
         f["chd_aforos_12"] = ("ebro:", 15 * 60, "application/json")
     # Cataluña (SCT) y País Vasco (Trafikoa), DATEX II 1.0 (datos/Datex1.java)
@@ -129,8 +134,6 @@ _puntos_agua = puntosagua.PuntosAgua(DATOS)
 INVITADO = {
     "sira": ('https://siraguadiana.com/backend/security/getProfile#json={"COD_USUARIO":"public",'
              '"ORIGIN":"db","APP":"VISOR","CASTICKET":null}', "sesionId", "AUTHJWT", ""),
-    "aetr": ('https://api.aetr.aca.gencat.cat/Authorization/public#json={"username":"public",'
-             '"dni":"public","platform":"AETR-VISHID"}', "accessToken", "Authorization", "Bearer "),
 }
 
 
@@ -177,12 +180,14 @@ def _ebro() -> bytes:
     return json.dumps(todo).encode()
 
 
-# Lo que pide «Tiempo en la cruz» (aemet/AemetWeather.java) -> segundos que vale lo guardado.
+# Lo que piden «Tiempo en la cruz» (aemet/AemetWeather.java) y «Aludes» -> segundos que vale lo guardado.
 # Lista cerrada: el relay no es un acceso libre a AEMET con la clave de la unidad.
 AEMET_RUTAS = {
     r"prediccion/especifica/municipio/horaria/[0-9]{5}": 3600,
     r"observacion/convencional/datos/estacion/[0-9A-Z]{4,6}": 1800,
     r"valores/climatologicos/inventarioestaciones/todasestaciones": 30 * 86400,
+    r"prediccion/especifica/nivologica/[01]": 3600,
+    r"prediccion/especifica/monta%C3%B1a/pasada/area/(peu1|nav1|arn1|cat1|rio1|arn2|mad2|gre1|nev1)/dia/[01]": 3600,
 }
 AEMET_REINTENTO = 300  # tras un fallo, no se repite antes: AEMET admite 40 conexiones/minuto
 _aemet_fallos = {}  # ruta -> (cuándo, motivo)

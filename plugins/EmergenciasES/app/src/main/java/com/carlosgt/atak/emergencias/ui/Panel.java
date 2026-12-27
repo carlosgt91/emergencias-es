@@ -20,6 +20,7 @@ import com.carlosgt.atak.emergencias.campo.Inundables;
 import com.carlosgt.atak.emergencias.campo.Insarag;
 import com.carlosgt.atak.emergencias.campo.ProductosCopernicus;
 import com.carlosgt.atak.emergencias.datos.Capa;
+import com.carlosgt.atak.emergencias.campo.Montana;
 import com.carlosgt.atak.emergencias.datos.Fuente;
 import com.carlosgt.atak.emergencias.datos.Lectores;
 import com.carlosgt.atak.emergencias.datos.Rasgo;
@@ -379,7 +380,7 @@ public final class Panel {
             textos = new String[] {"Todos", "Naranja y rojo", "Solo rojo"};
             elegido = Math.max(0, Math.min(2, fx.avisoMin - 1));
         } else if (f == Fuente.SISMOS) {
-            textos = new String[] {"Todos", "M ≥ 2", "M ≥ 3", "M ≥ 4"};
+            textos = new String[] {"Todos", "M ≥ 2", "M ≥ 3", "M ≥ 4", "Sentidos"};
             int k = 0;
             for (int i = 0; i < com.carlosgt.atak.emergencias.datos.Filtros.MAGNITUDES.length; i++)
                 if (com.carlosgt.atak.emergencias.datos.Filtros.MAGNITUDES[i] == fx.sismoMag)
@@ -481,6 +482,10 @@ public final class Panel {
                                         : "Ebro con tu clave (sin umbrales: en gris). Faltan ")
                                 + "Júcar, Tajo y Baleares. Datos provisionales. "
                                 + "Fuente: CHD, CHC, CHS, CHMS, CHG, CHGn, CHE, Red Hidrosur y ACA.");
+            case EMBALSES:
+                return clave(new int[] {0xFFFF8C00, 0xFF1E88E5, 0xFFBCAAA4},
+                        new String[] {"90 % o más", "40–90 %", "menos del 40 %"},
+                        "Dato semanal: no sirve para seguir una crecida. Fuente: MITECO.");
             default:
                 return "";
         }
@@ -541,6 +546,65 @@ public final class Panel {
             @Override
             public void onClick(View v) {
                 tiempo();
+            }
+        });
+        boton("Peligro de aludes (Pirineo y Aran)", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                new android.app.AlertDialog.Builder(mv.getContext())
+                        .setTitle("Boletín de aludes")
+                        .setItems(new String[] {"Pirineo catalán", "Pirineo navarro y aragonés",
+                                        "Val d'Aran"},
+                                new android.content.DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(android.content.DialogInterface d, int i) {
+                                        aludes(i);
+                                    }
+                                })
+                        .show();
+            }
+        });
+        boton("Tiempo en montaña: hoy y mañana (AEMET)", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                final String[] nombres = new String[Montana.MACIZOS.length];
+                for (int i = 0; i < nombres.length; i++)
+                    nombres[i] = Montana.MACIZOS[i][1];
+                new android.app.AlertDialog.Builder(mv.getContext())
+                        .setTitle("Macizo")
+                        .setItems(nombres, new android.content.DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(android.content.DialogInterface d, int i) {
+                                montana(i);
+                            }
+                        })
+                        .show();
+            }
+        });
+
+        cabecera("Partes y sectores");
+        boton("Parte de incidencia en la cruz", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                com.carlosgt.atak.emergencias.campo.Parte.nuevo(mv);
+            }
+        });
+        boton("Estado de un parte", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                com.carlosgt.atak.emergencias.campo.Parte.cambiar(mv);
+            }
+        });
+        boton("Sellar las fotos de un parte", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                com.carlosgt.atak.emergencias.campo.Parte.sellarFotos(mv);
+            }
+        });
+        boton("Estado del sector en la cruz", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                com.carlosgt.atak.emergencias.campo.Parte.sectorEnLaCruz(mv);
             }
         });
 
@@ -687,7 +751,8 @@ public final class Panel {
                 + "Andalucía) y Agència Catalana de l'Aigua "
                 + "(datos provisionales; Segura, CC BY-SA 4.0) · "
                 + "Zonas inundables: Ministerio para la Transición Ecológica y el Reto "
-                + "Demográfico (SNCZI, servicio INSPIRE de IDEE) · Puntos de agua: OpenStreetMap. "
+                + "Demográfico (SNCZI, servicio INSPIRE de IDEE; embalses del Boletín Hidrológico) "
+                + "· Puntos de agua: OpenStreetMap. "
                 + "Los focos por satélite llevan 1–3 h de retraso: no son el frente actual.");
     }
 
@@ -821,6 +886,75 @@ public final class Panel {
                             com.carlosgt.atak.emergencias.Ajustes.carpeta("aemet"),
                             c.getLatitude(), c.getLongitude());
                     texto("Tiempo en la cruz", AemetWeather.text(r));
+                } catch (Exception e) {
+                    aviso("AEMET: " + com.carlosgt.atak.emergencias.net.Red.explicar(e));
+                }
+            }
+        });
+    }
+
+    /** El boletín nivológico tal como lo escribe AEMET; fuera de temporada lo dice él. */
+    private void aludes(final int zona) {
+        if (zona == 2) {
+            aran();
+            return;
+        }
+        final String clave = app.ajustes().claveAemet();
+        final String relay = app.ajustes().relay(), token = app.ajustes().tokenRelay();
+        if (clave.isEmpty() && relay.isEmpty()) {
+            aviso("Falta la clave de AEMET (Ajustes → Preferencias de herramientas → Emergencias ES).");
+            return;
+        }
+        aviso("Consultando AEMET…");
+        app.trabajo().execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    texto("Aludes (AEMET)", Montana.nivologico(new AemetClient(clave, relay, token)
+                            .get("prediccion/especifica/nivologica/" + zona).trim(),
+                            System.currentTimeMillis()));
+                } catch (Exception e) {
+                    aviso("AEMET: " + com.carlosgt.atak.emergencias.net.Red.explicar(e));
+                }
+            }
+        });
+    }
+
+    /** El del Val d'Aran es abierto: no pide clave. */
+    private void aran() {
+        aviso("Consultando Lauegi…");
+        app.trabajo().execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    texto("Aludes: Val d'Aran", Montana.aran(new String(
+                            com.carlosgt.atak.emergencias.net.Red.get(Montana.ARAN),
+                            StandardCharsets.UTF_8), System.currentTimeMillis()));
+                } catch (Exception e) {
+                    aviso("Aran: " + com.carlosgt.atak.emergencias.net.Red.explicar(e));
+                }
+            }
+        });
+    }
+
+    private void montana(final int macizo) {
+        final String clave = app.ajustes().claveAemet();
+        final String relay = app.ajustes().relay(), token = app.ajustes().tokenRelay();
+        if (clave.isEmpty() && relay.isEmpty()) {
+            aviso("Falta la clave de AEMET (Ajustes → Preferencias de herramientas → Emergencias ES).");
+            return;
+        }
+        aviso("Consultando AEMET…");
+        app.trabajo().execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final AemetClient aemet = new AemetClient(clave, relay, token);
+                    texto(Montana.MACIZOS[macizo][1],
+                            "HOY\n" + Montana.prediccion(aemet.get(Montana.ruta(macizo, 0)))
+                                    + "\n\nMAÑANA\n"
+                                    + Montana.prediccion(aemet.get(Montana.ruta(macizo, 1)))
+                                    + "\n\nFuente: © AEMET.");
                 } catch (Exception e) {
                     aviso("AEMET: " + com.carlosgt.atak.emergencias.net.Red.explicar(e));
                 }

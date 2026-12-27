@@ -22,7 +22,7 @@ public final class Filtros {
     public int rioMin = 1;
 
     public static final int[] HORAS = {6, 12, 24, 48, 0};
-    public static final double[] MAGNITUDES = {0, 2, 3, 4};
+    public static final double[] MAGNITUDES = {0, 2, 3, 4, -1};
 
     /** The layers that have a filter. */
     public static boolean tiene(Fuente f) {
@@ -47,7 +47,8 @@ public final class Filtros {
         if (f == Fuente.AVISOS)
             return Double.isNaN(r.valor) || r.valor >= avisoMin;
         if (f == Fuente.SISMOS)
-            return sismoMag <= 0 || (!Double.isNaN(r.valor) && r.valor >= sismoMag);
+            return sismoMag < 0 ? r.titulo.contains(Lectores.SENTIDO)
+                    : sismoMag == 0 || (!Double.isNaN(r.valor) && r.valor >= sismoMag);
         if (f == Fuente.RIOS)
             return rioMin <= 0 || r.valor >= rioMin;
         if (esFocos(f))
@@ -61,7 +62,7 @@ public final class Filtros {
         if (f == Fuente.AVISOS)
             return avisoMin >= 3 ? "solo rojo" : avisoMin == 2 ? "naranja y rojo" : "todos los niveles";
         if (f == Fuente.SISMOS)
-            return sismoMag <= 0 ? "todas las magnitudes" : String.format(Locale.US, "M ≥ %.0f", sismoMag);
+            return sismoMag < 0 ? "solo los sentidos" : sismoMag == 0 ? "todas las magnitudes" : String.format(Locale.US, "M ≥ %.0f", sismoMag);
         if (f == Fuente.RIOS)
             return rioMin <= 0 ? "todas las estaciones" : rioMin == 1 ? "sobre el umbral amarillo"
                     : rioMin == 2 ? "naranja y rojo" : "solo rojo";

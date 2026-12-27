@@ -163,7 +163,20 @@ public class LectoresTest {
             if (f != Fuente.AVISOS)
                 assertEquals(f.name(), f.partes(), f.urls("k").size());
         assertEquals(Fuente.SISMOS, Fuente.porId("ign_sismos"));
-        assertTrue(Arrays.asList(Fuente.values()).size() == 8); // + RIOS
+        assertTrue(Arrays.asList(Fuente.values()).size() == 9); // + RIOS, EMBALSES
+    }
+
+    @Test
+    public void sismosDelMapaDelIgn() throws Exception {
+        final String js = "var dias3 = {\"features\":[]};\nvar dias10 = {\"features\":[{\"geometry\":"
+                + "{\"coordinates\":[-16.34,28.1]},\"properties\":{\"evid\":\"es1\",\"mag\":\"2.7\","
+                + "\"intensidad\":\"   IV   \",\"depth\":\"11\",\"fecha\":\"2026-12-22 16:32:36\","
+                + "\"loc\":\"CANARIAS\"}}]};\nvar dias30 = {};";
+        final java.util.List<Rasgo> r = Lectores.sismos(js.getBytes("UTF-8"), 0);
+        assertEquals(1, r.size());
+        assertEquals("Sismo M2.7 · sentido (IV)", r.get(0).titulo);
+        assertEquals(28.1, r.get(0).lat[0], 1e-9);
+        org.junit.Assert.assertTrue(r.get(0).detalle.contains("Profundidad: 11 km"));
     }
 
     @Test

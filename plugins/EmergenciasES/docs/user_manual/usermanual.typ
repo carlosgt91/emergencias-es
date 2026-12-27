@@ -57,7 +57,7 @@
   - *Focos activos (EFFIS):* detecciones de calor; por defecto, las de 24 h.
   - *Áreas quemadas 30 días (EFFIS)*, con fecha, municipio y hectáreas.
   - *Focos NASA FIRMS:* VIIRS de tres satélites (requiere clave).
-  - *Sismos IGN:* últimos 10 días, coloreados por magnitud.
+  - *Sismos IGN:* últimos 10 días, coloreados por magnitud; los sentidos, con su intensidad.
   - *Activaciones Copernicus EMS* en España.
   - *Avisos AEMET* (Meteoalerta), por nivel (requiere clave).
   - *Carreteras cortadas y peligros* (DGT, Servei Català de Trànsit y Trafikoa): cortes de carretera y de calzada
@@ -67,6 +67,12 @@
     el trazado. Los cortes de carril por obras no se muestran. Algunos cortes se publican sin coordenadas y
     no salen en el mapa: el panel dice cuántos faltan y si alguno de los tres
     servicios no responde.
+]
+]
+
+#tak-slide[
+= Ríos y embalses
+
   - *Nivel de los ríos:* nivel y caudal de las estaciones de las cuencas del *Duero*,
     *Cantábrico*, *Segura*, *Miño-Sil*, *Guadalquivir* y *Guadiana*, de las andaluzas de la
     *Red Hidrosur* y de las internas de *Cataluña*, con los avisos de cada organismo. Son
@@ -75,15 +81,17 @@
     cuánto ha cambiado el nivel en la última hora. El Segura no publica la hora de la lectura; el Guadalquivir da el color del
     aviso, pero no los umbrales en metros. Si un servicio no responde, el panel lo dice y se conserva su último dato.
 
+  - *Embalses:* cuánto tiene cada uno y su cambio en la semana, del boletín del
+    Ministerio. Naranja, 90 % o más. Es un dato semanal.
+
   Toque cualquier elemento para ver su ficha. *Actualizar* recarga todas las capas.
-]
 ]
 
 #tak-slide[
 = Filtros y gestor de capas
 
 - *Filtros* (flecha *▾* de cada capa): focos de las últimas 6, 12, 24 o 48 horas;
-  sismos desde magnitud 2, 3 o 4; avisos de AEMET todos, naranja y rojo, o solo
+  sismos desde magnitud 2, 3 o 4, o solo los sentidos; avisos de AEMET todos, naranja y rojo, o solo
   rojo; ríos desde el umbral amarillo, naranja o rojo. Cambiar un filtro no vuelve a descargar los datos.
 - *Por defecto* los avisos de AEMET muestran solo *naranja y rojo*. Para ver los
   amarillos, elija *Todos*. Los ríos muestran solo las estaciones que superan un
@@ -116,7 +124,9 @@
   Agrupadas por tipo de emergencia:
 
   - *Todas:* zonas de trabajo, evacuación, exclusión y logística; tiempo y avisos
-    de AEMET en el punto central del mapa.
+    de AEMET en el punto central del mapa; aludes del Pirineo y del Val d'Aran; montaña por
+    macizos, hoy y mañana.
+  - *Partes y sectores:* partes de incidencia y avance de la búsqueda.
   - *Búsqueda y rescate:* marca INSARAG, cuadrícula de sectores y personas
     buscadas.
   - *Inundaciones:* zonas inundables (SNCZI), puntos de agua y helipuertos.
@@ -262,6 +272,24 @@ Datos © colaboradores de OpenStreetMap (ODbL).
 ]
 
 #tak-slide[
+= Partes de incidencia y sectores
+
+- *Parte de incidencia en la cruz:* se elige el tipo (vía cortada, derrumbe,
+  inundación, víctima, foco de incendio, infraestructura u otro) y una nota
+  breve, *sin datos personales*. Crea un punto rojo «PARTE Derrumbe 14:05» y lo
+  envía a todos.
+- *Foto:* toque el parte y use el clip de adjuntos de ATAK. *Sellar las fotos de
+  un parte* añade a cada una una copia con la posición del parte y la hora.
+- *Estado de un parte:* abierto (rojo), atendido (naranja) o cerrado (verde), con
+  la unidad. Cada cambio queda anotado con hora y autor.
+- *Estado del sector en la cruz:* sobre una cuadrícula ya creada, marca el sector
+  como pendiente, en curso (amarillo) o revisado (verde), asigna un equipo y
+  muestra cuántos quedan de cada estado.
+
+Los partes y sectores son elementos normales de ATAK: se ven sin este plugin.
+]
+
+#tak-slide[
 = Perímetro recorriendo
 
 #toolbox.side-by-side(columns: (6fr, 6fr))[
@@ -355,6 +383,8 @@ de la pestaña *Capas*, apagadas hasta que se activan, con su leyenda y su fuent
 - *Sismos:* Instituto Geográfico Nacional.
 - *Carreteras:* Dirección General de Tráfico (punto de acceso nacional, DATEX II).
 - *Avisos y tiempo:* © AEMET.
+- *Embalses:* MITECO, Boletín Hidrológico. *Ríos de Cataluña:* datos abiertos
+  de la Agència Catalana de l'Aigua.
 - *Zonas inundables:* Ministerio para la Transición Ecológica y el Reto
   Demográfico (SNCZI), servicio INSPIRE de IDEE.
 - *Puntos de agua y helipuertos:* © colaboradores de OpenStreetMap (ODbL).

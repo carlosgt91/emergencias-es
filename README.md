@@ -5,7 +5,7 @@
 # Emergencias ES
 
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.9-blue.svg)](https://tak.gov)
-[![Versión](https://img.shields.io/badge/Versión-v0.4.1-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.4.1)
+[![Versión](https://img.shields.io/badge/Versión-v0.5.1-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.5.1)
 [![Firmado](https://img.shields.io/badge/APK-firmado%20por%20tak.gov-success.svg)](#-instalación)
 [![Licencia](https://img.shields.io/badge/Licencia-uso%20no%20comercial-lightgrey.svg)](AVISOS.md)
 
@@ -13,7 +13,7 @@
 *Incendios, inundaciones, terremotos, avisos meteorológicos y carreteras cortadas,*  
 *con zonas, sectores, personas buscadas y perímetros compartidos con todo el equipo.*
 
-### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.4.1/ATAK-Plugin-EmergenciasES-0.4.1--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.4.1/Emergencias-ES-0.4.1-manual.pdf)
+### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.5.1/ATAK-Plugin-EmergenciasES-0.5.1--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.5.1/Emergencias-ES-0.5.1-manual.pdf)
 
 </div>
 
@@ -45,11 +45,12 @@ ATAK no trae, y añade las herramientas que hacen falta sobre el terreno.
 | 🔥 **Focos activos** | Últimas 6, 12, 24 o 48 horas | EFFIS | No |
 | 🟫 **Áreas quemadas** | Últimos 30 días | EFFIS | No |
 | 🛰️ **Focos por satélite** | Detecciones VIIRS | NASA FIRMS | Gratuita |
-| 🌍 **Terremotos** | Últimos 10 días, desde magnitud 2, 3 o 4 | IGN | No |
+| 🌍 **Terremotos** | Últimos 10 días, desde magnitud 2, 3 o 4, o solo los sentidos | IGN | No |
 | 🌊 **Activaciones Copernicus** | Zonas inundadas y daños en edificios y vías | Copernicus EMS | No |
 | ⚠️ **Avisos meteorológicos** | Meteoalerta por niveles | AEMET | Gratuita |
 | 🚧 **Carreteras** | Cortes, inundaciones, desprendimientos y peligros | DGT, Servei Català de Trànsit y Trafikoa | No |
 | 💧 **Nivel de los ríos** | Nivel y caudal por umbral en las cuencas del Duero, Cantábrico, Segura, Miño-Sil, Guadalquivir, Guadiana, andaluzas de Hidrosur e internas de Cataluña (estas, sin umbrales) | CHD, CHC, CHS, CHMS, CHG, CHGn, Red Hidrosur y ACA | No |
+| 🏞️ **Embalses** | Llenado y cambio en la semana (dato semanal) | MITECO | No |
 
 La capa de carreteras cubre toda España. Algunos cortes se publican sin coordenadas y no se pueden dibujar: el panel indica cuántos. De los tramos de más de 5 km se marcan solo los dos extremos, porque la fuente no da el trazado.
 
@@ -62,6 +63,9 @@ La capa de carreteras cubre toda España. Algunos cortes se publican sin coorden
 * **Importar zonas** en KML, KMZ o GeoJSON, y **exportar el parte** en KMZ y CSV (se abre en Excel).
 * **Puntos logísticos**: punto de reunión, PMA, helisuperficie…
 * **Tiempo en la cruz**: avisos en vigor, estación más cercana y predicción a 12 horas.
+* **Aludes** del Pirineo y del Val d'Aran y **montaña por macizos**, hoy y mañana.
+* **Partes de incidencia** en la cruz, con estado, unidad y fotos selladas con posición y hora.
+* **Estado de cada sector** de búsqueda (pendiente, en curso, revisado) y equipo asignado.
 
 **Búsqueda y rescate**
 * **Cuadrícula de sectores** alineada con MGRS, hasta 400 sectores, con exportación a KMZ.
@@ -81,7 +85,7 @@ La capa de carreteras cubre toda España. Algunos cortes se publican sin coorden
 
 | Versión | Fichero | ATAK |
 | :--- | :--- | :--- |
-| **0.4.1** | [`ATAK-Plugin-EmergenciasES-0.4.1--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.4.1/ATAK-Plugin-EmergenciasES-0.4.1--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
+| **0.5.1** | [`ATAK-Plugin-EmergenciasES-0.5.1--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.5.1/ATAK-Plugin-EmergenciasES-0.5.1--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
 
 1. Instale **ATAK-CIV 5.9** desde Google Play o [tak.gov](https://tak.gov). El plugin no carga en otras versiones.
 2. Descargue el APK en el móvil y ábralo para instalarlo.
@@ -108,7 +112,7 @@ está el manual. Después active la capa «Focos NASA FIRMS», que viene apagada
 * **Es una ayuda, no una fuente oficial.** No sustituye al 112, a la dirección de la emergencia ni a los avisos de cada organismo.
 * **Los puntos de agua no son un inventario.** Solo aparece lo que han cartografiado los voluntarios de OpenStreetMap; compruébelo sobre el terreno.
 * **El marcaje INSARAG** debe validarse con su unidad antes de usarlo en operaciones.
-* **Es una versión temprana (0.4).** La 0.4.1 firmada se ha probado en un Samsung S21 con ATAK 5.9 (carga y capas de EFFIS); las capas con clave, solo en versiones anteriores, y el servidor, solo en emulador. [Cuente lo que falle](https://github.com/carlosgt91/emergencias-es/issues), sin incluir datos reales de una intervención.
+* **Es una versión temprana (0.5).** La 0.5.1 firmada por tak.gov no se ha probado todavía en un móvil; sus novedades se han probado en emulador. [Cuente lo que falle](https://github.com/carlosgt91/emergencias-es/issues), sin incluir datos reales de una intervención.
 
 ---
 
@@ -137,7 +141,8 @@ está el manual. Después active la capa «Focos NASA FIRMS», que viene apagada
 | `www.chguadalquivir.es` | Nivel de los ríos (Guadalquivir) |
 | `www.redhidrosurmedioambiente.es` | Nivel de los ríos (cuencas andaluzas, Hidrosur) |
 | `siraguadiana.com` | Nivel de los ríos (Guadiana) |
-| `api.aetr.aca.gencat.cat` | Nivel de los ríos (Cataluña, ACA) |
+| `aplicacions.aca.gencat.cat` | Nivel de los ríos (Cataluña, ACA) |
+| `services-eu1.arcgis.com` | Embalses (boletín semanal del MITECO) |
 | `www.saihebro.com` | Nivel de los ríos (Ebro, con clave) |
 | `servicios.idee.es` | Zonas inundables |
 | `overpass-api.de`, `overpass.private.coffee`, `overpass.kumi.systems` | Puntos de agua |

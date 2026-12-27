@@ -311,29 +311,10 @@ def guadiana(s: str) -> list:
 
 
 def cataluna(s: str) -> list:
-    def capa(alias):
-        i = s.find(f'"alias":"{alias}"')
-        fin = s.find('"alias":', i + 8)
-        return "" if i < 0 else s[i:fin if fin >= 0 else len(s)]
-
-    def serie(texto, id_):
-        i = texto.find(f'"{id_}":[[')
-        if i < 0:
-            return []
-        fin = texto.find("]]", i)
-        out = []
-        for cuando, valor in re.findall(r'\["([^"]+)","([^"]+)"\]',
-                                        texto[i:fin + 1 if fin >= 0 else len(texto)]):
-            t, v = hora_zona(cuando), num(valor)
-            if t is not None and not math.isnan(v):
-                out.append((t, v))
-        return out
-
-    def hora_zona(x):
-        try:
-            return int(datetime.strptime(x, "%m/%d/%Y %H:%M:%S %z").timestamp() * 1000)
-        except ValueError:
-            return None
+    series = {}
+    for x in json.loads(s)["sensors"]:  # llegan de la última lectura a la primera
+        series[x.get("sensor")] = [(o["time"], num(o.get("value"))) for o in reversed(x["observations"])
+                                   if o.get("time") and not math.isnan(num(o.get("value")))]
 
     def cambio(h, horas):
         t, v = h[-1]
@@ -343,10 +324,9 @@ def cataluna(s: str) -> list:
         d = (v - antes[1]) / 100
         return ("+" if d >= 0.005 else "") + coma(0.0 if abs(d) < 0.005 else d, 2) + f" m en {horas} h"
 
-    niveles, caudales = capa("aca.sensor.river_level"), capa("aca.sensor.river_flow")
     out = []
     for d in DONDE["cataluna"].values():
-        h, q = serie(niveles, d[0]), serie(caudales, d[0])
+        h, q = (series.get(d[c], []) if len(d) > c else [] for c in (6, 7))
         if not h and not q:
             continue
         out.append(ficha(
@@ -355,7 +335,6 @@ def cataluna(s: str) -> list:
             "la ACA", "Agència Catalana de l'Aigua (ACA)",
             extra=f"\nCambio del nivel: {cambio(h, 1)}, {cambio(h, 12)}" if h else ""))
     return out
-
 
 def ebro(s: str) -> list:
     """La lista de señales de la API abierta del SAIH Ebro (varias tandas unidas)."""

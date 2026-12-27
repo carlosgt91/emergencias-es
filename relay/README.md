@@ -32,7 +32,7 @@ unidad. Sin ellas funciona todo menos AEMET y FIRMS.
 3. Llega un primer correo de `opendata_apikey@aemet.es`. **Pulse el enlace de confirmación antes de 5 días.**
 4. Llega un segundo correo, «Alta en el servicio AEMET OpenData», con la clave: un texto largo que suele empezar por `eyJ`. Cópielo entero; lo habitual es dejarse el primer o el último carácter.
 
-Según AEMET, la clave no caduca y admite 40 conexiones por minuto. El relay guarda las
+La clave vale 3 meses: apunte la fecha y pida otra antes. Admite 40 conexiones por minuto. El relay guarda las
 respuestas para no agotarlas.
 
 **NASA FIRMS** (focos por satélite)
@@ -49,9 +49,10 @@ En el servidor:
 ```bash
 git clone https://github.com/carlosgt91/emergencias-es.git
 cd emergencias-es/relay
-touch .env && chmod 600 .env
+printf '%s=\n' RELAY_PUERTO_PUBLICO RELAY_TOKEN RELAY_CLAVE_AEMET RELAY_CLAVE_FIRMS RELAY_CLAVE_SAIH_EBRO > .env   # y rellene los valores
+chmod 600 .env
 openssl rand -hex 24      # genera la contraseña (RELAY_TOKEN)
-nano .env                 # escriba las líneas NOMBRE=valor de la tabla de abajo
+nano .env                 # pegue la contraseña y las dos claves
 docker compose up -d --build
 ```
 
@@ -62,6 +63,13 @@ docker compose up -d --build
 | `RELAY_CLAVE_AEMET`, `RELAY_CLAVE_FIRMS` | Las claves del paso 1 |
 | `RELAY_CLAVE_SAIH_EBRO` | Opcional: clave del SAIH Ebro (saihebro.com/usuarios/registro). Sin ella, el servidor no da el Ebro (cada móvil puede leerlo con su propia clave) |
 | `RELAY_DIRECCION` | Opcional: dirección local en la que escucha. Por defecto, todas |
+
+**Dónde van las claves.** Todas en `relay/.env`, y en ningún otro fichero del repositorio
+(`.env` está en `.gitignore`). Si una función nueva necesita otra clave, añada su línea vacía
+a `.env` y a la tabla de arriba, y pásela al contenedor en `compose.yaml`.
+
+Sin servidor, cada móvil lleva sus propias claves en *Ajustes → Preferencias de herramientas →
+Emergencias ES*.
 
 ### 3. Comprobar que funciona
 

@@ -107,7 +107,8 @@ PORTS REQUIRED
     www.chguadalquivir.es                river gauges, Guadalquivir basin
     www.redhidrosurmedioambiente.es      river gauges, Andalusian basins (Hidrosur)
     siraguadiana.com                     river gauges, Guadiana basin
-    api.aetr.aca.gencat.cat              river gauges, Catalonia (ACA)
+    aplicacions.aca.gencat.cat           river levels, Catalonia (ACA open API)
+    services-eu1.arcgis.com              reservoirs (MITECO weekly bulletin)
     servicios.idee.es                    flood-hazard zones (WMS)
     overpass-api.de, overpass.private.coffee, overpass.kumi.systems
                                          OpenStreetMap water points

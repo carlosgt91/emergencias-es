@@ -24,12 +24,6 @@ final class Invitado {
                                 + "{\"COD_USUARIO\":\"public\",\"ORIGIN\":\"db\","
                                 + "\"APP\":\"VISOR\",\"CASTICKET\":null}"), "UTF-8"))
                         .getString("sesionId")};
-            if ("aetr".equals(visor)) // Agència Catalana de l'Aigua
-                return new String[] {"Authorization", "Bearer " + new JSONObject(new String(Red.get(
-                        "https://api.aetr.aca.gencat.cat/Authorization/public#json="
-                                + "{\"username\":\"public\",\"dni\":\"public\","
-                                + "\"platform\":\"AETR-VISHID\"}"), "UTF-8"))
-                        .getString("accessToken")};
         } catch (JSONException e) {
             throw new IOException("el visor no dio sesión de invitado");
         }

@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
  * Nivel y caudal de los ríos, cuenca a cuenca: no hay un servicio nacional en tiempo real.
  * Duero ({@link Chd}), Cantábrico (tablas del visor SAI), Segura (visor SAIH), Miño-Sil
  * (tabla resumen), cuencas andaluzas de la Red Hidrosur (tabla resumen), Guadalquivir (una
- * página por zona), Guadiana (visor SIRA) y cuencas internas de Cataluña (visor AETR). Un
+ * página por zona), Guadiana (visor SIRA) y cuencas internas de Cataluña (API abierta de la ACA). Un
  * nivel se compara siempre con los umbrales que publica su organismo. El Guadalquivir no los
  * da en cifras, sino como color de cada lectura; Cataluña no los publica: se dice cuánto ha
  * cambiado el nivel.
@@ -46,8 +46,7 @@ public final class Rios {
             CHG + "aforosJA.aspx",
             "https://siraguadiana.com/backend/Visor/resourceByID#sesion=sira"
                     + "#json={\"id\":\"NR\",\"type\":\"ficha_redes_control\"}",
-            "https://api.aetr.aca.gencat.cat/timeline/01982d81-f758-70de-a3c3-ecd52cd6e55f"
-                    + "#sesion=aetr",
+            "https://aplicacions.aca.gencat.cat/sdim2/apirest/data/AFORAMENT-EST?limit=150",
             // only with a key of one's own: see urlsEbro
             "https://www.saihebro.com/datos/apiopendata",
     };
@@ -465,18 +464,29 @@ public final class Rios {
 
     // -------------------------------------------------------------- Cataluña
 
-    private static final Pattern LECTURA = Pattern.compile("\\[\"([^\"]+)\",\"([^\"]+)\"\\]");
 
     /**
-     * Últimas 22 h de cada estación, cada 5 a 15 minutos: 1,6 MB, así que se busca en el
-     * texto en lugar de montar el JSON entero en memoria. Nivel en centímetros.
+     * Las últimas lecturas de cada señal (las de 5 minutos dan 12 h), de la API abierta de la
+     * ACA. La tabla dice qué señal es el nivel (cm) y cuál el caudal (m³/s) de cada estación.
      */
     static List<Rasgo> cataluna(String json, long ahoraMs) throws JSONException {
-        final int[] niveles = capa(json, "aca.sensor.river_level");
-        final int[] caudales = capa(json, "aca.sensor.river_flow");
+        final Map<String, List<double[]>> series = new HashMap<>();
+        final JSONArray sensores = new JSONObject(json).getJSONArray("sensors");
+        for (int i = 0; i < sensores.length(); i++) {
+            final JSONObject s = sensores.getJSONObject(i);
+            final JSONArray o = s.getJSONArray("observations");
+            final List<double[]> serie = new ArrayList<>(o.length());
+            for (int k = o.length() - 1; k >= 0; k--) { // llegan de la última a la primera
+                final JSONObject x = o.getJSONObject(k);
+                final double v = num(x.optString("value"));
+                if (!Double.isNaN(v) && x.optLong("time") > 0)
+                    serie.add(new double[] {x.optLong("time"), v});
+            }
+            series.put(s.optString("sensor"), serie);
+        }
         final List<Rasgo> out = new ArrayList<>();
         for (String[] d : EstacionesRio.cataluna().values()) {
-            final List<double[]> h = serie(json, niveles, d[0]), q = serie(json, caudales, d[0]);
+            final List<double[]> h = serie(series, d, 6), q = serie(series, d, 7);
             if (h.isEmpty() && q.isEmpty())
                 continue;
             final double[] uh = ultima(h), uq = ultima(q);
@@ -499,34 +509,10 @@ public final class Rios {
         return out;
     }
 
-    /** Dónde empieza y acaba una capa dentro del texto. */
-    private static int[] capa(String json, String alias) {
-        final int i = json.indexOf("\"alias\":\"" + alias + "\"");
-        if (i < 0)
-            return new int[] {0, 0};
-        final int fin = json.indexOf("\"alias\":", i + 8);
-        return new int[] {i, fin < 0 ? json.length() : fin};
-    }
-
-    /** Hora y valor de cada lectura, de la más antigua a la última. */
-    private static List<double[]> serie(String json, int[] capa, String id) {
-        final List<double[]> out = new ArrayList<>();
-        final int i = json.indexOf("\"" + id + "\":[[", capa[0]);
-        if (i < 0 || i >= capa[1])
-            return out;
-        final int fin = json.indexOf("]]", i);
-        final SimpleDateFormat f = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss XXX", Locale.US);
-        final Matcher m = LECTURA.matcher(json).region(i, fin < 0 ? capa[1] : fin + 1);
-        while (m.find()) {
-            final double v = num(m.group(2));
-            try {
-                if (!Double.isNaN(v))
-                    out.add(new double[] {f.parse(m.group(1)).getTime(), v});
-            } catch (java.text.ParseException e) {
-                // una lectura sin hora no sirve
-            }
-        }
-        return out;
+    /** La serie de la señal que dice la columna; vacía si la estación no la tiene. */
+    private static List<double[]> serie(Map<String, List<double[]>> series, String[] d, int columna) {
+        final List<double[]> s = d.length > columna ? series.get(d[columna]) : null;
+        return s == null ? new ArrayList<double[]>() : s;
     }
 
     private static double[] ultima(List<double[]> serie) {

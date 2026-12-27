@@ -25,6 +25,14 @@ public class RedTest {
     }
 
     @Test
+    public void todasLasCapasEstanEnLaLista() throws Exception {
+        for (com.carlosgt.atak.emergencias.datos.Fuente f
+                : com.carlosgt.atak.emergencias.datos.Fuente.values())
+            for (String u : f.urls("k"))
+                Red.permitida(new URL(u));
+    }
+
+    @Test
     public void redireccionDeCopernicusAS3() throws Exception {
         Red.permitida(new URL("https://rapidmapping.s3.amazonaws.com/EMSR1/p.zip"));
     }

@@ -184,7 +184,7 @@ public class RiosTest {
         final String json = LectoresTest.texto("aca_rios.json");
         final List<Rasgo> l = Rios.cataluna(json, TARDE);
         assertEquals(2, l.size());
-        final Rasgo r = de(l, "aca-01982d59-ab5c-713e-82fa-65f5b4944ba9");
+        final Rasgo r = de(l, "aca-080180-005");
         assertEquals(Rios.GRIS, r.color);
         assertTrue(r.detalle, r.detalle.startsWith("Nivel: 0,34 m\nCambio del nivel: 0,00 m en 1 h, "));
         assertTrue(r.detalle, r.detalle.contains("la ACA no los publica"));
@@ -203,9 +203,9 @@ public class RiosTest {
             assertTrue(c[0], Rios.num(c[3]) > 37.2 && Rios.num(c[3]) < 40.3);
             assertTrue(c[0], Rios.num(c[4]) > -7.6 && Rios.num(c[4]) < -2);
         }
-        assertEquals(84, EstacionesRio.cataluna().size());
+        assertEquals(88, EstacionesRio.cataluna().size());
         for (String[] c : EstacionesRio.cataluna().values()) {
-            assertEquals(c[0], 6, c.length);
+            assertTrue(c[0], c.length == 7 || c.length == 8);
             assertTrue(c[0], Rios.num(c[4]) > 40.5 && Rios.num(c[4]) < 42.9);
             assertTrue(c[0], Rios.num(c[5]) > 0.1 && Rios.num(c[5]) < 3.4);
         }
