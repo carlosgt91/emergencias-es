@@ -5,7 +5,7 @@
 # Emergencias ES
 
 [![ATAK-CIV](https://img.shields.io/badge/ATAK--CIV-5.9-blue.svg)](https://tak.gov)
-[![Versión](https://img.shields.io/badge/Versión-v0.5.1-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.5.1)
+[![Versión](https://img.shields.io/badge/Versión-v0.6.0-brightgreen.svg)](https://github.com/carlosgt91/emergencias-es/releases/tag/v0.6.0)
 [![Firmado](https://img.shields.io/badge/APK-firmado%20por%20tak.gov-success.svg)](#-instalación)
 [![Licencia](https://img.shields.io/badge/Licencia-uso%20no%20comercial-lightgrey.svg)](AVISOS.md)
 
@@ -13,7 +13,7 @@
 *Incendios, inundaciones, terremotos, avisos meteorológicos y carreteras cortadas,*  
 *con zonas, sectores, personas buscadas y perímetros compartidos con todo el equipo.*
 
-### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.5.1/ATAK-Plugin-EmergenciasES-0.5.1--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.5.1/Emergencias-ES-0.5.1-manual.pdf)
+### [⬇️ Descargar el APK](https://github.com/carlosgt91/emergencias-es/releases/download/v0.6.0/ATAK-Plugin-EmergenciasES-0.6.0--5.9.0-civ-release.apk) · [📖 Manual (PDF)](https://github.com/carlosgt91/emergencias-es/releases/download/v0.6.0/Emergencias-ES-0.6.0-manual.pdf)
 
 </div>
 
@@ -66,6 +66,8 @@ La capa de carreteras cubre toda España. Algunos cortes se publican sin coorden
 * **Aludes** del Pirineo y del Val d'Aran y **montaña por macizos**, hoy y mañana.
 * **Partes de incidencia** en la cruz, con estado, unidad y fotos selladas con posición y hora.
 * **Estado de cada sector** de búsqueda (pendiente, en curso, revisado) y equipo asignado.
+* **Aviso METHANE** en la cruz.
+* **Alcance de una cámara** en anillos: detectar, reconocer e identificar.
 
 **Búsqueda y rescate**
 * **Cuadrícula de sectores** alineada con MGRS, hasta 400 sectores, con exportación a KMZ.
@@ -85,7 +87,7 @@ La capa de carreteras cubre toda España. Algunos cortes se publican sin coorden
 
 | Versión | Fichero | ATAK |
 | :--- | :--- | :--- |
-| **0.5.1** | [`ATAK-Plugin-EmergenciasES-0.5.1--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.5.1/ATAK-Plugin-EmergenciasES-0.5.1--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
+| **0.6.0** | [`ATAK-Plugin-EmergenciasES-0.6.0--5.9.0-civ-release.apk`](https://github.com/carlosgt91/emergencias-es/releases/download/v0.6.0/ATAK-Plugin-EmergenciasES-0.6.0--5.9.0-civ-release.apk) | ATAK-CIV 5.9 |
 
 1. Instale **ATAK-CIV 5.9** desde Google Play o [tak.gov](https://tak.gov). El plugin no carga en otras versiones.
 2. Descargue el APK en el móvil y ábralo para instalarlo.
@@ -111,7 +113,6 @@ está el manual. Después active la capa «Focos NASA FIRMS», que viene apagada
 
 El orden puede cambiar según lo que cuenten quienes lo usen.
 
-* **0.6.0, en preparación:** aviso METHANE en la cruz y alcance de una cámara en anillos (detectar, reconocer, identificar).
 * **Después:** lluvia y nieve previstas.
 
 [Proponga o cuente lo que echa en falta](https://github.com/carlosgt91/emergencias-es/issues).
@@ -123,7 +124,7 @@ El orden puede cambiar según lo que cuenten quienes lo usen.
 * **Es una ayuda, no una fuente oficial.** No sustituye al 112, a la dirección de la emergencia ni a los avisos de cada organismo.
 * **Los puntos de agua no son un inventario.** Solo aparece lo que han cartografiado los voluntarios de OpenStreetMap; compruébelo sobre el terreno.
 * **El marcaje INSARAG** debe validarse con su unidad antes de usarlo en operaciones.
-* **Es una versión temprana (0.5).** La 0.5.1 firmada por tak.gov no se ha probado todavía en un móvil; sus novedades se han probado en emulador. [Cuente lo que falle](https://github.com/carlosgt91/emergencias-es/issues), sin incluir datos reales de una intervención.
+* **Es una versión temprana (0.6).** De la 0.6.0 firmada se ha comprobado en un móvil que carga, que abre el aviso METHANE y que dibuja el alcance de cámara; el resto de funciones, en emulador. [Cuente lo que falle](https://github.com/carlosgt91/emergencias-es/issues), sin incluir datos reales de una intervención.
 
 ---
 

@@ -3,7 +3,7 @@
 
 #show: userguide.with(
   plugin-name: "Emergencias ES",
-  plugin-version: "0.3.1",
+  plugin-version: "0.6.0",
   platform: "ATAK",
   platform-version: "5.9.0",
 )
@@ -126,7 +126,8 @@
   - *Todas:* zonas de trabajo, evacuación, exclusión y logística; tiempo y avisos
     de AEMET en el punto central del mapa; aludes del Pirineo y del Val d'Aran; montaña por
     macizos, hoy y mañana.
-  - *Partes y sectores:* partes de incidencia y avance de la búsqueda.
+  - *Partes y sectores:* partes de incidencia, aviso METHANE y avance de la búsqueda.
+  - *Vigilancia:* alcance de una cámara en anillos.
   - *Búsqueda y rescate:* marca INSARAG, cuadrícula de sectores y personas
     buscadas.
   - *Inundaciones:* zonas inundables (SNCZI), puntos de agua y helipuertos.
@@ -207,6 +208,20 @@ públicos de OpenStreetMap estén saturados.
 *Cobertura:* solo aparece lo que han cartografiado los voluntarios de OSM; una zona
 vacía no significa que no haya hidrantes. Compruébelos sobre el terreno.
 Datos © colaboradores de OpenStreetMap (ODbL).
+]
+
+#tak-slide[
+= Aviso METHANE y alcance de cámara
+
+*Aviso METHANE* crea y envía a todos un aviso en la cruz central con los campos
+del formato: incidente declarado, ubicación exacta, tipo, riesgos, accesos,
+número de afectados (P1, P2, P3 y fallecidos) y servicios. No incluya datos
+personales.
+
+*Alcance de una cámara (dron o vigilancia)* dibuja en la cruz tres anillos: hasta
+dónde se *detecta*, se *reconoce* y se *identifica* una persona o un vehículo.
+Elija la cámara (térmica o visible) y qué se busca. Son distancias máximas por
+píxeles con buen tiempo; en la práctica son menores.
 ]
 
 #tak-slide[

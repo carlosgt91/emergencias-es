@@ -589,6 +589,12 @@ public final class Panel {
                 com.carlosgt.atak.emergencias.campo.Parte.nuevo(mv);
             }
         });
+        boton("Aviso METHANE en la cruz", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                com.carlosgt.atak.emergencias.campo.Parte.methane(mv);
+            }
+        });
         boton("Estado de un parte", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -609,6 +615,12 @@ public final class Panel {
         });
 
         cabecera("Búsqueda y rescate");
+        boton("Alcance de una cámara (dron o vigilancia)", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                com.carlosgt.atak.emergencias.campo.Alcance.elegir(mv);
+            }
+        });
         boton("Marca INSARAG", new View.OnClickListener() {
             @Override
             public void onClick(View v) {

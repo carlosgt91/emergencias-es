@@ -24,6 +24,10 @@ Data layers (refreshed automatically, kept on the device for offline use):
 
 Field tools (everything created is a normal ATAK item, shared over CoT):
 
+  - METHANE report at the cross, sent to the team (no personal data)
+  - Camera range rings: how far a thermal or visible camera detects, recognises
+    and identifies a person or a vehicle (pixel-based maximum distances)
+
   - Flood-hazard zones of the view (SNCZI, 10/100/500-year return periods)
   - Weather at the cross: AEMET warnings, nearest station observation, hourly
     municipal forecast

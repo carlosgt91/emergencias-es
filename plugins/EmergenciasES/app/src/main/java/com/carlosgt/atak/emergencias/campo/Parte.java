@@ -70,6 +70,10 @@ public final class Parte {
     }
 
     private static void crear(MapView mv, String tipo, String nota) {
+        colocar(mv, tipo, ParteModelo.nuevo(tipo, nota, hora(), mv.getDeviceCallsign()));
+    }
+
+    private static void colocar(MapView mv, String tipo, String texto) {
         final String hora = hora();
         final String titulo = "PARTE " + tipo + " " + hora.substring(hora.length() - 5);
         final Marker m = new PlacePointTool.MarkerCreator(mv.getCenterPoint())
@@ -83,9 +87,49 @@ public final class Parte {
             aviso(mv, "No se pudo crear el parte");
             return;
         }
-        m.setMetaString("remarks", ParteModelo.nuevo(tipo, nota, hora, mv.getDeviceCallsign()));
+        m.setMetaString("remarks", texto);
         guardar(mv, m);
         aviso(mv, titulo + " creado");
+    }
+
+    public static void methane(final MapView mv) {
+        final Context c = mv.getContext();
+        final LinearLayout l = caja(c);
+        final int texto = InputType.TYPE_CLASS_TEXT, numero = InputType.TYPE_CLASS_NUMBER;
+        final RadioGroup m = opciones(c, l, ParteModelo.DECLARACION, 0);
+        final EditText tipo = Insarag.campo(l, c, "T · Tipo de incidente", texto);
+        final EditText riesgos = Insarag.campo(l, c, "H · Riesgos en la zona", texto);
+        final EditText accesos = Insarag.campo(l, c, "A · Accesos y zona de aterrizaje", texto);
+        final EditText[] bajas = {
+                Insarag.campo(l, c, "N · P1 (inmediatos)", numero),
+                Insarag.campo(l, c, "N · P2 (diferibles)", numero),
+                Insarag.campo(l, c, "N · P3 (leves)", numero),
+                Insarag.campo(l, c, "N · Fallecidos", numero)};
+        final EditText servicios = Insarag.campo(l, c, "E · Servicios presentes y necesarios",
+                texto);
+        final TextView pie = new TextView(c);
+        pie.setText("El lugar exacto es la cruz. Se envía a todos; sin datos personales.");
+        pie.setAlpha(0.7f);
+        l.addView(pie);
+        final AlertDialog dlg = new AlertDialog.Builder(c).setTitle("Aviso METHANE")
+                .setView(scroll(c, l))
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Crear y enviar", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface d, int w) {
+                        final String[] n = new String[bajas.length];
+                        for (int i = 0; i < n.length; i++)
+                            n[i] = bajas[i].getText().toString();
+                        final String lugar = String.format(Locale.US, "%.5f, %.5f",
+                                mv.getCenterPoint().get().getLatitude(),
+                                mv.getCenterPoint().get().getLongitude());
+                        colocar(mv, "METHANE", ParteModelo.methane(elegido(m), lugar,
+                                tipo.getText().toString(), riesgos.getText().toString(),
+                                accesos.getText().toString(), n,
+                                servicios.getText().toString(), hora(), mv.getDeviceCallsign()));
+                    }
+                }).show();
+        Insarag.ajustarAlTeclado(dlg);
     }
 
     /** Every report on the map, the ones received too; pick one and set its state. */
@@ -252,7 +296,7 @@ public final class Parte {
         return new SimpleDateFormat("dd/MM HH:mm", Locale.US).format(new Date());
     }
 
-    private static LinearLayout caja(Context c) {
+    static LinearLayout caja(Context c) {
         final LinearLayout l = new LinearLayout(c);
         l.setOrientation(LinearLayout.VERTICAL);
         final int pad = (int) (12 * c.getResources().getDisplayMetrics().density);
@@ -260,7 +304,7 @@ public final class Parte {
         return l;
     }
 
-    private static RadioGroup opciones(Context c, LinearLayout l, String[] textos, int marcada) {
+    static RadioGroup opciones(Context c, LinearLayout l, String[] textos, int marcada) {
         final RadioGroup g = new RadioGroup(c);
         for (int i = 0; i < textos.length; i++) {
             final RadioButton rb = new RadioButton(c);
@@ -274,11 +318,11 @@ public final class Parte {
         return g;
     }
 
-    private static int elegido(RadioGroup g) {
+    static int elegido(RadioGroup g) {
         return Math.max(0, g.indexOfChild(g.findViewById(g.getCheckedRadioButtonId())));
     }
 
-    private static ScrollView scroll(Context c, LinearLayout l) {
+    static ScrollView scroll(Context c, LinearLayout l) {
         final ScrollView sv = new ScrollView(c);
         sv.addView(l);
         return sv;

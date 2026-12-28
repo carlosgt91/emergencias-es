@@ -27,6 +27,34 @@ final class ParteModelo {
                 + "\n" + hora + " " + quien + ": abierto";
     }
 
+    static final String[] DECLARACION = {"Declarado", "En alerta", "No declarado"};
+
+    /**
+     * Aviso METHANE de incidente mayor. Salen siempre las siete letras, para que se vea lo que
+     * falta. Empieza como cualquier parte: se le cambia el estado igual.
+     *
+     * @param bajas P1, P2, P3 y fallecidos; vacío si no se sabe
+     */
+    static String methane(int declaracion, String lugar, String tipo, String riesgos,
+            String accesos, String[] bajas, String servicios, String hora, String quien) {
+        return CABECERA + "METHANE\n" + ESTADO + ESTADOS[0]
+                + "\nM (incidente mayor): " + DECLARACION[declaracion]
+                + "\nE (lugar exacto): " + lugar
+                + "\nT (tipo): " + dato(tipo)
+                + "\nH (riesgos): " + dato(riesgos)
+                + "\nA (accesos): " + dato(accesos)
+                + "\nN (bajas): P1 " + dato(bajas[0]) + " · P2 " + dato(bajas[1])
+                + " · P3 " + dato(bajas[2]) + " · fallecidos " + dato(bajas[3])
+                + "\nE (servicios): " + dato(servicios)
+                + "\n" + hora + " " + quien + ": abierto";
+    }
+
+    /** Una sola línea, para que lo escrito no suplante a otra letra ni a la línea de estado. */
+    private static String dato(String s) {
+        final String t = s.replace('\n', ' ').trim();
+        return t.isEmpty() ? "sin dato" : t;
+    }
+
     static boolean esParte(String remarks) {
         return remarks != null && remarks.startsWith(CABECERA);
     }

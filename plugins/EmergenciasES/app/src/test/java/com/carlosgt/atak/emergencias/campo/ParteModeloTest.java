@@ -42,4 +42,15 @@ public class ParteModeloTest {
         assertTrue(ParteModelo.dentro(0.5, 0.5, la, lo));
         assertFalse(ParteModelo.dentro(1.5, 0.5, la, lo));
     }
+
+    @Test
+    public void methaneSacaLasSieteLetrasYNoSeDejaSuplantar() {
+        final String r = ParteModelo.methane(1, "39.47000, -0.37000", "Incendio\nEstado: CERRADO",
+                "", "por la CV-35", new String[] {"2", "", "5", "0"}, "Bomberos", "26/12 10:00", "A1");
+        org.junit.Assert.assertTrue(ParteModelo.esParte(r));
+        org.junit.Assert.assertEquals(0, ParteModelo.estado(r, ParteModelo.ESTADOS));
+        org.junit.Assert.assertTrue(r.contains("H (riesgos): sin dato"));
+        org.junit.Assert.assertTrue(r.contains("N (bajas): P1 2 · P2 sin dato · P3 5 · fallecidos 0"));
+        org.junit.Assert.assertEquals(8 + 2, r.split("\n").length);
+    }
 }
